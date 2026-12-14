@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 5-4 Compare Functions · Grade 8 Maths · HBZ</title>
+<meta name="claude:search" content="A Grade 8 maths lesson page (Module 5, Lesson 5-4) on comparing functions shown as tables, graphs, equations and words, styled as a school learning site in brown, sand and cream. Students watch an animated video explainer, flick through the class slides, learn key words with Arabic translations, then take three self-marking quizzes on rates of change, initial values and choosing the best plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, encouraging classroom · IDEA the lesson slide deck from class, opened up as a page
+   PICTURE the animated explainer video, then mapping diagrams in every question
+   COLOUR HBZ brown #A55F34 lead, sand/cream support, blue #3E6E8E reasons, green/red for right/wrong
+   TYPE Josefin Sans titles and maths, DM Sans body · LAYOUT charcoal step menu left, lesson column right */
+:root{color-scheme:light;--brown:#A55F34;--dbrown:#7A4322;--tan:#D8B898;--sand:#E1CDB0;--lsand:#EFE4D2;--cream:#F9F6F0;--char:#5A5957;--ink:#3A3937;--blue:#3E6E8E;--green:#5B7B4F;--red:#B4533F;--htxt:#F6EBDD}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 "DM Sans",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.jos{font-family:"Josefin Sans",sans-serif;margin:0;line-height:1.1}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:6px 14px;font:700 13px "Josefin Sans";white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:2px solid var(--brown);background:var(--brown);color:#fff;font:700 16px "Josefin Sans";padding:10px 22px;border-radius:30px}
+.btn.ghost{background:transparent;color:var(--brown)}.btn.green{background:var(--green);border-color:var(--green)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.card{background:#fff;border:1.5px solid #eadfcd;border-radius:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>.brand .logo{width:56px;height:56px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}</style><style>
+.hometop{height:auto;min-height:84px;padding:12px max(40px,calc((100vw - 1320px)/2));gap:18px;border-bottom:1px solid rgba(246,235,221,.18);flex-wrap:wrap;background:var(--brown)}
+.hometop .logo{width:58px;height:58px}
+.school{display:flex;flex-direction:column;line-height:1.15;margin-right:auto}
+.school b{font:700 19px "Josefin Sans";color:#fff}
+.school .ar{font:600 15px Arial,sans-serif;color:var(--tan);text-align:left}
+.hometop .nav{margin-left:0}
+.tdate{display:inline-flex;align-items:center;background:var(--htxt);color:var(--brown);border-radius:30px;padding:8px 14px;font:700 14px "Josefin Sans";white-space:nowrap}
+section.band{background-color:var(--brown);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22260%22%20height%3D%22220%22%20viewBox%3D%220%200%20260%20220%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23F6EBDD%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.09%22%3E%3Cpath%20d%3D%22M30%2030h22M41%2019v22%22/%3E%3Cpath%20d%3D%22M150%2040h22%22/%3E%3Cpath%20d%3D%22M215%2018l16%2016M231%2018l-16%2016%22/%3E%3Cpath%20d%3D%22M60%20120h22%22/%3E%3Ccircle%20cx%3D%2271%22%20cy%3D%22111%22%20r%3D%222.5%22%20fill%3D%22%23F6EBDD%22/%3E%3Ccircle%20cx%3D%2271%22%20cy%3D%22129%22%20r%3D%222.5%22%20fill%3D%22%23F6EBDD%22/%3E%3Cpath%20d%3D%22M180%20110h22M180%20118h22%22/%3E%3Cpath%20d%3D%22M120%20175c0-12%2010-12%2010%200s10%2012%2010%200%22/%3E%3Cpath%20d%3D%22M20%20190l14%2014M34%20190l-14%2014%22/%3E%3Cpath%20d%3D%22M225%20160v26M212%20173h26%22/%3E%3Cpath%20d%3D%22M110%2080q10-14%2020%200%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23F6EBDD%22%20opacity%3D%22.08%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2226%22%20font-style%3D%22italic%22%3E%3Ctext%20x%3D%2295%22%20y%3D%2238%22%3Ex%3C/text%3E%3Ctext%20x%3D%22200%22%20y%3D%2280%22%3Ey%3C/text%3E%3Ctext%20x%3D%2215%22%20y%3D%22150%22%3E%CF%80%3C/text%3E%3Ctext%20x%3D%22150%22%20y%3D%22210%22%3E%E2%88%9A%3C/text%3E%3C/g%3E%3C/svg%3E"),radial-gradient(ellipse at 80% 30%,rgba(255,255,255,.08),transparent 60%);background-size:260px 220px,auto}
+section.band .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.side{background:#FFFDF8;color:var(--ink);border-radius:20px;padding:20px 22px;box-shadow:0 14px 34px rgba(58,32,15,.25);border-top:7px solid #E0A458}
+.side h3{font:700 18px "Josefin Sans";color:var(--brown);margin:0 0 12px;letter-spacing:.3px}
+.side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.side li{display:flex;align-items:center;gap:12px;font:600 16px "Josefin Sans"}
+.side li .n{width:34px;height:34px;border-radius:10px;background:var(--lsand);color:var(--dbrown);display:grid;place-items:center;font-weight:700;flex:none}
+.side li.ok .n{background:var(--brown);color:#fff}
+.side li .s{margin-left:auto;font:600 13px "DM Sans",sans-serif;color:#8a837a;display:inline-flex;gap:5px;align-items:center}
+.side li.ok .s{color:var(--green)}
+.side .go{display:flex;justify-content:center;margin-top:16px;background:var(--brown);color:#fff;border-radius:30px;padding:12px 18px;font:700 16px "Josefin Sans";text-decoration:none}
+.side .meter{height:10px;border-radius:6px;background:var(--lsand);overflow:hidden;margin:4px 0 6px}.side .meter i{display:block;height:100%;background:var(--green);border-radius:6px}
+.side .small{font-size:14px;color:#777;margin:0}
+@media(max-width:900px){.band .in{grid-template-columns:1fr}.hometop .nav{order:5;width:100%}}
+@media(max-width:600px){.hometop{padding:10px 16px}.hometop .logo{width:48px;height:48px}.school b{font-size:16px}.tdate{display:none}}
+</style></head><body>
+
+<style>
+.top{background:var(--brown);color:var(--htxt);min-height:72px;display:flex;align-items:center;gap:20px;padding:10px max(3vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:44px;height:44px;border-radius:50%;background:var(--htxt);display:grid;place-items:center;flex:none}
+.brand b{font:700 23px "Josefin Sans";display:block}.brand small{font:600 11px "Josefin Sans";letter-spacing:2px;opacity:.85}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{font:600 16px "Josefin Sans";padding:10px 16px;border-radius:22px;text-decoration:none}.nav a.on{background:var(--dbrown)}
+.sub{background:var(--lsand);display:flex;align-items:center;gap:8px 22px;padding:10px max(3vw,16px);flex-wrap:wrap}
+.sub b{font:700 16px "Josefin Sans";color:var(--dbrown)}.sub em{color:#555;font-size:15px}
+</style>
+<header class="top hometop"><a class="brand" href="index.html" aria-label="Hamdan Bin Zayed School home"><img class="logo" src="hbz-logo.png" alt="Hamdan Bin Zayed School"></a><div class="school"><b>Hamdan Bin Zayed School</b><span class="ar" lang="ar" dir="rtl">مدرسة حمدان بن زايد</span></div><nav class="nav"><a href="index.html">Home</a><a href="grade-8.html#advanced" data-s="advanced">Grade 8 Advanced</a><a href="grade-8.html#general" data-s="general">Grade 8 General</a></nav><span class="tdate" id="tdate"></span></header>
+<div class="sub"><b>Module 5 · Lesson 5-4: Compare Functions</b><em>I can compare functions that are represented in different ways using their initial values and rates of change.</em></div>
+
+<style>
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr)}
+.menu{background:var(--char);color:#eee;padding:26px 0}
+.menu .in{position:sticky;top:12px}
+.menu .h{font:700 12px "Josefin Sans";letter-spacing:1.5px;opacity:.6;padding:0 24px 10px}
+.menu a{display:flex;align-items:center;gap:10px;padding:13px 24px;font:600 16px "Josefin Sans";text-decoration:none}
+.menu a.on{background:var(--brown);color:#fff}
+.menu .mi{width:26px;height:26px;border-radius:50%;border:1.8px solid currentColor;display:inline-grid;place-items:center;font:700 11px "Josefin Sans";flex:none;line-height:1}
+.menu a .s{margin-left:auto;font-size:13px;opacity:.9}
+main{padding:30px clamp(16px,3.5vw,48px) 60px;max-width:1120px;width:100%;margin:0 auto}
+.crumb{font:600 14px "Josefin Sans";color:#8a837a;margin-bottom:8px}.crumb a{color:var(--brown)}
+.title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.title h1{font-size:clamp(32px,4vw,44px)}
+.lead{font-size:17px;color:#555;max-width:68ch;margin:6px 0 0}
+.step{display:flex;align-items:center;gap:12px;margin:38px 0 14px;scroll-margin-top:20px;flex-wrap:wrap}
+.step .num{width:38px;height:38px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;font:700 18px "Josefin Sans";flex:none}
+.step h2{font-size:clamp(23px,2.6vw,28px)}
+.p-sand{background:var(--lsand);color:var(--dbrown)}.p-green{background:var(--green);color:#fff}.p-blue{background:var(--blue);color:#fff}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.menu{display:none}}
+</style>
+<div class="layout" id="top">
+<nav class="menu" aria-label="Lesson steps"><div class="in">
+<div class="h">THIS LESSON</div>
+<a href="#watch" id="m-watch"><span class="mi">▶</span>Watch the video <span class="s" id="ms-watch"></span></a>
+<a href="#slides" id="m-slides"><span class="mi">▤</span>Lesson slides</a>
+<a href="#learn" id="m-learn"><span class="mi">Aa</span>Key words &amp; notes</a>
+<a href="#quiz" id="m-q0"><span class="mi">1</span>Quiz 1 · Warm-up <span class="s" id="ms-0"></span></a>
+<a href="#quiz" id="m-q1"><span class="mi">2</span>Quiz 2 · Practice <span class="s" id="ms-1"></span></a>
+<a href="#quiz" id="m-q2"><span class="mi">3</span>Quiz 3 · Challenge <span class="s" id="ms-2"></span></a>
+</div></nav>
+<main>
+<div class="crumb"><a href="index.html">Home</a> › <a href="grade-8.html#advanced" data-keep data-stream-name>Grade 8 Advanced</a> › <a href="module-5.html#advanced" data-keep>Module 5: Functions</a> › Lesson 5-4</div>
+<div class="title"><h1>Compare Functions</h1><span class="pill p-green" id="done-pill">0 of 4 steps done</span></div>
+<p class="lead">Two functions can be shown in different ways: a <b>table</b>, a <b>graph</b>, an <b>equation</b> or <b>words</b>. Compare their <b>rate of change</b> (how fast) and <b>initial value</b> (where they start). Watch the video, look back at the slides and key words, then test yourself with three quizzes.</p>
+
+<style>
+.player{border-radius:18px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(58,57,55,.18)}
+.player video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+.vnote{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:#666;align-items:center}
+.chap{border:1.5px solid #e3d8c7;background:#fff;border-radius:20px;padding:6px 12px;font:700 13px "Josefin Sans";color:var(--dbrown);min-height:36px}
+</style>
+<div class="step" id="watch"><div class="num">1</div><h2>Watch the video</h2><span class="pill p-sand">1 min 51 s · captions on screen</span></div>
+<div class="player"><video id="vid" src="video-5-4.mp4" poster="poster-5-4.jpg" controls playsinline preload="metadata"></video></div>
+<div class="vnote">Jump to:
+<button class="chap" data-t="11.7">m and b</button><button class="chap" data-t="25.9">Trains</button><button class="chap" data-t="60.1">Phone bills</button><button class="chap" data-t="83.7">Your turn</button></div>
+
+<style>
+.learn{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+.vocab{padding:22px 24px}
+.vocab h3,.check h3{font-size:22px;margin-bottom:12px}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:11px 0;border-bottom:1px solid #f0e8dc}
+.vrow:last-child{border:0}
+.vrow b{font:700 18px "Josefin Sans"}.vrow .ar{font:600 19px Arial,sans-serif;color:var(--brown);direction:rtl;text-align:right}
+.vrow p{grid-column:1/-1;margin:0;color:#666;font-size:15px}
+.check{padding:22px 24px;background:var(--lsand);border:0;border-left:8px solid var(--blue)}
+.check ol{margin:0;padding-left:22px}.check li{margin:8px 0}
+.check .ex{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.check .ex div{background:#fff;border-radius:14px;padding:10px;text-align:center;font:700 15px "Josefin Sans"}
+.check .ex svg{width:100%;height:auto;display:block}
+.slides{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;margin-top:20px}
+.slides .ic{width:58px;height:42px;border-radius:7px;background:var(--lsand);border-top:11px solid var(--brown);flex:none}
+.slides div{flex:1 1 260px}.slides b{font:700 19px "Josefin Sans"}.slides p{margin:2px 0 0;color:#777;font-size:14px}
+@media(max-width:760px){.learn{grid-template-columns:1fr}}
+</style>
+<style>
+.deck{padding:16px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;border-radius:12px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center}
+.sl img{width:100%;display:block;border-radius:10px;border:1.5px solid #e5d9c6;aspect-ratio:16/9;object-fit:cover;background:#fff}
+.dctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.dctl .cnt{font:700 16px "Josefin Sans";color:var(--dbrown);min-width:90px;text-align:center}
+.dctl .sp{flex:1}
+.dnote{font-size:13px;color:#888;margin:8px 2px 0}
+</style>
+<div class="step" id="slides"><div class="num">2</div><h2>Lesson slides</h2><span class="pill p-sand">The PowerPoint from class · 23 slides</span></div>
+<div class="card deck">
+<div class="track" id="track" tabindex="0" aria-label="Lesson slides"><figure class="sl"><img src="slides-5-4/s-01.jpg" alt="Lesson 5-4 slide 1" loading="eager"></figure><figure class="sl"><img src="slides-5-4/s-02.jpg" alt="Lesson 5-4 slide 2" loading="eager"></figure><figure class="sl"><img src="slides-5-4/s-03.jpg" alt="Lesson 5-4 slide 3" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-04.jpg" alt="Lesson 5-4 slide 4" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-05.jpg" alt="Lesson 5-4 slide 5" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-06.jpg" alt="Lesson 5-4 slide 6" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-07.jpg" alt="Lesson 5-4 slide 7" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-08.jpg" alt="Lesson 5-4 slide 8" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-09.jpg" alt="Lesson 5-4 slide 9" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-10.jpg" alt="Lesson 5-4 slide 10" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-11.jpg" alt="Lesson 5-4 slide 11" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-12.jpg" alt="Lesson 5-4 slide 12" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-13.jpg" alt="Lesson 5-4 slide 13" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-14.jpg" alt="Lesson 5-4 slide 14" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-15.jpg" alt="Lesson 5-4 slide 15" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-16.jpg" alt="Lesson 5-4 slide 16" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-17.jpg" alt="Lesson 5-4 slide 17" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-18.jpg" alt="Lesson 5-4 slide 18" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-19.jpg" alt="Lesson 5-4 slide 19" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-20.jpg" alt="Lesson 5-4 slide 20" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-21.jpg" alt="Lesson 5-4 slide 21" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-22.jpg" alt="Lesson 5-4 slide 22" loading="lazy"></figure><figure class="sl"><img src="slides-5-4/s-23.jpg" alt="Lesson 5-4 slide 23" loading="lazy"></figure></div>
+<div class="dctl"><button class="btn ghost" id="prev" aria-label="Previous slide">← Previous</button><span class="cnt" id="cnt">1 / 23</span><button class="btn ghost" id="nextS" aria-label="Next slide">Next →</button><span class="sp"></span><a class="btn" href="lesson-5-4-slides.pdf">Open slides as PDF</a></div>
+<p class="dnote">Answers are shown on these slides, so try each question before you look.</p>
+</div>
+<div class="step" id="learn"><div class="num">3</div><h2>Key words &amp; notes</h2><span class="pill p-sand">Copy these into your notebook</span></div>
+<div class="learn">
+<div class="card vocab"><h3>Key words</h3>
+<div class="vrow"><b>Compare</b><span class="ar">يقارن</span><p>Look at two things to see which is greater, smaller or the same.</p></div>
+<div class="vrow"><b>Rate of change (m)</b><span class="ar">معدل التغير</span><p>How much y changes for each 1 that x changes. The slope.</p></div>
+<div class="vrow"><b>Initial value (b)</b><span class="ar">القيمة الابتدائية</span><p>The value of y when x = 0. The starting amount.</p></div>
+<div class="vrow"><b>Representation</b><span class="ar">تمثيل</span><p>A way to show a function: a table, graph, equation or words.</p></div>
+<div class="vrow"><b>Linear function</b><span class="ar">دالة خطية</span><p>A function y = mx + b. Its graph is a straight line.</p></div>
+</div>
+<div class="card check"><h3>How to compare two functions</h3>
+<ol><li>Find the <b>rate of change m</b> of each function (table, graph, equation or words).</li><li>Find the <b>initial value b</b> of each one: y when x = 0.</li><li>Say which has the greater rate and which has the greater initial value.</li><li>To compare outputs, put the <b>same x</b> into both functions.</li></ol>
+<div class="ex"><div id="exA"></div><div id="exB"></div></div>
+</div>
+</div>
+
+
+<style>
+.quizzes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.qz{padding:20px;text-align:left;border:1.5px solid #eadfcd;background:#fff;border-radius:20px;color:var(--ink);display:flex;flex-direction:column;gap:4px;min-height:150px}
+.qz .lv{font:700 12px "Josefin Sans";letter-spacing:1.2px;color:var(--brown)}
+.qz h3{font-size:22px}.qz p{margin:0 0 8px;color:#777;font-size:14px}
+.qz .sc{margin-top:auto;font:700 15px "Josefin Sans";display:flex;justify-content:space-between}
+.qz.done{background:#f6f9f3;border-color:#b9cbb0}.qz.done .lv{color:var(--green)}
+.qz.now{border:2.5px solid var(--brown);box-shadow:0 8px 24px rgba(165,95,52,.15)}
+.qz.lock{opacity:.55;cursor:not-allowed}.qz.lock .lv{color:#888}
+.stars{color:#D99A55;letter-spacing:2px}
+@media(max-width:760px){.quizzes{grid-template-columns:1fr}}
+</style>
+<div class="step" id="quiz"><div class="num">4</div><h2>Test yourself</h2><span class="pill p-sand">Finish each quiz to unlock the next</span></div>
+<div class="quizzes" id="qcards"></div>
+
+<style>
+.runner{margin-top:18px;padding:clamp(18px,3vw,32px);scroll-margin-top:16px}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.p-brown{background:var(--brown);color:#fff}
+.dots{display:flex;gap:6px}.dots i{width:30px;height:8px;border-radius:5px;background:var(--lsand)}.dots i.g{background:var(--green)}.dots i.r{background:var(--red)}.dots i.c{background:var(--brown)}
+.qtext{font:700 clamp(21px,2.4vw,27px)/1.25 "Josefin Sans";margin-bottom:14px}
+.vis{background:var(--cream);border-radius:16px;padding:14px;margin-bottom:18px;display:flex;justify-content:center}
+.vis svg{width:min(100%,420px);height:auto}
+.vis .pairs{font:700 clamp(24px,3vw,34px) "Josefin Sans";text-align:center;padding:8px}
+.vis table{border-collapse:collapse;font:700 22px "Josefin Sans"}
+.vis td,.vis th{border:2px solid var(--tan);padding:8px 18px;text-align:center;background:#fff}
+.vis th{background:var(--lsand);color:var(--dbrown);font-size:18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;min-height:60px;border:2px solid #e3d8c7;background:#fff;border-radius:14px;padding:12px 16px;text-align:left;font:700 19px/1.3 "Josefin Sans";color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--brown)}
+.opt .k{width:34px;height:34px;border-radius:50%;background:var(--lsand);color:var(--dbrown);display:grid;place-items:center;font-size:15px;flex:none}
+.opt.right{border-color:var(--green);background:#eef4ea}.opt.right .k{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:#fbeeea}.opt.wrong .k{background:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:18px;border-radius:12px;padding:16px 20px;border-left:6px solid var(--green);background:#eef4ea}
+.fb.no{border-color:var(--red);background:#fbeeea}
+.fb b{font:700 21px "Josefin Sans";color:var(--green)}.fb.no b{color:var(--red)}
+.fb p{margin:6px 0 0}
+.rfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.result{text-align:center;padding:10px 0}
+.result .big{font-size:52px;color:#D99A55;letter-spacing:6px}
+.result h2{font-size:clamp(30px,4vw,40px);margin:6px 0}
+.result .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.dots{display:none}}
+</style>
+<div class="card runner" id="runner" hidden></div>
+<p style="font-size:13px;color:#888;margin-top:22px">Your scores are saved in this browser only.</p>
+</main></div>
+
+<style>
+footer{background:var(--sand);padding:20px max(3vw,16px);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:700 15px "Josefin Sans";color:var(--dbrown)}
+</style>
+<footer><span>Hamdan Bin Zayed School</span><span>ASPIRE, COMMIT, ACHIEVE.</span></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='mhml-lesson4';
+let st={watched:false,best:[null,null,null]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.best))st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* mapping diagram: ins, outs, arrows as [inIndex,outIndex], bad = input index to flag */
+function mapSVG(ins,outs,arrows,bad){
+  const H=Math.max(ins.length,outs.length)*52+70,cy=H/2+10;
+  const yp=(n,i)=>cy+(i-(n-1)/2)*52;
+  let s=`<svg viewBox="0 0 420 ${H+10}" role="img" aria-label="Mapping diagram"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3E6E8E"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B4533F"/></marker></defs>`;
+  for(const [x,l] of [[95,'INPUT'],[325,'OUTPUT']]){
+    s+=`<ellipse cx="${x}" cy="${cy}" rx="58" ry="${H/2-18}" fill="#EFE4D2" stroke="#D8B898" stroke-width="2"/><text x="${x}" y="20" text-anchor="middle" font-family="Josefin Sans" font-weight="700" font-size="15" fill="#7A4322">${l}</text>`}
+  for(const [i,j] of arrows){const r=bad===i;
+    s+=`<line x1="118" y1="${yp(ins.length,i)}" x2="300" y2="${yp(outs.length,j)}" stroke="${r?'#B4533F':'#3E6E8E'}" stroke-width="3" marker-end="url(#${r?'ahr':'ah'})"/>`}
+  ins.forEach((v,i)=>s+=`<text x="95" y="${yp(ins.length,i)+9}" text-anchor="middle" font-family="Josefin Sans" font-weight="700" font-size="26" fill="#3A3937">${esc(v)}</text>`);
+  outs.forEach((v,i)=>s+=`<text x="325" y="${yp(outs.length,i)+9}" text-anchor="middle" font-family="Josefin Sans" font-weight="700" font-size="26" fill="#3A3937">${esc(v)}</text>`);
+  return s+'</svg>';
+}
+
+/* simple coordinate graph: o = {xmin,xmax,ymin,ymax,xstep,ystep,lab:[xEvery,yEvery],pts:[[x,y,label]],lines:[[[x1,y1],[x2,y2],colour]],title,nogrid} */
+function graphSVG(o){
+  const W=420,H=300,L=46,R=14,T=o.title?34:14,B=30,w=W-L-R,h=H-T-B;
+  const X=v=>L+(v-o.xmin)/(o.xmax-o.xmin)*w,Y=v=>T+h-(v-o.ymin)/(o.ymax-o.ymin)*h;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph"><rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="#fff"/>`;
+  if(o.title)s+=`<text x="${L+w/2}" y="22" text-anchor="middle" font-family="Josefin Sans" font-weight="700" font-size="16" fill="#3E6E8E">${esc(o.title)}</text>`;
+  const lx=(o.lab||[1,1])[0],ly=(o.lab||[1,1])[1];
+  for(let i=0,v=o.xmin;v<=o.xmax+1e-9;i++,v=o.xmin+i*o.xstep){const z=Math.abs(v)<1e-9;if(o.nogrid&&!z)continue;s+=`<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T+h}" stroke="${z?'#5A5957':'#E5DFD5'}" stroke-width="${z?2:1}"/>`;if(!z&&i%lx===0)s+=`<text x="${X(v)}" y="${T+h+18}" text-anchor="middle" font-size="12" fill="#8a837a" font-family="DM Sans">${+v.toFixed(2)}</text>`}
+  for(let j=0,v=o.ymin;v<=o.ymax+1e-9;j++,v=o.ymin+j*o.ystep){const z=Math.abs(v)<1e-9;if(o.nogrid&&!z)continue;s+=`<line x1="${L}" y1="${Y(v)}" x2="${L+w}" y2="${Y(v)}" stroke="${z?'#5A5957':'#E5DFD5'}" stroke-width="${z?2:1}"/>`;if(!z&&j%ly===0)s+=`<text x="${X(Math.max(o.xmin,0))-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#8a837a" font-family="DM Sans">${+v.toFixed(2)}</text>`}
+  if(o.xname)s+=`<text x="${L+w/2}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="700" fill="#3A3937" font-family="DM Sans">${esc(o.xname)}</text>`;
+  if(o.yname)s+=`<text x="16" y="${T+h/2}" text-anchor="middle" font-size="13" font-weight="700" fill="#3A3937" font-family="DM Sans" transform="rotate(-90 16 ${T+h/2})">${esc(o.yname)}</text>`;
+  s+=`<clipPath id="gc${++gid}"><rect x="${L}" y="${T}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#gc${gid})">`;
+  for(const [a,b,c] of (o.lines||[]))s+=`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${c||'#3E6E8E'}" stroke-width="3.5" stroke-linecap="round"/>`;
+  for(const pl of (o.polys||[]))s+=`<polyline points="${pl.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${pl.c||'#3E6E8E'}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s+='</g>';
+  for(const [px,py,lab] of (o.pts||[])){s+=`<circle cx="${X(px)}" cy="${Y(py)}" r="5.5" fill="#3E6E8E"/>`;if(lab)s+=`<text x="${X(px)+8}" y="${Y(py)+20}" font-size="13" font-weight="700" fill="#3E6E8E" font-family="DM Sans">${esc(lab)}</text>`}
+  return s+'</svg>';
+}
+let gid=0;
+$('#exA').innerHTML='<table style="margin:0 auto;border-collapse:collapse;font:700 15px Josefin Sans"><tr><th style="background:#3E6E8E;color:#fff;padding:5px 12px">x</th><th style="background:#3E6E8E;color:#fff;padding:5px 12px">y</th></tr>'+[[1,4],[2,8],[3,12],[4,16]].map(([x,y])=>`<tr><td style="border:1px solid #cfdbe3;padding:4px 12px">${x}</td><td style="border:1px solid #cfdbe3;padding:4px 12px">${y}</td></tr>`).join('')+'</table><span style="color:#A55F34">Table: rate 4</span>';
+$('#exB').innerHTML=graphSVG({xmin:0,xmax:8,ymin:0,ymax:6,xstep:1,ystep:1,lab:[2,2],pts:[[0,1],[2,2],[4,3]],lines:[[[0,1],[8,5]]]})+'<span style="color:#3E6E8E">Graph: rate ½. The table grows faster.</span>';
+
+const QUIZZES=[{"lv": "QUIZ 1 · WARM-UP", "name": "Find m and b", "sub": "5 questions · rates and starts", "qs": [{"q": "What is the rate of change of this table?", "opts": ["1", "16", "4", "8"], "a": 2, "t": 11.7, "why": "y goes up 4 every time x goes up 1, so the rate is <b>4</b>.", "table": [["x", 1, 2, 3, 4], ["y", 4, 8, 12, 16]]}, {"q": "The Japanese train travels m = 140h miles in h hours. What is its initial value?", "opts": ["0", "140", "1", "5"], "a": 0, "t": 26, "why": "m = 140h has no '+ b', so at 0 hours the train has gone <b>0</b> miles."}, {"q": "The Chinese train is shown in the table. What is its rate of change?", "opts": ["140 miles per hour", "434 miles per hour", "651 miles per hour", "217 miles per hour"], "a": 3, "t": 33, "why": "The miles go up by 217 every hour: <b>217 miles per hour</b>.", "table": [["Hours", 1, 2, 3], ["Miles", 217, 434, 651]]}, {"q": "Company B's streaming costs are in the table. Which function fits?", "opts": ["y = 4x + 2", "y = 2x + 4", "y = 2x + 8", "y = 8x"], "a": 1, "t": 12, "why": "Rate: (12 − 8) ÷ (4 − 2) = 2. Then 8 = 2(2) + b, so b = 4: <b>y = 2x + 4</b>.", "table": [["Movies, x", 2, 4, 6], ["Cost ($), y", 8, 12, 16]]}, {"q": "For the same Company B, what is the start-up fee (the initial value)?", "opts": ["$8", "$4", "$2", "$0"], "a": 1, "t": 16, "why": "When x = 0, y = 2(0) + 4 = <b>$4</b>.", "table": [["Movies, x", 2, 4, 6], ["Cost ($), y", 8, 12, 16]]}]}, {"lv": "QUIZ 2 · PRACTICE", "name": "Compare them", "sub": "5 questions · tables, graphs & words", "qs": [{"q": "f: y = 3x + 2.  g is the table. Which function has the greater rate of change?", "opts": ["f, the equation (3)", "They are the same", "You cannot tell", "g, the table (4)"], "a": 3, "t": 17, "why": "g goes up 4 each time; f goes up 3. So <b>g</b> has the greater rate.", "table": [["x", 0, 1, 2], ["g(x)", 1, 5, 9]]}, {"q": "Company A: y = 1.5x + 5.  Company B: y = 2x + 4.  How much MORE does B cost for 15 movies?", "opts": ["$6.50", "$27.50", "$34", "$0.50"], "a": 0, "t": 26, "why": "A: 1.5(15) + 5 = 27.50. B: 2(15) + 4 = 34. 34 − 27.50 = <b>$6.50</b>."}, {"q": "Angela pays $0.15 per minute plus a $49 fee. How much is her bill for 200 minutes?", "opts": ["$49.15", "$30", "$79", "$80"], "a": 2, "t": 60.4, "why": "0.15(200) + 49 = 30 + 49 = <b>$79</b>."}, {"q": "Benjamin's bill is in the graph. Angela's is y = 0.15x + 49. Who has the greater initial value?", "opts": ["Angela ($49)", "They are the same", "Neither", "Benjamin ($60)"], "a": 3, "t": 66.4, "why": "Benjamin's line starts at (0, 60). 60 > 49, so <b>Benjamin</b>.", "graph": {"xmin": 0, "xmax": 280, "ymin": 0, "ymax": 100, "xstep": 40, "ystep": 10, "lab": [2, 2], "pts": [[0, 60, "(0, 60)"], [120, 72, "(120, 72)"], [200, 80, "(200, 80)"]], "lines": [[[0, 60], [280, 88]]], "title": "Benjamin's Bill"}}, {"q": "River Run: y = 10x + 10.  Clear Water: y = 2x + 16.  What do they cost for 4 hours?", "opts": ["$40 and $24", "$50 and $24", "$50 and $18", "$14 and $24"], "a": 1, "t": 72.8, "why": "River Run: 10(4) + 10 = 50. Clear Water: 2(4) + 16 = 24. So <b>$50 and $24</b>."}]}, {"lv": "QUIZ 3 · CHALLENGE", "name": "Choose the best", "sub": "5 questions · real-life decisions", "qs": [{"q": "Aisha wants 10 eBooks. The Bookshelf: y = 4.5x + 20.  We-Reads: y = 5.75x + 18.  Bookworm: y = 7.5x.  Which is cheapest?", "opts": ["We-Reads", "Bookworm", "The Bookshelf", "They all cost the same"], "a": 2, "t": 26, "why": "The Bookshelf $65, We-Reads $75.50, Bookworm $75. <b>The Bookshelf</b> is cheapest."}, {"q": "Andrea needs a phone for 18 months. A: y = 50x + 50.  B: y = 45x + 100.  C: y = 60x.  Which plan costs least?", "opts": ["Plan B", "Plan A", "Plan C", "A and B are equal"], "a": 0, "t": 26, "why": "A $950, B $910, C $1,080. <b>Plan B</b> costs least."}, {"q": "A 6-hour tour. Hidden Treasures: y = 9x + 25.  Road-Less-Traveled: $12 per hour.  Bowman Bros.: y = 10x + 20.  Which is cheapest?", "opts": ["Road-Less-Traveled", "Hidden Treasures", "Bowman Bros.", "Hidden Treasures and Bowman Bros."], "a": 0, "t": 26, "why": "Hidden Treasures $79, Road-Less-Traveled $72, Bowman Bros. $80. <b>Road-Less-Traveled</b>."}, {"q": "Hessa says y = 2x + 10 always gives a greater output than y = 5x + 1, because 10 > 1. Is she right?", "opts": ["Yes, always", "No, never", "Only sometimes: y = 5x + 1 catches up", "Only when x is negative"], "a": 2, "t": 84, "why": "They are equal at x = 3 (both 16). After that y = 5x + 1 is greater, so it is <b>only sometimes</b> true."}, {"q": "Company A pays $12.50 per item plus $500. Company B pays y = 15x + 350. How much more does A pay for 28 items?", "opts": ["$850", "$80", "$770", "$50"], "a": 1, "t": 26, "why": "A: 12.5(28) + 500 = 850. B: 15(28) + 350 = 770. 850 − 770 = <b>$80</b>."}]}];
+
+let cur=null; // {k, i, score, marks[]}
+const stars=n=>n>=5?'★★★':n>=4?'★★☆':n>=3?'★☆☆':'☆☆☆';
+const unlocked=k=>k===0||st.best[k-1]!==null;
+
+function renderCards(){
+  $('#qcards').innerHTML=QUIZZES.map((z,k)=>{
+    const b=st.best[k],lock=!unlocked(k),active=cur&&cur.k===k;
+    const cls=lock?'lock':active?'now':b!==null?'done':'';
+    const sc=lock?`<span style="color:#888">🔒 Finish Quiz ${k} first</span>`:b!==null?`<span style="color:var(--green)">✓ Best ${b} / 5</span><span class="stars">${stars(b)}</span>`:`<span style="color:var(--brown)">Start →</span>`;
+    return `<button class="qz ${cls}" data-k="${k}" ${lock?'aria-disabled="true"':''}><span class="lv">${z.lv}</span><h3>${z.name}</h3><p>${z.sub}</p><span class="sc">${sc}</span></button>`}).join('');
+  QUIZZES.forEach((z,k)=>{const b=st.best[k];$('#ms-'+k).textContent=!unlocked(k)?'🔒':b!==null?b+'/5':''});
+  $('#ms-watch').textContent=st.watched?'✓':'';
+  const n=(st.watched?1:0)+st.best.filter(b=>b!==null).length;
+  $('#done-pill').textContent=`${n} of 4 steps done`;
+}
+function visual(q){
+  if(q.map)return `<div class="vis">${mapSVG(...q.map)}</div>`;
+  if(q.graph)return `<div class="vis">${graphSVG(q.graph)}</div>`;
+  if(q.pairs)return `<div class="vis"><div class="pairs">${esc(q.pairs)}</div></div>`;
+  if(q.table)return `<div class="vis"><table>${q.table.map(r=>'<tr>'+r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')+'</tr>').join('')}</table></div>`;
+  return '';
+}
+function renderQ(){
+  const z=QUIZZES[cur.k],q=z.qs[cur.i];
+  const dots=z.qs.map((_,i)=>`<i class="${cur.marks[i]===true?'g':cur.marks[i]===false?'r':i===cur.i?'c':''}"></i>`).join('');
+  $('#runner').innerHTML=`<div class="rhead"><span class="pill p-brown">${z.lv.split(' · ')[0]} · QUESTION ${cur.i+1} OF 5</span><div class="dots">${dots}</div></div>
+  <div class="qtext">${q.q}</div>${visual(q)}
+  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span>${esc(o)}</button>`).join('')}</div><div id="fbx"></div>`;
+}
+function answer(i){
+  const q=QUIZZES[cur.k].qs[cur.i],ok=i===q.a;
+  if(cur.marks[cur.i]!==undefined)return;
+  cur.marks[cur.i]=ok;if(ok)cur.score++;
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const j=+b.dataset.i;if(j===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+  const last=cur.i===4;
+  $('#fbx').innerHTML=`<div class="fb ${ok?'':'no'}"><b>${ok?['Correct! Great work.','Spot on!','Yes, well done!'][cur.i%3]:'Not quite.'}</b><p>${q.why}</p></div>
+  <div class="rfoot"><button class="btn ghost" data-jump="${q.t}">↺ Watch that part again</button><button class="btn green" id="next">${last?'See my score →':'Next question →'}</button></div>`;
+  document.querySelectorAll('.dots i')[cur.i].className=ok?'g':'r';
+}
+function finish(){
+  const k=cur.k,s=cur.score;
+  st.best[k]=st.best[k]===null?s:Math.max(st.best[k],s);save();
+  const nextK=k<2?k+1:null;
+  $('#runner').innerHTML=`<div class="result"><div class="big">${stars(s)}</div><h2>${QUIZZES[k].lv.split(' · ')[0][0]+QUIZZES[k].lv.split(' · ')[0].slice(1).toLowerCase()} complete!</h2>
+  <p style="font-size:19px">You scored <b style="font:700 26px 'Josefin Sans';color:var(--green)">${s} / 5</b>${s===5?' · perfect!':s>=3?' · good effort.':' · watch the video again and retry.'}</p>
+  <div class="row"><button class="btn ghost" data-start="${k}">↺ Try again</button>${nextK!==null?`<button class="btn" data-start="${nextK}">🔓 Start Quiz ${nextK+1} →</button>`:'<span class="pill p-green" style="font-size:16px;padding:12px 20px">All three quizzes done!</span>'}</div></div>`;
+  cur=null;renderCards();
+}
+function start(k){
+  if(!unlocked(k))return;
+  cur={k,i:0,score:0,marks:[]};renderCards();
+  const r=$('#runner');r.hidden=false;renderQ();r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.qz');if(c){start(+c.dataset.k);return}
+  const o=e.target.closest('.opt');if(o){answer(+o.dataset.i);return}
+  if(e.target.closest('#next')){if(cur.i===4)finish();else{cur.i++;renderQ()}return}
+  const s=e.target.closest('[data-start]');if(s){start(+s.dataset.start);return}
+  const j=e.target.closest('[data-jump],.chap');if(j){const v=$('#vid');v.currentTime=+(j.dataset.jump||j.dataset.t);$('#watch').scrollIntoView({behavior:'smooth'});v.play().catch(()=>{});return}
+  const m=e.target.closest('#m-q0,#m-q1,#m-q2');if(m){const k=+m.id.slice(-1);if(unlocked(k)){e.preventDefault();start(k)}}
+});
+$('#vid').addEventListener('timeupdate',e=>{const v=e.target;if(!st.watched&&v.duration&&v.currentTime/v.duration>0.85){st.watched=true;save();renderCards()}});
+renderCards();
+}
+</script>
+<script>
+{const t=document.getElementById('track'),c=document.getElementById('cnt'),n=t.children.length;
+const cur=()=>Math.round(t.scrollLeft/(t.clientWidth+12));
+const go=i=>{i=Math.max(0,Math.min(n-1,i));t.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})};
+document.getElementById('prev').addEventListener('click',()=>go(cur()-1));
+document.getElementById('nextS').addEventListener('click',()=>go(cur()+1));
+t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+t.addEventListener('scroll',()=>{c.textContent=(cur()+1)+' / '+n},{passive:true});}
+</script>
+<script>
+{const S={advanced:'Grade 8 Advanced',general:'Grade 8 General'};
+const apply=()=>{const h=(location.hash||'').slice(1);const k=S[h]?h:'advanced';
+document.querySelectorAll('[data-stream-name]').forEach(e=>e.textContent=S[k]);
+document.querySelectorAll('[data-stream-short]').forEach(e=>e.textContent=k==='advanced'?'8A':'8G');
+document.querySelectorAll('.nav a[data-s]').forEach(a=>a.classList.toggle('on',a.dataset.s===k));
+document.querySelectorAll('a[data-keep]').forEach(a=>{a.href=a.getAttribute('href').split('#')[0]+'#'+k});};
+apply();window.addEventListener('hashchange',apply);}
+</script>
+<script>{const e=document.getElementById('tdate');if(e)e.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});}</script>
+</body></html>
