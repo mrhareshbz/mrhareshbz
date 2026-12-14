@@ -1,0 +1,50 @@
+:root{--brown:#A55F34;--dbrown:#7A4322;--tan:#D8B898;--sand:#E1CDB0;--lsand:#EFE4D2;--cream:#F9F6F0;--char:#5A5957;--ink:#3A3937;--blue:#3E6E8E;--green:#5B7B4F;--htxt:#F6EBDD}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Helvetica Neue","DM Sans",Arial,sans-serif;background:var(--cream);color:var(--ink);font-size:16px}
+h1,h2,h3,h4,.jos{font-family:"Josefin Sans",sans-serif}
+a{color:inherit;text-decoration:none}
+.top{background:var(--brown);color:var(--htxt);height:72px;display:flex;align-items:center;padding:0 40px;gap:40px}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:42px;height:42px;border-radius:50%;background:var(--tan);display:grid;place-items:center;color:var(--dbrown);font:700 15px "Josefin Sans"}
+.brand b{font:700 24px "Josefin Sans";letter-spacing:.3px}
+.brand small{display:block;font:600 11px "Josefin Sans";letter-spacing:2px;opacity:.8}
+.nav{display:flex;gap:6px;margin-left:auto}
+.nav a{font:600 16px "Josefin Sans";padding:10px 16px;border-radius:22px;opacity:.9}
+.nav a.on{background:var(--dbrown);opacity:1}
+.avatar{display:flex;align-items:center;gap:10px;font:600 15px "Josefin Sans"}
+.avatar i{width:36px;height:36px;border-radius:50%;background:var(--htxt);color:var(--brown);display:grid;place-items:center;font-style:normal;font-weight:700}
+.sub{background:var(--lsand);height:44px;display:flex;align-items:center;padding:0 40px;gap:24px;font-size:15px}
+.sub b{font:700 16px "Josefin Sans";color:var(--dbrown)}
+.sub em{color:#555}
+.wrap{max-width:1360px;margin:0 auto;padding:36px 40px 60px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:6px 14px;font:700 13px "Josefin Sans";letter-spacing:.5px}
+.p-blue{background:var(--blue);color:#fff}.p-green{background:var(--green);color:#fff}.p-brown{background:var(--brown);color:#fff}.p-sand{background:var(--lsand);color:var(--dbrown)}.p-char{background:var(--char);color:#fff}
+.card{background:#fff;border:1.5px solid #eadfcd;border-radius:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 16px "Josefin Sans";padding:13px 22px;border-radius:30px;background:var(--brown);color:#fff}
+.btn.ghost{background:transparent;color:var(--brown);border:2px solid var(--brown)}
+.btn.green{background:var(--green)}
+.sect{display:flex;align-items:baseline;justify-content:space-between;margin:42px 0 18px}
+.sect h2{font-size:30px}
+.sect a{font:700 15px "Josefin Sans";color:var(--brown)}
+.thumb{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#ddd}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{width:64px;height:64px;border-radius:50%;background:rgba(165,95,52,.95);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.play span:after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.dur{position:absolute;right:10px;bottom:10px;background:rgba(58,57,55,.85);color:#fff;font:600 12px "DM Sans";padding:3px 8px;border-radius:8px}
+.bar{height:8px;background:var(--lsand);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:6px}
+footer{background:var(--sand);padding:22px 40px;display:flex;justify-content:space-between;font:700 15px "Josefin Sans";color:var(--dbrown)}
+.pill{white-space:nowrap}
+@media (max-width:600px){
+.qdots{display:none}
+.top{padding:0 16px;height:60px}.nav,.avatar{display:none}.brand b{font-size:19px}
+.sub{height:auto;padding:10px 16px;flex-direction:column;align-items:flex-start;gap:2px;font-size:13px}
+.layout{grid-template-columns:1fr!important;min-height:0!important}.menu{display:none}
+.main{padding:18px 16px 30px!important}.title h1{font-size:30px!important}.title{flex-direction:column;align-items:flex-start!important;gap:8px}
+.crumb{font-size:12px}.step h2{font-size:21px!important}.step .pill{display:none}
+.slides{grid-template-columns:1fr!important}.slides .strip{display:none}.slides .btns{flex-wrap:wrap}
+.quizzes{grid-template-columns:1fr!important}.opts{grid-template-columns:1fr!important}
+.qbox{padding:20px 18px!important}.qeq{font-size:36px!important}.qtext{font-size:24px!important}
+.qfoot{flex-direction:column;gap:10px;align-items:stretch!important}.qfoot .btn{justify-content:center}
+footer{flex-direction:column;gap:6px;font-size:13px;padding:16px}
+}

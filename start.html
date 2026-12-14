@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choose your class · Grade 8 Maths · HBZ</title>
+<meta name="claude:search" content="The start page of a Grade 8 school maths site in brown and cream. Students choose Grade 8 Advanced or General, read how each lesson works, and answer a daily true-or-false question about maths in the UAE. Like a class portal or learning hub menu.">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><style>
+.hero{background:var(--brown);color:var(--htxt);padding:46px 40px 0;overflow:hidden}
+.hero .in{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:72px;line-height:1.0;color:#fff;margin:18px 0 20px;letter-spacing:-.5px}
+.hero h1 span{color:var(--tan);display:block}
+.hero p{font-size:20px;opacity:.93;max-width:540px;line-height:1.5}
+.ctas{display:flex;gap:14px;margin:30px 0 26px}
+.hero .btn{background:var(--htxt);color:var(--brown);font-size:17px;padding:15px 26px}.hero .btn.ghost{background:transparent;color:var(--htxt);border-color:var(--htxt)}
+.stats{display:flex;gap:34px;padding-bottom:46px}
+.stats div b{display:block;font:700 34px "Josefin Sans";color:#fff}
+.stats div{font:600 14px "Josefin Sans";letter-spacing:1px;opacity:.85}
+.scene{position:relative;align-self:end}
+.scene svg{width:100%;display:block}
+.motto{background:var(--sand);text-align:center;padding:12px;font:700 15px "Josefin Sans";letter-spacing:3px;color:var(--dbrown)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grade{padding:26px;position:relative;overflow:hidden;border-top:6px solid var(--brown)}
+.grade .big{font:700 80px "Josefin Sans";color:var(--lsand);position:absolute;right:22px;top:6px}
+.grade h3{font-size:28px;position:relative}.grade p{color:#666;margin:6px 0 18px;position:relative}
+.grade .mods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.grade .go{font:700 15px "Josefin Sans";color:var(--brown)}
+.lesson{padding:14px 14px 20px}
+.lesson .meta{font:700 13px "Josefin Sans";color:var(--brown);letter-spacing:1px;margin:14px 4px 4px}
+.lesson h4{font-size:21px;margin:0 4px 12px;line-height:1.2}
+.lesson .tags{display:flex;gap:7px;margin:0 4px;flex-wrap:wrap}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.how{padding:30px}
+.how h3{font-size:26px;margin-bottom:20px}
+.hstep{display:flex;gap:18px;align-items:flex-start;margin-bottom:20px}
+.hstep .n{width:46px;height:46px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;font:700 20px "Josefin Sans";flex:none}
+.hstep h4{font-size:20px;margin:2px 0 4px}.hstep p{color:#666;font-size:15px;line-height:1.45}
+.qchips{display:flex;gap:8px;margin-top:8px}.qchips span{background:var(--lsand);border-radius:10px;padding:6px 12px;font:700 13px "Josefin Sans";color:var(--dbrown)}
+.daily{background:var(--char);color:#fff;border-radius:20px;padding:30px;position:relative;overflow:hidden}
+.daily .lbl{font:700 13px "Josefin Sans";letter-spacing:2px;color:var(--tan)}
+.daily h3{font-size:26px;margin:8px 0 4px}
+.daily .timer{position:absolute;right:28px;top:26px;font:700 14px "Josefin Sans";background:rgba(255,255,255,.12);padding:8px 14px;border-radius:20px}
+.daily .eq{font:700 54px "Josefin Sans";background:rgba(255,255,255,.08);border-radius:16px;padding:18px;text-align:center;margin:18px 0}
+.daily .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.daily .opts div{background:#fff;color:var(--ink);border-radius:12px;padding:14px;text-align:center;font:700 22px "Josefin Sans"}
+.daily .streak{margin-top:18px;font-size:14px;opacity:.85}
+
+a.card{text-decoration:none;color:inherit;display:block;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(165,95,52,.16)}
+.soon{opacity:.62}.muted{color:#999!important}
+.ph{aspect-ratio:16/9;border-radius:14px;border:2px dashed #e0d3bf;display:grid;place-items:center;font:700 22px "Josefin Sans";color:#c9b89f;background:#fbf8f2}
+.lesson .muted{margin:0 4px}
+.daily .opts.two{grid-template-columns:1fr 1fr}.daily .opts.three{grid-template-columns:repeat(3,1fr)}.daily .opts.four{grid-template-columns:repeat(2,1fr)}
+.daily .eq{overflow-wrap:anywhere}.daily .eq.stmt{font-size:clamp(20px,2.3vw,27px);line-height:1.3;text-align:left;padding:18px 20px}
+.daily button{background:#fff;color:var(--ink);border:0;border-radius:12px;padding:14px;font:700 21px "Josefin Sans";cursor:pointer;min-height:52px}
+.daily button.right{background:#dfead8;color:#3d5a33}.daily button.wrong{background:#f6dcd5;color:#8e3a2b}
+.daily .eq{font-size:clamp(30px,4vw,46px)}
+.daily .streak{font-size:16px;opacity:.95;min-height:48px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.hero .in{grid-template-columns:1fr}.hero h1{font-size:54px}.grid3,.split{grid-template-columns:1fr}.stats{flex-wrap:wrap;gap:20px}}
+@media(max-width:600px){.stats{display:none}.hero{padding:30px 16px 0}.hero h1{font-size:44px}.ctas{flex-wrap:wrap}.wrap{padding:24px 16px 40px}.sect h2{font-size:24px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>
+.scene{position:relative}
+.fact{position:relative;max-width:520px;background:#FFFDF8;color:var(--ink);border-radius:18px;padding:14px 18px 16px;box-shadow:0 12px 30px rgba(58,32,15,.22);border-left:8px solid #E0A458;margin-bottom:40px}
+.fact .fh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.fact .fh span{font:700 15px "Josefin Sans";color:var(--brown)}
+.fact button{font:700 13px "Josefin Sans";color:var(--dbrown);background:var(--lsand);border:0;border-radius:16px;padding:8px 12px;min-height:34px;cursor:pointer}
+.fact p{margin:0;font-size:15.5px;line-height:1.45;min-height:66px;transition:opacity .25s}
+@media(max-width:900px){.fact{margin-bottom:24px}}
+body{overflow-x:hidden}@media(max-width:600px){.hero .pill{white-space:normal}.hero p{font-size:17px}}
+</style><style>.brand .logo{width:56px;height:56px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}</style><style>
+.hometop{height:auto;min-height:84px;padding:12px max(40px,calc((100vw - 1320px)/2));gap:18px;border-bottom:1px solid rgba(246,235,221,.18);flex-wrap:wrap;background:var(--brown)}
+.hometop .logo{width:58px;height:58px}
+.school{display:flex;flex-direction:column;line-height:1.15;margin-right:auto}
+.school b{font:700 19px "Josefin Sans";color:#fff}
+.school .ar{font:600 15px Arial,sans-serif;color:var(--tan);text-align:left}
+.hometop .nav{margin-left:0}
+.tdate{display:inline-flex;align-items:center;background:var(--htxt);color:var(--brown);border-radius:30px;padding:8px 14px;font:700 14px "Josefin Sans";white-space:nowrap}
+section.band{background-color:var(--brown);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22260%22%20height%3D%22220%22%20viewBox%3D%220%200%20260%20220%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23F6EBDD%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.09%22%3E%3Cpath%20d%3D%22M30%2030h22M41%2019v22%22/%3E%3Cpath%20d%3D%22M150%2040h22%22/%3E%3Cpath%20d%3D%22M215%2018l16%2016M231%2018l-16%2016%22/%3E%3Cpath%20d%3D%22M60%20120h22%22/%3E%3Ccircle%20cx%3D%2271%22%20cy%3D%22111%22%20r%3D%222.5%22%20fill%3D%22%23F6EBDD%22/%3E%3Ccircle%20cx%3D%2271%22%20cy%3D%22129%22%20r%3D%222.5%22%20fill%3D%22%23F6EBDD%22/%3E%3Cpath%20d%3D%22M180%20110h22M180%20118h22%22/%3E%3Cpath%20d%3D%22M120%20175c0-12%2010-12%2010%200s10%2012%2010%200%22/%3E%3Cpath%20d%3D%22M20%20190l14%2014M34%20190l-14%2014%22/%3E%3Cpath%20d%3D%22M225%20160v26M212%20173h26%22/%3E%3Cpath%20d%3D%22M110%2080q10-14%2020%200%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23F6EBDD%22%20opacity%3D%22.08%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2226%22%20font-style%3D%22italic%22%3E%3Ctext%20x%3D%2295%22%20y%3D%2238%22%3Ex%3C/text%3E%3Ctext%20x%3D%22200%22%20y%3D%2280%22%3Ey%3C/text%3E%3Ctext%20x%3D%2215%22%20y%3D%22150%22%3E%CF%80%3C/text%3E%3Ctext%20x%3D%22150%22%20y%3D%22210%22%3E%E2%88%9A%3C/text%3E%3C/g%3E%3C/svg%3E"),radial-gradient(ellipse at 80% 30%,rgba(255,255,255,.08),transparent 60%);background-size:260px 220px,auto}
+section.band .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.side{background:#FFFDF8;color:var(--ink);border-radius:20px;padding:20px 22px;box-shadow:0 14px 34px rgba(58,32,15,.25);border-top:7px solid #E0A458}
+.side h3{font:700 18px "Josefin Sans";color:var(--brown);margin:0 0 12px;letter-spacing:.3px}
+.side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.side li{display:flex;align-items:center;gap:12px;font:600 16px "Josefin Sans"}
+.side li .n{width:34px;height:34px;border-radius:10px;background:var(--lsand);color:var(--dbrown);display:grid;place-items:center;font-weight:700;flex:none}
+.side li.ok .n{background:var(--brown);color:#fff}
+.side li .s{margin-left:auto;font:600 13px "DM Sans",sans-serif;color:#8a837a;display:inline-flex;gap:5px;align-items:center}
+.side li.ok .s{color:var(--green)}
+.side .go{display:flex;justify-content:center;margin-top:16px;background:var(--brown);color:#fff;border-radius:30px;padding:12px 18px;font:700 16px "Josefin Sans";text-decoration:none}
+.side .meter{height:10px;border-radius:6px;background:var(--lsand);overflow:hidden;margin:4px 0 6px}.side .meter i{display:block;height:100%;background:var(--green);border-radius:6px}
+.side .small{font-size:14px;color:#777;margin:0}
+@media(max-width:900px){.band .in{grid-template-columns:1fr}.hometop .nav{order:5;width:100%}}
+@media(max-width:600px){.hometop{padding:10px 16px}.hometop .logo{width:48px;height:48px}.school b{font-size:16px}.tdate{display:none}}
+</style><style>.drow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;min-height:44px}#dscore{font:700 15px "Josefin Sans";color:var(--tan)}#dnext{background:#E0A458;color:#3a2410;border:0;border-radius:24px;padding:11px 18px;font:700 15px "Josefin Sans";cursor:pointer;min-height:44px}#dnext[hidden]{display:none}</style></head><body>
+<div class="top hometop"><a class="brand" href="index.html" aria-label="Hamdan Bin Zayed School home"><img class="logo" src="hbz-logo.png" alt="Hamdan Bin Zayed School"></a><div class="school"><b>Hamdan Bin Zayed School</b><span class="ar" lang="ar" dir="rtl">مدرسة حمدان بن زايد</span></div><div class="nav"><a href="index.html">Home</a><a class="on" href="start.html">Choose your class</a><a href="#challenge">True or False?</a></div><span class="tdate" id="tdate"></span></div>
+
+<style>
+.band{background:var(--brown);color:var(--htxt);padding:clamp(26px,4vw,44px) max(4vw,16px)}
+
+.band .cr{font:600 14px "Josefin Sans";opacity:.85;margin-bottom:10px}.band .cr a{color:inherit}
+.band h1{font-size:clamp(34px,4.5vw,52px);color:#fff;margin:0 0 8px}
+.band p{margin:0;font-size:18px;opacity:.92;max-width:62ch}
+</style>
+<section class="band"><div class="in"><div><div class="cr"><a href="index.html">Home</a> › Choose your class</div><h1>Welcome!</h1><p>Choose your class to find your modules and lessons, then have a go at True or False?.</p></div>
+<aside class="side"><h3>THIS TERM · MODULES 5–8</h3><ul><li class="ok"><span class="n">5</span>Functions<span class="s">1 lesson ready</span></li><li class=""><span class="n">6</span>Systems of Linear Equations<span class="s"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg> Locked</span></li><li class=""><span class="n">7</span>Triangles and the Pythagorean Theorem<span class="s"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg> Locked</span></li><li class=""><span class="n">8</span>Transformations<span class="s"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg> Locked</span></li></ul></aside></div></section>
+<div class="wrap" id="classes">
+<div class="sect" style="margin-top:6px"><h2>Choose your class</h2></div>
+<div class="grid2">
+<a href="grade-8.html#advanced" class="card grade"><div class="big">8A</div><h3>Grade 8 Advanced</h3><p>Term 2 · Modules 5–8 · new lessons added each week</p><div class="mods"><span class="pill p-sand">Now: Module 5 · Functions</span></div><span class="go">Choose a module →</span></a>
+<a href="grade-8.html#general" class="card grade"><div class="big">8G</div><h3>Grade 8 General</h3><p>Term 2 · Modules 5–8 · new lessons added each week</p><div class="mods"><span class="pill p-sand">Now: Module 5 · Functions</span></div><span class="go">Choose a module →</span></a>
+</div>
+
+<div class="sect"><h2>How it works</h2></div>
+<div class="split">
+<div class="card how">
+<div class="hstep"><div class="n">1</div><div><h4>Watch the video</h4><p>A short animated explainer with captions. Pause and rewind as much as you like.</p></div></div>
+<div class="hstep"><div class="n">2</div><div><h4>Look back at the slides</h4><p>The PowerPoint from class, plus every key word in English and Arabic.</p></div></div>
+<div class="hstep" style="margin-bottom:0"><div class="n">3</div><div><h4>Test yourself</h4><p>Three quizzes that get harder. Each one unlocks the next.</p><div class="qchips"><span>Quiz 1 · Warm-up</span><span>Quiz 2 · Practice</span><span>Quiz 3 · Challenge</span></div></div></div>
+</div>
+<div class="daily" id="challenge"><div class="lbl" id="dlbl" hidden></div><h3 id="dq">True or False?</h3>
+<div class="eq" id="deq"></div>
+<div class="opts" id="dopts"></div>
+<div class="streak" id="dres">Tap True or False.</div><div class="drow"><span id="dscore"></span><button id="dnext" hidden>Next question →</button></div></div>
+</div>
+</div>
+<footer><span>Hamdan Bin Zayed School</span><span>ASPIRE, COMMIT, ACHIEVE.</span></footer>
+<script>
+{const C=[
+ {s:'The Burj Khalifa (828 m) is taller than two Eiffel Towers (330 m each) stacked on top of each other.',a:true,w:'2 × 330 = 660 m, and 828 m is more than 660 m. It is about two and a half Eiffel Towers tall.'},
+ {s:'The UAE flag is a square.',a:false,w:'The UAE flag is a rectangle: its length is double its width, a ratio of 1 : 2.'},
+ {s:'The Sheikh Zayed Grand Mosque in Abu Dhabi has 82 domes.',a:true,w:'It has 82 domes of different sizes, the largest about 85 m high.'},
+ {s:'The UAE’s Hope Probe travelled about 49 million km to reach Mars.',a:false,w:'It travelled about 493 million km, roughly 10 times more, from July 2020 to February 2021.'},
+ {s:'The Formula Rossa roller coaster at Ferrari World Abu Dhabi goes from 0 to 240 km/h in under 5 seconds.',a:true,w:'It reaches 240 km/h in 4.9 seconds. That is an average increase of about 49 km/h every second.'},
+ {s:'The UAE flag uses exactly 4 colours.',a:true,w:'Red, green, white and black: the four pan-Arab colours.'},
+ {s:'The UAE is made up of 5 emirates.',a:false,w:'There are 7: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah.'},
+ {s:'The Dubai Frame is taller than it is wide.',a:true,w:'It is about 150 m tall and 95 m wide, so about 55 m taller than it is wide.'},
+ {s:'The red stripe on the UAE flag takes up half of the flag’s length.',a:false,w:'The red stripe is one quarter of the length. The other three quarters are the green, white and black stripes.'},
+ {s:'The UAE was founded in 1971, so 2 December 2026 was its 55th National Day.',a:true,w:'2026 − 1971 = 55.'},
+ {s:'The UAE flag was designed in 1971 by Abdullah Mohammed Al Maainah when he was 19 years old.',a:true,w:'He won a nationwide design competition, and his flag was raised on 2 December 1971.'},
+ {s:'To enter orbit around Mars, the Hope Probe slowed down from about 121,000 km/h to about 18,000 km/h.',a:true,w:'That is a drop of about 103,000 km/h, using nearly half of its fuel.'},
+ {s:'The biggest dome of the Sheikh Zayed Grand Mosque is about 85 m high.',a:true,w:'85 m is roughly as tall as a 25-storey building.'},
+ {s:'The Dubai Frame is more than 200 m tall.',a:false,w:'It is about 150 m tall, so 50 m less than 200 m.'},
+ {s:'Formula Rossa reaches 100 km/h in about 2 seconds.',a:true,w:'It goes from 0 to 100 km/h in about 2 seconds, then on to 240 km/h in 4.9 seconds.'},
+ {s:'The Hope Probe’s journey to Mars took about 7 months.',a:true,w:'It launched on 20 July 2020 and reached Mars on 9 February 2021: just under 7 months.'},
+ {s:'Abu Dhabi is the largest of the seven emirates by area.',a:true,w:'Abu Dhabi covers more than 80% of the UAE’s land.'},
+ {s:'All seven emirates joined the UAE on the same day in 1971.',a:false,w:'Six emirates joined on 2 December 1971. Ras Al Khaimah joined in February 1972.'},
+ {s:'The Sheikh Zayed Grand Mosque has 4 minarets.',a:true,w:'It has 4 minarets, one at each corner, each over 100 m tall.'},
+ {s:'The Burj Khalifa is less than 1 km tall.',a:true,w:'It is 828 m tall, and 1 km = 1,000 m, so it is 172 m short of 1 km.'},
+];
+const $=i=>document.getElementById(i);
+let order=[],pos=0;
+try{const seen=JSON.parse(localStorage.getItem('hbz-tf-seen')||'[]');order=[...C.keys()].filter(i=>!seen.includes(i));if(order.length<3){order=[...C.keys()];localStorage.setItem('hbz-tf-seen','[]')}}catch(e){order=[...C.keys()]}
+for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+let score=0,done=0;
+$('dlbl').hidden=true;
+$('dq').textContent='True or False?';
+const box=$('dopts');box.className='opts two';
+function show(){const k=order[pos%order.length],c=C[k];$('deq').textContent=c.s;$('deq').classList.add('stmt');
+ box.innerHTML='<button data-a="1">True</button><button data-a="0">False</button>';let locked=false;
+ $('dres').textContent='Tap True or False.';$('dnext').hidden=true;
+ box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  if(locked)return;locked=true;
+  const pick=b.dataset.a==='1',ok=pick===c.a;b.classList.add(ok?'right':'wrong');
+  if(!ok)box.querySelector('[data-a="'+(c.a?1:0)+'"]').classList.add('right');
+  done++;if(ok)score++;
+  try{const seen=JSON.parse(localStorage.getItem('hbz-tf-seen')||'[]');seen.push(k);localStorage.setItem('hbz-tf-seen',JSON.stringify(seen))}catch(e){}
+  $('dres').textContent=(ok?'Correct! ':'Not quite. ')+'It’s '+(c.a?'TRUE':'FALSE')+'. '+c.w;
+  $('dscore').textContent='Score: '+score+' / '+done;$('dnext').hidden=false;}));}
+$('dnext').addEventListener('click',()=>{pos++;show()});
+show();}
+</script>
+<script>{const e=document.getElementById('tdate');if(e)e.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});}</script>
+</body></html>
