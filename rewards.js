@@ -6,7 +6,7 @@
   'use strict';
   /* Google Sheet web app link. Log-in is on for the GitHub site only; elsewhere (Claude preview) stars stay on the device. */
   var API_URL = /(^|\.)github\.io$/.test(location.hostname) ? 'https://script.google.com/macros/s/AKfycbznVWH-4GtMcVj9yp8KC8_jc-u9M7MF4hoDT_BLa2Hm9Hgvo_iv28abKo49-c_gxPEZ/exec' : '';
-  var ALPH = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  var ALPH = '23456789BCDFGHJKMNPQRSTVWXZ'; // no vowels, 0/1 or Y, so codes can never spell words
   var LESSONS = ['Identify Functions', 'Function Tables', 'Construct Linear Functions', 'Compare Functions', 'Nonlinear Functions', 'Qualitative Graphs'];
   var QN = ['Warm-up', 'Practice', 'Challenge'];
   var LEVELS = [{ n: 'Bronze Star', at: 20, c: '#B87333' }, { n: 'Silver Star', at: 50, c: '#9AA3AD' }, { n: 'Gold Star', at: 100, c: '#E8B04B' }];
@@ -31,14 +31,15 @@
     var p = ((L * 3 + k) * 6 + s) * 1024 + d;
     var v = perm(p * 512 + (fnv('hbz-lab-' + p) & 511), false);
     var out = '';
-    for (var i = 0; i < 6; i++) { out = ALPH[v & 31] + out; v = v >>> 5; }
+    for (var i = 0; i < 7; i++) { out = ALPH[v % 27] + out; v = Math.floor(v / 27); }
     return out.slice(0, 3) + '-' + out.slice(3);
   }
   function decode(str) {
-    str = String(str || '').toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
-    if (str.length !== 6) return null;
+    str = String(str || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+    if (str.length !== 7) return null;
     var v = 0;
-    for (var i = 0; i < 6; i++) { var n = ALPH.indexOf(str[i]); if (n < 0) return null; v = v * 32 + n; }
+    for (var i = 0; i < 7; i++) { var n = ALPH.indexOf(str[i]); if (n < 0) return null; v = v * 27 + n; }
+    if (v >= 1073741824) return null;
     v = perm(v, true);
     var c = v & 511, p = Math.floor(v / 512);
     if ((fnv('hbz-lab-' + p) & 511) !== c) return null;
@@ -325,6 +326,10 @@
   function init() {
     if (redirected) return;
     addPill(); hookLesson();
+    var me = student();
+    if (me) document.querySelectorAll('p').forEach(function (el) {
+      if (/saved on this device only/.test(el.textContent)) el.innerHTML = 'Your scores, stars and badges are saved to your student code <b>' + me.code + '</b>. <a href="my-stars.html" style="color:var(--brown);font-weight:700">See my stars →</a>';
+    });
     if (API_URL && student() && localStorage.getItem('mhml-pending')) sync(null);
   }
   var redirected = gate();
