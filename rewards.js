@@ -302,14 +302,14 @@
     return sync({ what: 'Logged out' }).then(function () {
       clearLocal();
       try { localStorage.removeItem('mhml-student'); } catch (x) {}
-      location.href = 'login.html';
+      location.href = 'index.html?bye=1#login';
     });
   }
   function gate() {
     if (!API_URL || student()) return false;
     var page = location.pathname.split('/').pop() || 'index.html';
-    if (page === 'login.html' || page === 'check.html') return false;
-    location.replace('login.html?next=' + encodeURIComponent(page + location.hash));
+    if (page === 'index.html' || page === 'login.html' || page === 'check.html') return false;
+    location.replace('index.html?next=' + encodeURIComponent(page + location.hash) + '#login');
     return true;
   }
 

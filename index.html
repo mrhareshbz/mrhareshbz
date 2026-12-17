@@ -88,7 +88,28 @@ body{overflow-x:hidden}@media(max-width:600px){.hero .pill{white-space:normal}.h
 .lab-sign b{display:block;white-space:nowrap;font:700 28px/1.15 'Josefin Sans',sans-serif;color:#FFFDF8;margin:5px 0 3px}
 .lab-sign em{font:italic 14px 'DM Sans',sans-serif;color:#E1CDB0}
 @media(max-width:900px){.lab-sign{margin:6px auto 8px;width:340px}.lab-sign b{font-size:24px}}
-</style><link rel="stylesheet" href="mobile.css"></head><body>
+</style><link rel="stylesheet" href="mobile.css"><style>
+.lgn{max-width:520px;background:#FFFDF8;color:var(--ink);border-radius:20px;padding:22px 24px 18px;margin:28px 0 22px;box-shadow:0 14px 34px rgba(58,32,15,.28);border-top:7px solid #7A4322;scroll-margin-top:16px}
+.lgn-tag{display:inline-block;background:#EFE4D2;color:#7A4322;border-radius:30px;padding:5px 13px;font:700 12px "Josefin Sans";letter-spacing:1px}
+.lgn h2{font:700 26px "Josefin Sans";margin:10px 0 4px;color:var(--ink)}
+.lgn-p{margin:0 0 14px!important;font-size:15px!important;color:#5E5A55;opacity:1!important}
+.lgn label{display:block;font:700 15px "Josefin Sans";margin-bottom:6px}
+.lgn-row{display:flex;gap:10px;flex-wrap:wrap}
+.lgn input{flex:1 1 200px;height:52px;border:2px solid #E1CDB0;border-radius:14px;padding:0 14px;font:700 20px "Josefin Sans";letter-spacing:2px;text-transform:uppercase;color:var(--ink);background:#fff;min-width:0}
+.lgn input::placeholder{letter-spacing:1px;font-weight:600;color:#A79E93;text-transform:none}
+.lgn input:focus{outline:3px solid #E0A458;outline-offset:1px}
+.lgn button[type=submit]{flex:0 0 auto;height:52px;border:0;border-radius:30px;background:var(--brown);color:#fff;font:700 17px "Josefin Sans";padding:0 24px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.lgn button[disabled]{opacity:.6;cursor:wait}
+.lgn-err{min-height:22px;margin-top:8px;color:#B4533F;font-weight:700;font-size:14px}
+.lgn-help{margin:2px 0 0!important;font-size:14px!important;color:#5E5A55;opacity:1!important}
+.lgn-help a{color:var(--brown);font-weight:700;margin-left:4px}
+.lgn-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.lgn .btn{background:var(--brown);color:#fff;font-size:16px;padding:13px 22px}
+.lgn .btn.ghost2{background:#EFE4D2;color:#7A4322}
+.lgn-out{background:none;border:0;color:#7A4322;font:700 15px "Josefin Sans";text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
+#lgnWho{color:var(--brown);letter-spacing:1px;white-space:nowrap}
+@media(max-width:600px){.lgn{padding:20px 18px 16px}.lgn button[type=submit]{flex:1 1 100%;justify-content:center}}
+</style></head><body>
 <div class="top hometop"><a class="brand" href="index.html" aria-label="Hamdan Bin Zayed School home"><img class="logo" src="hbz-logo.png" alt="Hamdan Bin Zayed School"></a>
 <div class="school"><b>Hamdan Bin Zayed School</b><span class="ar" lang="ar" dir="rtl">مدرسة حمدان بن زايد</span></div>
 <div class="tinfo"><span class="greet" id="greet">Welcome back!</span><span class="tpill"><i></i>Term 2 · Now studying <b>Module 5: Functions</b></span><span class="tpill date" id="today"></span></div>
@@ -99,7 +120,16 @@ body{overflow-x:hidden}@media(max-width:600px){.hero .pill{white-space:normal}.h
 <span class="pill p-sand">✎ GRADE 8 MATHEMATICS · GENERAL &amp; ADVANCED</span>
 <h1>Find x.<span>Find your confidence.</span></h1>
 <p>Every Grade 8 maths lesson, ready whenever you are. Watch the video, look back at the slides, then test yourself with three quick quizzes.</p>
-<div class="ctas"><a class="btn" href="start.html">▶&nbsp; Choose your class</a></div>
+<section class="lgn" id="login" aria-labelledby="lgnT">
+<div id="lgnOut"><span class="lgn-tag">STUDENT LOG-IN</span><h2 id="lgnT">Log in to start</h2>
+<p class="lgn-p">Type the student code Mr Hares gave you. You don't need your name.</p>
+<form id="lgnF" autocomplete="off"><label for="lgnC">Student code</label>
+<div class="lgn-row"><input id="lgnC" placeholder="e.g. MOUSE-00" autocapitalize="characters" spellcheck="false"><button id="lgnB" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Log in</span></button></div>
+<div class="lgn-err" id="lgnE" role="alert"></div></form>
+<p class="lgn-help"><b>Lost your code?</b> Ask Mr Hares in class. <a href="start.html" id="lgnSkip" hidden>Continue without logging in →</a></p></div>
+<div id="lgnIn" hidden><span class="lgn-tag">LOGGED IN</span><h2>Welcome back, <span id="lgnWho"></span>!</h2>
+<div class="lgn-acts"><a class="btn" href="start.html">▶&nbsp; Choose your class</a><a class="btn ghost2" href="my-stars.html">★ My stars</a><button type="button" class="lgn-out" id="lgnO">Log out</button></div></div>
+</section>
 <div class="fact" id="fact" aria-live="polite"><div class="fh"><span>💡 Maths fun fact</span><button id="nf" aria-label="Show another fun fact">New fact ↻</button></div><p id="ft"></p></div>
 </div>
 
@@ -195,4 +225,24 @@ document.getElementById('greet').textContent=hr<12?'Good morning! ☀️':hr<17?
 document.getElementById('today').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});}
 </script>
 <script src="rewards.js"></script>
+<script>
+{
+const R=window.HBZRewards,$=id=>document.getElementById(id);
+const nextPage=()=>{const n=new URLSearchParams(location.search).get('next');return n&&/^[a-z0-9-]+\.html(#[a-z0-9-]*)?$/i.test(n)&&n!=='index.html'?n:null};
+function show(){const me=R.student();$('lgnOut').hidden=!!me;$('lgnIn').hidden=!me;if(me)$('lgnWho').textContent=me.code;
+  if(!R.loginOn()){$('lgnSkip').hidden=false;$('lgnE').style.color='#5E5A55';$('lgnE').textContent='Log-in opens soon. For now your work is saved on this device.'}}
+show();
+if(new URLSearchParams(location.search).get('next')&&!R.student()){$('login').scrollIntoView({block:'center'});$('lgnC').focus()}
+$('lgnF').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('lgnB'),err=$('lgnE');err.style.color='';err.textContent='';
+  const v=$('lgnC').value.trim();if(!v){err.textContent='Type your student code.';return}
+  if(!R.loginOn()){err.style.color='#5E5A55';err.textContent='Log-in opens soon. For now your work is saved on this device.';return}
+  b.disabled=true;b.lastChild.textContent='Checking…';
+  const r=await R.login(v);b.disabled=false;b.lastChild.textContent='Log in';
+  if(r.ok){const n=nextPage();if(n){location.replace(n);return}show();R.refreshPill();return}
+  err.textContent=r.error==='network'?'Could not connect. Check your internet and try again.':'We don\u2019t know that code. Check your slip or ask Mr Hares.';
+});
+$('lgnO').addEventListener('click',e=>{e.target.disabled=true;R.logout()});
+}
+</script>
 </body></html>
