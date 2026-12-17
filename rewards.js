@@ -4,8 +4,8 @@
    +3 bonus for full marks on a quiz, plus any bonus stars Mr Hares gives in class. */
 (function () {
   'use strict';
-  /* Google Sheet web app link. Empty = log-in switched off (stars stay on the device only). */
-  var API_URL = '';
+  /* Google Sheet web app link. Log-in is on for the GitHub site only; elsewhere (Claude preview) stars stay on the device. */
+  var API_URL = /(^|\.)github\.io$/.test(location.hostname) ? 'https://script.google.com/macros/s/AKfycbznVWH-4GtMcVj9yp8KC8_jc-u9M7MF4hoDT_BLa2Hm9Hgvo_iv28abKo49-c_gxPEZ/exec' : '';
   var ALPH = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
   var LESSONS = ['Identify Functions', 'Function Tables', 'Construct Linear Functions', 'Compare Functions', 'Nonlinear Functions', 'Qualitative Graphs'];
   var QN = ['Warm-up', 'Practice', 'Challenge'];
