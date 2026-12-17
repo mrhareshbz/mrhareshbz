@@ -203,7 +203,7 @@ main{padding:30px clamp(16px,3.5vw,48px) 60px;max-width:1120px;width:100%;margin
 @media(max-width:600px){.opts{grid-template-columns:1fr}.dots{display:none}}
 </style>
 <div class="card runner" id="runner" hidden></div>
-<p style="font-size:13px;color:#888;margin-top:22px">Your scores are saved in this browser only.</p>
+<p style="font-size:13px;color:#888;margin-top:22px">Your scores, stars and badges are saved on this device only. <a href="my-stars.html" style="color:var(--brown);font-weight:700">See my stars →</a></p>
 </main></div>
 
 <style>
@@ -341,4 +341,5 @@ document.querySelectorAll('a[data-keep]').forEach(a=>{a.href=a.getAttribute('hre
 apply();window.addEventListener('hashchange',apply);}
 </script>
 <script>{const e=document.getElementById('tdate');if(e)e.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});}</script>
+<script src="rewards.js"></script>
 </body></html>
