@@ -1,0 +1,19 @@
+/* Phone and tablet fixes shared by every page of Mr Hares' Math Lab */
+html{-webkit-text-size-adjust:100%}
+img,video{max-width:100%}
+@media(max-width:900px){
+  .split,.grid2,.grid3{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:600px){
+  .hometop .school b,.top .school b{font-size:15px}
+  .hometop .school .ar,.top .school .ar{font-size:13px}
+  .rw-pill{padding:6px 12px 6px 9px;min-height:38px;font-size:14px}
+  .rw-pill span{display:none}
+  .grade .big{font-size:54px;top:12px;right:14px}
+  .grade h3{font-size:24px;padding-right:56px}
+  .how,.daily{padding:22px 18px}
+  .qchips{flex-wrap:wrap}
+  .qchips span{white-space:nowrap}
+  .hstep{gap:14px}
+  .daily .eq{padding:14px 16px}
+}
