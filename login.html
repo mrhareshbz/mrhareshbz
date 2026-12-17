@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student log-in · Mr Hares' Math Lab · HBZ</title>
+<meta name="claude:search" content="Student log-in page for a Grade 8 maths class website at Hamdan Bin Zayed School, in brown and cream. A hanging sign reads Mr Hares' Math Lab, a cartoon teacher points to a log-in box where students type a private student code instead of their name.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--brown:#A55F34;--dbrown:#7A4322;--tan:#D8B898;--sand:#E1CDB0;--lsand:#EFE4D2;--cream:#F9F6F0;--ink:#3A3937;--blue:#3E6E8E;--green:#5B7B4F;--red:#B4533F;--htxt:#F6EBDD}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--brown);color:var(--ink);font:16px/1.5 "DM Sans",Helvetica,Arial,sans-serif}
+h1,h2{font-family:"Josefin Sans",sans-serif;margin:0;line-height:1.08}
+:focus-visible{outline:3px solid #E0A458;outline-offset:3px}
+.top{display:flex;align-items:center;gap:16px;padding:12px max(24px,calc((100vw - 1200px)/2));border-bottom:1px solid rgba(246,235,221,.18)}
+.top img{width:58px;height:58px;display:block}
+.top b{display:block;font:700 19px "Josefin Sans";color:#fff}.top .ar{font:600 15px Arial,sans-serif;color:#E8CFB2}
+main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:40px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:44px}
+.left{flex:999 1 440px;display:flex;flex-direction:column;gap:12px}
+.sign{width:330px;max-width:100%;transform:rotate(-2deg)}
+.sign svg{display:block;width:100%;height:auto;margin-bottom:-4px}
+.sign .pl{background:#7A4322;border:5px solid #5A3218;border-radius:12px;padding:12px 16px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.sign small{display:block;font:700 12px "Josefin Sans";letter-spacing:4px;color:#E1CDB0}
+.sign strong{display:block;font:700 25px/1.15 "Josefin Sans";color:#FFFDF8;margin:4px 0 2px;white-space:nowrap}
+.sign em{font-size:14px;color:#EADBC6}
+.hello{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:14px}
+.hello div{flex:1 1 260px}
+.left h1{font-size:clamp(40px,5vw,54px);color:#fff}.left h1 span{display:block;color:#F0D9BE}
+.left p{color:var(--htxt);font-size:18px;max-width:430px;margin:14px 0 0}
+.teach{width:200px;flex:none}
+.card{flex:1 1 360px;max-width:440px;background:#FFFDF8;border-radius:24px;padding:32px 32px 26px;box-shadow:0 18px 44px rgba(58,32,15,.28);border-top:8px solid var(--dbrown)}
+.tag{display:inline-block;background:var(--lsand);color:var(--dbrown);border-radius:30px;padding:6px 14px;font:700 13px "Josefin Sans";letter-spacing:1px}
+.card h2{font-size:30px;margin:14px 0 6px}
+.card p{margin:0 0 20px;color:#5E5A55;font-size:15px}
+label{display:block;font:700 15px "Josefin Sans";margin-bottom:7px}
+input{width:100%;height:56px;border:2px solid var(--sand);border-radius:14px;padding:0 16px;font:700 22px "Josefin Sans";letter-spacing:2px;text-transform:uppercase;color:var(--ink);background:#fff}
+input::placeholder{letter-spacing:1px;font-weight:600;color:#A79E93;text-transform:none}
+button{width:100%;height:54px;margin-top:16px;border:0;border-radius:30px;background:var(--brown);color:#fff;font:700 18px "Josefin Sans";cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+button[disabled]{opacity:.6;cursor:wait}
+.err{min-height:24px;margin-top:12px;color:var(--red);font-weight:700;font-size:15px}
+.help{margin-top:10px;padding-top:16px;border-top:1.5px solid var(--lsand);font-size:14px;color:#5E5A55}
+.help b{color:var(--ink)}
+.motto{background:var(--sand);text-align:center;padding:12px;font:700 15px "Josefin Sans";letter-spacing:3px;color:var(--dbrown)}
+@media(max-width:600px){.top{padding:10px 16px}.top img{width:48px;height:48px}.top b{font-size:16px}main{padding:24px 16px;gap:26px}.teach{display:none}.card{padding:26px 20px 22px}.sign strong{font-size:22px}}
+</style><link rel="stylesheet" href="mobile.css"></head>
+<body data-no-pill>
+<header class="top"><img src="hbz-logo.png" alt="Hamdan Bin Zayed School"><div><b>Hamdan Bin Zayed School</b><span class="ar" lang="ar" dir="rtl">مدرسة حمدان بن زايد</span></div></header>
+<main>
+<div class="left">
+<div class="sign" aria-hidden="true"><svg viewBox="0 0 360 50"><path d="M40 50 L180 8 L320 50" fill="none" stroke="#E1CDB0" stroke-width="2.5"/><circle cx="180" cy="8" r="7" fill="#F6EBDD"/></svg><div class="pl"><small>WELCOME TO</small><strong>Mr Hares' Math Lab</strong><em>where x always gets found</em></div></div>
+<div class="hello"><div><h1>Find x.<span>Find your confidence.</span></h1><p>Log in to watch your lessons, try the quizzes and collect stars and badges.</p></div>
+<svg class="teach" viewBox="0 0 320 490" role="img" aria-label="Cartoon teacher pointing to the log-in box and saying: Log in to start!"><rect x="168" y="6" width="146" height="78" rx="24" fill="#F6EBDD"/><path d="M190 78 l-8 22 26 -16z" fill="#F6EBDD"/><text x="241" y="40" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="22" fill="#7A4322">Log in</text><text x="241" y="66" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="22" fill="#7A4322">to start!</text><g transform="translate(110 470)"><ellipse cx="0" cy="4" rx="95" ry="14" fill="#000" opacity=".15"/><rect x="-36" y="-140" width="30" height="134" rx="12" fill="#2A3447"/><rect x="6" y="-140" width="30" height="134" rx="12" fill="#2A3447"/><ellipse cx="-24" cy="-4" rx="28" ry="11" fill="#1E1A18"/><ellipse cx="24" cy="-4" rx="28" ry="11" fill="#1E1A18"/><path d="M-62 -312 C -88 -270 -92 -228 -84 -186" stroke="#2E3D55" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="-84" cy="-176" r="15" fill="#F1C7A5"/><path d="M-70 -300 C -70 -322 -52 -332 -30 -332 L 30 -332 C 52 -332 70 -322 70 -300 L 74 -130 L -74 -130 Z" fill="#2E3D55"/><path d="M-26 -332 L 0 -262 L 26 -332 Z" fill="#fff"/><path d="M-8 -322 L 8 -322 L 12 -238 L 0 -224 L -12 -238 Z" fill="#A55F34"/><path d="M-30 -332 L -6 -250 L -22 -230 L -40 -300 Z" fill="#24314A"/><path d="M30 -332 L 6 -250 L 22 -230 L 40 -300 Z" fill="#24314A"/><circle cx="0" cy="-200" r="4.5" fill="#1A2233"/><circle cx="0" cy="-170" r="4.5" fill="#1A2233"/><path d="M60 -310 C 92 -318 122 -330 146 -350" stroke="#2E3D55" stroke-width="32" fill="none" stroke-linecap="round"/><circle cx="154" cy="-356" r="15" fill="#F1C7A5"/><rect x="-14" y="-352" width="28" height="26" rx="6" fill="#F1C7A5"/><circle cx="-47" cy="-392" r="11" fill="#E9B894"/><circle cx="47" cy="-392" r="11" fill="#E9B894"/><ellipse cx="0" cy="-394" rx="47" ry="54" fill="#F1C7A5"/><path d="M-49 -398 C -56 -448 -20 -464 6 -460 C 34 -458 58 -440 50 -398 C 46 -418 36 -428 22 -430 C 4 -432 -12 -442 -20 -436 C -30 -430 -43 -420 -49 -398 Z" fill="#6B4630"/><ellipse cx="-19" cy="-392" rx="4.8" ry="5.6" fill="#2B211C"/><ellipse cx="19" cy="-392" rx="4.8" ry="5.6" fill="#2B211C"/><g fill="none" stroke="#2B211C" stroke-width="3.6"><rect x="-35" y="-405" width="31" height="25" rx="8"/><rect x="4" y="-405" width="31" height="25" rx="8"/><path d="M-4 -396 q4 -4 8 0 M-35 -398 L-47 -400 M35 -398 L47 -400"/></g><path d="M-31 -415 q10 -6 21 -2 M10 -417 q11 -4 21 2" stroke="#5A3A26" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M-15 -363 q15 13 30 0" stroke="#8A3A2C" stroke-width="4.5" fill="none" stroke-linecap="round"/></g></svg>
+</div>
+</div>
+<section class="card" aria-labelledby="lt">
+<span class="tag">STUDENT LOG-IN</span>
+<h2 id="lt">Welcome back!</h2>
+<p>Type the student code Mr Hares gave you. You don't need your name.</p>
+<form id="f" autocomplete="off">
+<label for="code">Student code</label>
+<input id="code" name="code" placeholder="e.g. MOUSE-00" autocapitalize="characters" spellcheck="false" required>
+<button id="go" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Log in</button>
+<div class="err" id="err" role="alert"></div>
+</form>
+<div class="help"><b>Lost your code?</b> Ask Mr Hares in class. Keep your code private: anyone with it can see your work.</div>
+</section>
+</main>
+<div class="motto">ASPIRE, COMMIT, ACHIEVE.</div>
+<script src="rewards.js"></script>
+<script>
+{
+const R=window.HBZRewards,f=document.getElementById('f'),b=document.getElementById('go'),err=document.getElementById('err');
+const next=()=>{const n=new URLSearchParams(location.search).get('next')||'index.html';return /^[a-z0-9-]+\.html(#[a-z0-9-]*)?$/i.test(n)?n:'index.html'};
+if(!R.loginOn()){err.style.color='#5E5A55';err.textContent='Log-in is not switched on yet. Your work is saved on this device.';}
+else if(R.student()){location.replace(next())}
+f.addEventListener('submit',async e=>{
+  e.preventDefault();err.textContent='';
+  const v=document.getElementById('code').value.trim();
+  if(!v){err.textContent='Type your student code.';return}
+  b.disabled=true;b.lastChild.textContent='Checking…';
+  const r=await R.login(v);
+  if(r.ok){location.replace(next());return}
+  b.disabled=false;b.lastChild.textContent='Log in';
+  err.textContent=r.error==='network'?'Could not connect. Check your internet and try again.':r.error==='off'?'Log-in is not switched on yet.':'We don\u2019t know that code. Check your slip or ask Mr Hares.';
+});
+}
+</script>
+</body></html>

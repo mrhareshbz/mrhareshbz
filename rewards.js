@@ -4,6 +4,8 @@
    +3 bonus for full marks on a quiz, plus any bonus stars Mr Hares gives in class. */
 (function () {
   'use strict';
+  /* Google Sheet web app link. Empty = log-in switched off (stars stay on the device only). */
+  var API_URL = '';
   var ALPH = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
   var LESSONS = ['Identify Functions', 'Function Tables', 'Construct Linear Functions', 'Compare Functions', 'Nonlinear Functions', 'Qualitative Graphs'];
   var QN = ['Warm-up', 'Practice', 'Challenge'];
@@ -226,6 +228,7 @@
       var r = rw(); markToday(r); var nb = newBadges(r); saveRw(r);
       toast('Video watched! +1 star', 'Now try the quizzes');
       badgeToasts(nb); refreshPill(true);
+      sync({ what: 'Watched the video', lesson: L });
     });
 
     new MutationObserver(function () {
@@ -254,7 +257,60 @@
       res.appendChild(p);
       att = null;
       refreshPill(true);
+      sync({ what: 'Finished a quiz', lesson: L, quiz: k, score: s });
     }).observe(runner, { childList: true });
+  }
+
+
+  /* student log-in (no names: a code like TIGER-23) and saving to the Google Sheet */
+  var KEYS = ['mhml-lesson1', 'mhml-lesson2', 'mhml-lesson3', 'mhml-lesson4', 'mhml-lesson5', 'mhml-lesson6', 'mhml-rewards', 'mhml-pending'];
+  function student() { try { return JSON.parse(localStorage.getItem('mhml-student') || 'null'); } catch (e) { return null; } }
+  function snapshot() { return { lessons: [1, 2, 3, 4, 5, 6].map(lessonState), rewards: rw() }; }
+  function sync(ev) {
+    var s = student();
+    if (!API_URL || !s) return Promise.resolve(false);
+    var r = rw(), e = earned(r);
+    var body = JSON.stringify({ code: s.code, data: snapshot(), stars: total(r), badges: BADGES.filter(function (b) { return e[b.id]; }).length, event: ev || null });
+    try { localStorage.setItem('mhml-pending', '1'); } catch (x) {}
+    return fetch(API_URL, { method: 'POST', body: body, keepalive: body.length < 60000 })
+      .then(function (res) { return res.json(); })
+      .then(function (j) { if (j && j.ok) { try { localStorage.removeItem('mhml-pending'); } catch (x) {} return true; } return false; })
+      .catch(function () { return false; });
+  }
+  function clearLocal() { KEYS.forEach(function (k) { try { localStorage.removeItem(k); } catch (x) {} }); }
+  function login(code) {
+    code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    var m = code.match(/^([A-Z]+?)(\d+)$/);
+    if (m) code = m[1] + '-' + m[2];
+    if (!API_URL) return Promise.resolve({ ok: false, error: 'off' });
+    return fetch(API_URL + '?action=login&code=' + encodeURIComponent(code))
+      .then(function (res) { return res.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) return { ok: false, error: (j && j.error) || 'unknown' };
+        clearLocal();
+        var d = j.data;
+        try {
+          if (d && Array.isArray(d.lessons)) d.lessons.forEach(function (l, i) { if (l && Array.isArray(l.best)) localStorage.setItem('mhml-lesson' + (i + 1), JSON.stringify({ watched: !!l.watched, best: l.best })); });
+          if (d && d.rewards) localStorage.setItem('mhml-rewards', JSON.stringify(d.rewards));
+          localStorage.setItem('mhml-student', JSON.stringify({ code: j.code, cls: j.cls }));
+        } catch (x) {}
+        return { ok: true, code: j.code };
+      })
+      .catch(function () { return { ok: false, error: 'network' }; });
+  }
+  function logout() {
+    return sync({ what: 'Logged out' }).then(function () {
+      clearLocal();
+      try { localStorage.removeItem('mhml-student'); } catch (x) {}
+      location.href = 'login.html';
+    });
+  }
+  function gate() {
+    if (!API_URL || student()) return false;
+    var page = location.pathname.split('/').pop() || 'index.html';
+    if (page === 'login.html' || page === 'check.html') return false;
+    location.replace('login.html?next=' + encodeURIComponent(page + location.hash));
+    return true;
   }
 
   window.HBZRewards = {
@@ -262,9 +318,15 @@
     fnv: fnv, dayIdx: dayIdx, fmtDay: fmtDay, encode: encode, decode: decode,
     lessonState: lessonState, lessonStars: lessonStars, rw: rw, saveRw: saveRw, markToday: markToday,
     total: total, lvl: lvl, earned: earned, newBadges: newBadges, streak: streak,
-    badgeSVG: badgeSVG, starSVG: starSVG, toast: toast, badgeToasts: badgeToasts, refreshPill: refreshPill
+    badgeSVG: badgeSVG, starSVG: starSVG, toast: toast, badgeToasts: badgeToasts, refreshPill: refreshPill,
+    student: student, sync: sync, login: login, logout: logout, loginOn: function () { return !!API_URL; }
   };
 
-  function init() { addPill(); hookLesson(); }
+  function init() {
+    if (redirected) return;
+    addPill(); hookLesson();
+    if (API_URL && student() && localStorage.getItem('mhml-pending')) sync(null);
+  }
+  var redirected = gate();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

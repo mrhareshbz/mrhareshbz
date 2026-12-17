@@ -52,6 +52,8 @@ main{max-width:1240px;margin:0 auto;padding:34px clamp(16px,3.5vw,40px) 60px}
 .teacher input{height:46px;border:2px solid var(--sand);border-radius:12px;padding:0 14px;font:16px "DM Sans";width:200px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:2px solid var(--brown);background:var(--brown);color:#fff;font:700 15px "Josefin Sans";padding:8px 18px;border-radius:30px}
 .btn.ghost{background:#fff;color:var(--brown)}
+.who{margin-top:14px!important;font:600 16px "Josefin Sans"!important;color:#F6EBDD}.who b{color:#fff;letter-spacing:1px}
+.lo{background:#FFFDF8;color:var(--dbrown);border:0;border-radius:20px;padding:6px 14px;font:700 14px "Josefin Sans";min-height:36px;margin-left:6px}
 .msg{font-size:14px;color:var(--red);min-height:20px}
 footer{background:var(--sand);padding:20px max(3vw,16px);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:700 15px "Josefin Sans";color:var(--dbrown)}
 @media(max-width:900px){.hero .in{grid-template-columns:1fr}.badges{grid-template-columns:repeat(2,minmax(0,1fr))}.ls{grid-template-columns:1fr}}
@@ -61,7 +63,7 @@ footer{background:var(--sand);padding:20px max(3vw,16px);display:flex;justify-co
 
 <section class="hero"><div class="in">
 <div><span class="k">MR HARES' MATH LAB</span><h1>My stars &amp; badges</h1>
-<p>Watch the videos and do the quizzes to collect stars and unlock badges. Show Mr Hares your codes in class to get your rewards.</p></div>
+<p>Watch the videos and do the quizzes to collect stars and unlock badges. Show Mr Hares your codes in class to get your rewards.</p><p class="who" id="who"></p></div>
 <div class="tot"><div class="row" id="trow"></div><div class="bar"><i id="tbar"></i></div><div class="sm" id="tnext"></div><div class="lv" id="tlv"></div></div>
 </div></section>
 
@@ -101,6 +103,8 @@ function render(){
       return `<div class="q"><b>Quiz ${k+1} · ${R.QN[k]}</b>${b===null||b===undefined?'<span class="none">Not done yet</span>':`Best: ${b}/5${c?`<br><span class="code">${R.encode(L,k,c.s,c.d)}</span>`:''}`}</div>`}).join('');
     return `<div class="ls"><div><h3><a href="lesson-5-${L}.html">Lesson 5-${L}: ${name}</a></h3><div class="meta">${s.watched?'✓ Video watched':'Video not watched yet'} · ${R.lessonStars(s)} stars</div></div><div class="qs">${qs}</div></div>`}).join('');
   $('#bonusN').textContent=r.bonus||0;
+  const me=R.student();
+  $('#who').innerHTML=me?`Logged in as <b>${me.code}</b> · <button class="lo" id="lo">Log out</button>`:'';
   R.refreshPill();
 }
 render();
@@ -115,7 +119,9 @@ document.addEventListener('click',e=>{
   if(g){r.given[g.dataset.give]=true}
   if(b){r.bonus=(r.bonus||0)+(+b.dataset.bonus);R.toast('+'+b.dataset.bonus+' bonus star'+(b.dataset.bonus==='1'?'':'s'),'From Mr Hares')}
   const nb=R.newBadges(r);R.saveRw(r);R.badgeToasts(nb);render();
+  R.sync({what:g?('Badge from Mr Hares: '+g.dataset.give):('Bonus stars from Mr Hares: +'+b.dataset.bonus)});
 });
+document.addEventListener('click',e=>{if(e.target.closest('#lo')){e.target.disabled=true;R.logout()}});
 }
 </script>
 </body></html>
