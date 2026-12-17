@@ -239,7 +239,7 @@ $('lgnF').addEventListener('submit',async e=>{
   if(!R.loginOn()){err.style.color='#5E5A55';err.textContent='Log-in opens soon. For now your work is saved on this device.';return}
   b.disabled=true;b.lastChild.textContent='Checking…';
   const r=await R.login(v);b.disabled=false;b.lastChild.textContent='Log in';
-  if(r.ok){const n=nextPage();if(n){location.replace(n);return}show();R.refreshPill();return}
+  if(r.ok){const n=nextPage();if(n){location.replace(n);return}show();R.refreshPill();R.lockStream();return}
   err.textContent=r.error==='network'?'Could not connect. Check your internet and try again.':'We don\u2019t know that code. Check your slip or ask Mr Hares.';
 });
 $('lgnO').addEventListener('click',e=>{e.target.disabled=true;R.logout()});

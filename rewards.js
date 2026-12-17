@@ -314,17 +314,42 @@
     return true;
   }
 
+
+  /* keep each logged-in student inside their own stream (General or Advanced) */
+  function streamOf(cls) { cls = String(cls || ''); return /general/i.test(cls) ? 'general' : /advanced/i.test(cls) ? 'advanced' : null; }
+  function lockStream() {
+    var me = student(), st = me && streamOf(me.cls);
+    if (!st) return false;
+    var other = st === 'general' ? 'advanced' : 'general';
+    var page = location.pathname.split('/').pop() || 'index.html';
+    var only = document.body && document.body.getAttribute('data-stream-only');
+    if (only && only !== st) { location.replace('grade-8.html#' + st); return true; }
+    if (/^(grade-8|module-\d+|lesson-[\d-]+)\.html$/.test(page) && location.hash.slice(1) !== st) location.replace('#' + st);
+    if (!document.getElementById('rw-lock')) {
+      var css = document.createElement('style');
+      css.id = 'rw-lock';
+      css.textContent = 'a[href*="#' + other + '"]:not([data-keep]),[data-s="' + other + '"],[data-s2="' + other + '"],[data-stream-only="' + other + '"],.switch{display:none!important}';
+      document.head.appendChild(css);
+    }
+    document.querySelectorAll('a[href="start.html"]').forEach(function (a) {
+      a.setAttribute('href', 'grade-8.html#' + st);
+      if (/Choose your class/.test(a.textContent)) a.innerHTML = a.innerHTML.replace('Choose your class', 'Go to my class');
+    });
+    return false;
+  }
+
   window.HBZRewards = {
     LESSONS: LESSONS, QN: QN, LEVELS: LEVELS, BADGES: BADGES, PIN_HASH: PIN_HASH,
     fnv: fnv, dayIdx: dayIdx, fmtDay: fmtDay, encode: encode, decode: decode,
     lessonState: lessonState, lessonStars: lessonStars, rw: rw, saveRw: saveRw, markToday: markToday,
     total: total, lvl: lvl, earned: earned, newBadges: newBadges, streak: streak,
     badgeSVG: badgeSVG, starSVG: starSVG, toast: toast, badgeToasts: badgeToasts, refreshPill: refreshPill,
-    student: student, sync: sync, login: login, logout: logout, loginOn: function () { return !!API_URL; }
+    student: student, sync: sync, login: login, logout: logout, lockStream: lockStream, streamOf: streamOf, loginOn: function () { return !!API_URL; }
   };
 
   function init() {
     if (redirected) return;
+    if (lockStream()) return;
     addPill(); hookLesson();
     var me = student();
     if (me) document.querySelectorAll('p').forEach(function (el) {
