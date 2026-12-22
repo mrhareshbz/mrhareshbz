@@ -7,7 +7,11 @@
   /* Google Sheet web app link. Log-in is on for the GitHub site only; elsewhere (Claude preview) stars stay on the device. */
   var API_URL = /(^|\.)github\.io$/.test(location.hostname) ? 'https://script.google.com/macros/s/AKfycbznVWH-4GtMcVj9yp8KC8_jc-u9M7MF4hoDT_BLa2Hm9Hgvo_iv28abKo49-c_gxPEZ/exec' : '';
   var ALPH = '23456789BCDFGHJKMNPQRSTVWXZ'; // no vowels, 0/1 or Y, so codes can never spell words
-  var LESSONS = ['Identify Functions', 'Function Tables', 'Construct Linear Functions', 'Compare Functions', 'Nonlinear Functions', 'Qualitative Graphs'];
+  var LESSONS = ['Identify Functions', 'Function Tables', 'Construct Linear Functions', 'Compare Functions', 'Nonlinear Functions', 'Qualitative Graphs',
+    'Solve Systems by Graphing', 'Determine Number of Solutions', 'Solve Systems by Substitution'];
+  /* lesson numbers, in the same order as LESSONS. Always add new lessons at the END: saved scores use the position (1, 2, 3 …). */
+  var NUMS = ['5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '6-1', '6-2', '6-3'];
+  var ALL = NUMS.map(function (_, i) { return i + 1; });
   var QN = ['Warm-up', 'Practice', 'Challenge'];
   var LEVELS = [{ n: 'Bronze Star', at: 20, c: '#B87333' }, { n: 'Silver Star', at: 50, c: '#9AA3AD' }, { n: 'Gold Star', at: 100, c: '#E8B04B' }];
   var EPOCH = Date.UTC(2026, 8, 1);
@@ -46,7 +50,7 @@
     var d = p % 1024; p = Math.floor(p / 1024);
     var s = p % 6; p = Math.floor(p / 6);
     var k = p % 3, L = Math.floor(p / 3);
-    if (L < 1 || L > 6) return null;
+    if (L < 1 || L > NUMS.length) return null;
     var today = dayIdx(), dd = d;
     while (dd + 1024 <= today) dd += 1024;
     return { L: L, k: k, s: s, d: dd };
@@ -67,7 +71,7 @@
   function saveRw(r) { try { localStorage.setItem('mhml-rewards', JSON.stringify(r)); } catch (e) {} }
   function markToday(r) { var d = dayIdx(); if (r.days.indexOf(d) < 0) { r.days.push(d); r.days.sort(function (a, b) { return a - b; }); if (r.days.length > 60) r.days = r.days.slice(-60); } }
   function lessonStars(st) { var n = st.watched ? 1 : 0; st.best.forEach(function (b) { if (b !== null && b !== undefined) { n += b; if (b === 5) n += 3; } }); return n; }
-  function total(r) { var n = (r || rw()).bonus || 0; for (var L = 1; L <= 6; L++) n += lessonStars(lessonState(L)); return n; }
+  function total(r) { var n = (r || rw()).bonus || 0; for (var L = 1; L <= NUMS.length; L++) n += lessonStars(lessonState(L)); return n; }
   function streak(days) {
     var set = {}, best = 0; days.forEach(function (d) { set[d] = 1; });
     days.forEach(function (d) { if (!set[d - 1]) { var n = 1; while (set[d + n]) n++; if (n > best) best = n; } });
@@ -93,13 +97,13 @@
   ];
   function earned(r) {
     r = r || rw();
-    var ls = [1, 2, 3, 4, 5, 6].map(lessonState);
+    var ls = ALL.map(lessonState);
     var done = ls.map(function (s) { return s.watched && s.best.every(function (b) { return b !== null && b !== undefined; }); });
     return {
       first: ls.some(function (s) { return s.watched; }),
       lesson: done.some(Boolean),
       master: ls.some(function (s) { return s.best[2] === 5; }),
-      module5: done.every(Boolean),
+      module5: done.slice(0, 6).every(Boolean),
       roll: streak(r.days) >= 5,
       early: !!r.given.early,
       comeback: !!r.improved,
@@ -201,9 +205,9 @@
   /* lesson page hooks */
   function hookLesson() {
     var runner = document.getElementById('runner');
-    var m = location.pathname.match(/lesson-5-(\d)/) || document.title.match(/Lesson 5-(\d)/);
-    if (!runner || !m) return;
-    var L = +m[1], att = null;
+    var m = location.pathname.match(/lesson-(\d-\d)/) || document.title.match(/Lesson (\d-\d)/);
+    var L = m ? NUMS.indexOf(m[1]) + 1 : 0, att = null;
+    if (!runner || !L) return;
 
     document.addEventListener('click', function (e) {
       var s = e.target.closest('.qz,[data-start],#m-q0,#m-q1,#m-q2');
@@ -229,7 +233,7 @@
       var r = rw(); markToday(r); var nb = newBadges(r); saveRw(r);
       toast('Video watched! +1 star', 'Now try the quizzes');
       badgeToasts(nb); refreshPill(true);
-      sync({ what: 'Watched the video', lesson: L });
+      sync(lessonEvent('Watched the video', L));
     });
 
     new MutationObserver(function () {
@@ -253,20 +257,27 @@
         '<div class="rw-tot"><div class="rw-top"><span>Your stars: ' + t + '</span><em>' + (lv.cur ? lv.cur.n + ' reached!' : 'Next: Bronze Star') + '</em></div>' +
         '<div class="rw-bar"><i style="width:' + lv.pct + '%"></i></div><span class="rw-sm">' + lv.txt + '</span></div>' +
         '<div class="rw-code"><small>SHOW MR HARES THIS SCREEN</small><b>' + encode(L, k, s, d) + '</b>' +
-        '<span>Lesson 5-' + L + ' · Quiz ' + (k + 1) + ' ' + QN[k] + ' · ' + s + '/5 · ' + when + '</span></div>' +
+        '<span>Lesson ' + NUMS[L - 1] + ' · Quiz ' + (k + 1) + ' ' + QN[k] + ' · ' + s + '/5 · ' + when + '</span></div>' +
         '<a class="rw-link" href="my-stars.html">See all my stars and badges →</a>';
       res.appendChild(p);
       att = null;
       refreshPill(true);
-      sync({ what: 'Finished a quiz', lesson: L, quiz: k, score: s });
+      sync(lessonEvent('Finished a quiz', L, k, s));
     }).observe(runner, { childList: true });
   }
 
 
   /* student log-in (no names: a code like TIGER-23) and saving to the Google Sheet */
-  var KEYS = ['mhml-lesson1', 'mhml-lesson2', 'mhml-lesson3', 'mhml-lesson4', 'mhml-lesson5', 'mhml-lesson6', 'mhml-rewards', 'mhml-pending'];
+  var KEYS = ALL.map(function (L) { return 'mhml-lesson' + L; }).concat(['mhml-rewards', 'mhml-pending']);
   function student() { try { return JSON.parse(localStorage.getItem('mhml-student') || 'null'); } catch (e) { return null; } }
-  function snapshot() { return { lessons: [1, 2, 3, 4, 5, 6].map(lessonState), rewards: rw() }; }
+  function snapshot() { return { lessons: ALL.map(lessonState), rewards: rw() }; }
+  /* Module 5 events keep the lesson number the sheet already knows; later modules put it in the text too, so the Activity tab is always right. */
+  function lessonEvent(what, L, k, s) {
+    var e = { what: L <= 6 ? what : NUMS[L - 1] + ': ' + what, num: NUMS[L - 1] };
+    if (L <= 6) e.lesson = L;
+    if (k !== undefined) { e.quiz = k; e.score = s; }
+    return e;
+  }
   function sync(ev) {
     var s = student();
     if (!API_URL || !s) return Promise.resolve(false);
@@ -339,7 +350,7 @@
   }
 
   window.HBZRewards = {
-    LESSONS: LESSONS, QN: QN, LEVELS: LEVELS, BADGES: BADGES, PIN_HASH: PIN_HASH,
+    LESSONS: LESSONS, NUMS: NUMS, QN: QN, LEVELS: LEVELS, BADGES: BADGES, PIN_HASH: PIN_HASH,
     fnv: fnv, dayIdx: dayIdx, fmtDay: fmtDay, encode: encode, decode: decode,
     lessonState: lessonState, lessonStars: lessonStars, rw: rw, saveRw: saveRw, markToday: markToday,
     total: total, lvl: lvl, earned: earned, newBadges: newBadges, streak: streak,

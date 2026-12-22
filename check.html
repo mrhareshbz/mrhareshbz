@@ -54,7 +54,7 @@ $('#go').addEventListener('click',()=>{
   if(!lines.length){$('#out').innerHTML='<p class="sum">Type at least one code.</p>';return}
   let good=0;
   const rows=lines.map(c=>{const d=R.decode(c);if(!d)return `<tr class="badrow"><td class="c">${esc(c.toUpperCase())}</td><td colspan="4" class="bad">✗ Not a valid code: check the letters</td></tr>`;
-    good++;return `<tr><td class="c">${esc(c.toUpperCase())}</td><td>Lesson 5-${d.L}: ${R.LESSONS[d.L-1]}</td><td>Quiz ${d.k+1} · ${R.QN[d.k]}</td><td><b>${d.s} / 5</b>${d.s===5?' ★':''}</td><td>${R.fmtDay(d.d,true)} <span class="ok">✓</span></td></tr>`}).join('');
+    good++;return `<tr><td class="c">${esc(c.toUpperCase())}</td><td>Lesson ${R.NUMS[d.L-1]}: ${R.LESSONS[d.L-1]}</td><td>Quiz ${d.k+1} · ${R.QN[d.k]}</td><td><b>${d.s} / 5</b>${d.s===5?' ★':''}</td><td>${R.fmtDay(d.d,true)} <span class="ok">✓</span></td></tr>`}).join('');
   $('#out').innerHTML=`<p class="sum">${good} of ${lines.length} codes are real</p><div class="tbl"><table><thead><tr><th>Code</th><th>Lesson</th><th>Quiz</th><th>Score</th><th>Date</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 });
 $('#clear').addEventListener('click',()=>{$('#codes').value='';$('#out').innerHTML='';$('#codes').focus()});

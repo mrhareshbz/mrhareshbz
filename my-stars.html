@@ -101,7 +101,7 @@ function render(){
     const L=i+1,s=R.lessonState(L);
     const qs=[0,1,2].map(k=>{const b=s.best[k],c=r.codes[L+'-'+k];
       return `<div class="q"><b>Quiz ${k+1} · ${R.QN[k]}</b>${b===null||b===undefined?'<span class="none">Not done yet</span>':`Best: ${b}/5${c?`<br><span class="code">${R.encode(L,k,c.s,c.d)}</span>`:''}`}</div>`}).join('');
-    return `<div class="ls"><div><h3><a href="lesson-5-${L}.html">Lesson 5-${L}: ${name}</a></h3><div class="meta">${s.watched?'✓ Video watched':'Video not watched yet'} · ${R.lessonStars(s)} stars</div></div><div class="qs">${qs}</div></div>`}).join('');
+    return `<div class="ls"><div><h3><a href="lesson-${R.NUMS[i]}.html">Lesson ${R.NUMS[i]}: ${name}</a></h3><div class="meta">${s.watched?'✓ Video watched':'Video not watched yet'} · ${R.lessonStars(s)} stars</div></div><div class="qs">${qs}</div></div>`}).join('');
   $('#bonusN').textContent=r.bonus||0;
   const me=R.student();
   $('#who').innerHTML=me?`Logged in as <b>${me.code}</b> · <button class="lo" id="lo">Log out</button>`:'';
