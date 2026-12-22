@@ -105,13 +105,17 @@
     if (i < 0 || !runner) return;
     var nx = ORDER[i + 1], pv = ORDER[i - 1], mod = n.split('-')[0], x = info(n), el = document.getElementById('mp-next');
     if (!el) { el = document.createElement('nav'); el.id = 'mp-next'; el.setAttribute('aria-label', 'Next and previous lesson'); runner.insertAdjacentElement('afterend', el); }
+    /* shown only when all three quizzes are done, so nothing distracts from them */
+    var quizzes = R.lessonState(R.NUMS.indexOf(n) + 1).best.every(function (b) { return b !== null && b !== undefined; });
+    el.hidden = !quizzes;
+    if (!quizzes) { el.innerHTML = ''; return; }
     var newMod = nx && nx.split('-')[0] !== mod;
     var html = nx
-      ? '<a class="mp-card' + (x.done ? ' ready' : '') + '" data-keep href="' + url(nx) + '"><img src="' + INFO[nx] + '" alt="" loading="lazy"><span class="mp-t"><small>' +
-        (x.done ? '✓ LESSON FINISHED · ' : '') + (newMod ? 'NEXT UP: MODULE ' + nx.split('-')[0] : 'NEXT UP') + '</small><b>' + nx + ' ' + name(nx) + '</b><em>' +
-        (x.done ? (x.low ? 'Tip: try Quiz ' + x.low + ' again first to boost your score.' : 'Great work. You are ready for this one.') : 'Finish all 4 steps here first if you can: ' + x.count + ' of 4 done.') + '</em></span><span class="mp-go">Next lesson →</span></a>'
-      : '<a class="mp-card' + (x.done ? ' ready' : '') + '" data-keep href="module-' + mod + '.html#' + stream() + '"><span class="mp-t"><small>' + (x.done ? '✓ LESSON FINISHED' : 'NEWEST LESSON') + '</small><b>' +
-        (x.done ? 'You are up to date!' : 'This is the newest lesson') + '</b><em>The next lesson will appear on the Module ' + mod + ' page.</em></span><span class="mp-go">Back to Module ' + mod + ' →</span></a>';
+      ? '<a class="mp-card' + ' ready' + '" data-keep href="' + url(nx) + '"><img src="' + INFO[nx] + '" alt="" loading="lazy"><span class="mp-t"><small>' +
+        (x.done ? '✓ LESSON FINISHED · ' : '✓ QUIZZES DONE · ') + (newMod ? 'NEXT UP: MODULE ' + nx.split('-')[0] : 'NEXT UP') + '</small><b>' + nx + ' ' + name(nx) + '</b><em>' +
+        (x.low ? 'Tip: try Quiz ' + x.low + ' again first to boost your score.' : x.done ? 'Great work. You are ready for this one.' : 'Great work. Watch the video too, to finish this lesson.') + '</em></span><span class="mp-go">Next lesson →</span></a>'
+      : '<a class="mp-card' + ' ready' + '" data-keep href="module-' + mod + '.html#' + stream() + '"><span class="mp-t"><small>' + (x.done ? '✓ LESSON FINISHED' : '✓ QUIZZES DONE') + '</small><b>' +
+        'You are up to date!' + '</b><em>The next lesson will appear on the Module ' + mod + ' page.</em></span><span class="mp-go">Back to Module ' + mod + ' →</span></a>';
     el.innerHTML = html + (pv ? '<a class="mp-prev" data-keep href="' + url(pv) + '">← Previous lesson: ' + pv + ' ' + name(pv) + '</a>' : '');
   }
 

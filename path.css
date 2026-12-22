@@ -24,7 +24,7 @@ a.mp-node:hover{transform:translateY(-2px)}
 .les.ready.mp-done{border-color:#b9cbb0}.les.mp-done .go{background:var(--green)}
 
 /* next lesson card */
-#mp-next{margin-top:34px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+#mp-next:not([hidden]){margin-top:34px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .mp-card{width:100%;display:flex;align-items:center;gap:20px;background:#fff;border:2px solid var(--tan);border-radius:20px;padding:14px;text-decoration:none;color:var(--ink);transition:border-color .15s}
 .mp-card:hover{border-color:var(--brown)}
 .mp-card img{width:190px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;flex:none}
