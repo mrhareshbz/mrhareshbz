@@ -1,0 +1,62 @@
+/* "My Path" and "Next Up" (see path.js) */
+.mp-title{font:700 22px/1.2 "Josefin Sans",sans-serif;margin:2px 0 8px}
+.side .small b{color:var(--ink)}
+.mp-bar{height:10px;border-radius:6px;background:var(--lsand);overflow:hidden;margin:4px 0 8px}
+.mp-bar i{display:block;height:100%;background:var(--green);border-radius:6px}
+.side .mp-new{margin:14px 0 0;font-size:14px;color:#6B655E;text-align:center}.mp-new a{color:var(--brown);font-weight:700}
+.mp-mod{display:flex;align-items:center;gap:10px;margin-top:8px;font:600 13px "DM Sans",sans-serif;color:#6B655E;white-space:nowrap}
+.mp-mod .mp-bar{flex:1;max-width:200px;height:8px;margin:0}
+
+/* path of circles */
+.mp-path{list-style:none;margin:4px 0 16px;padding:0;display:flex;align-items:flex-start}
+.mp-path li{flex:1 1 0;display:flex;flex-direction:column;align-items:center;position:relative;margin:0;gap:7px}
+.mp-path li+li:before{content:"";position:absolute;top:25px;right:50%;width:100%;height:4px;background:var(--lsand);z-index:0}
+.mp-path li:has(.done)+li:before{background:var(--green)}
+.mp-node{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;text-decoration:none;flex:none;
+  background:conic-gradient(var(--green) var(--p,0%),var(--sand) 0);transition:transform .15s ease-out}
+.mp-node>span{width:44px;height:44px;border-radius:50%;background:#FFFDF8;color:var(--dbrown);display:grid;place-items:center;font:700 16px/1 "Josefin Sans",sans-serif;padding-top:2px}
+.mp-node.done{background:var(--green)}.mp-node.done>span{background:var(--green);color:#fff;padding:0}
+.mp-node.on{box-shadow:0 0 0 4px rgba(224,164,88,.45)}.mp-node.on>span{background:var(--brown);color:#fff}
+.mp-node.lock{background:var(--lsand)}.mp-node.lock>span{background:#FBF8F2;color:#A08F76;padding:0}
+a.mp-node:hover{transform:translateY(-2px)}
+.mp-path small{font:600 12px/1.15 "DM Sans",sans-serif;color:#6B655E;text-align:center;min-height:14px}
+.mp-path [aria-current]+small{color:var(--brown);font-weight:700}
+.les.ready.mp-done{border-color:#b9cbb0}.les.mp-done .go{background:var(--green)}
+
+/* next lesson card */
+#mp-next{margin-top:34px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.mp-card{width:100%;display:flex;align-items:center;gap:20px;background:#fff;border:2px solid var(--tan);border-radius:20px;padding:14px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.mp-card:hover{border-color:var(--brown)}
+.mp-card img{width:190px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;flex:none}
+.mp-t{flex:1;display:flex;flex-direction:column;gap:4px}.mp-t:first-child{padding-left:10px}
+.mp-t small{font:700 13px "Josefin Sans",sans-serif;letter-spacing:1px;color:var(--brown)}
+.mp-t b{font:700 24px/1.15 "Josefin Sans",sans-serif}.mp-t em{font-style:normal;font-size:15px;color:#6B655E}
+.mp-go{font:700 17px "Josefin Sans",sans-serif;color:var(--brown);border:2px solid var(--brown);padding:11px 20px;border-radius:30px;flex:none;text-align:center}
+.mp-card.ready{border-color:var(--green);background:#F6F9F3}.mp-card.ready small{color:#456039}.mp-card.ready .mp-go{background:var(--green);border-color:var(--green);color:#fff}
+.mp-prev{font:600 16px "Josefin Sans",sans-serif;color:var(--brown);padding:8px 0}
+@media(max-width:700px){.mp-card{flex-wrap:wrap;gap:14px}.mp-card img{width:100%}.mp-t{flex:1 1 100%}.mp-t:first-child{padding:4px 4px 0}.mp-go{width:100%}}
+
+/* lesson bar on phones and tablets */
+.mp-tabs{display:none}
+@media(max-width:900px){
+  .mp-tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:#FFFDF8;border-top:1.5px solid var(--sand);
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(58,32,15,.1);view-transition-name:lesson-bar}
+  .mp-tabs button{border:0;background:none;color:#6B655E;border-radius:14px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 14px/1 "Josefin Sans",sans-serif;padding:4px}
+  .mp-tabs i{font:700 17px/1 "Josefin Sans",sans-serif}
+  .mp-tabs button.ok{color:#456039}.mp-tabs button.ok i{font-size:0}.mp-tabs button.ok i:before{content:"✓";font-size:18px}
+  .mp-tabs button[aria-current]{background:var(--brown);color:#fff}
+  .mp-lesson{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .mp-lesson .rw-toasts{bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+/* slimmer top on phones: the logo goes home and the links above the title do the rest */
+@media(max-width:600px){
+  .mp-slim .hometop{min-height:0;padding:8px 14px}
+  .mp-slim .hometop .logo{width:42px;height:42px}
+  .mp-slim .hometop .nav{display:none}
+  .mp-slim .sub{display:none}
+  .mp-slim.mp-goal .sub{display:block;padding:9px 16px}
+  .mp-slim.mp-goal .sub b{display:none}.mp-slim.mp-goal .sub em{font-size:14px;line-height:1.4;display:block}
+  .mp-slim main{padding-top:20px}
+  .side{padding:18px 16px}
+  .mp-node{width:46px;height:46px}.mp-node>span{width:37px;height:37px;font-size:14px}.mp-path li+li:before{top:21px}
+}

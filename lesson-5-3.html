@@ -45,7 +45,7 @@ section.band .in{max-width:1240px;margin:0 auto;display:grid;grid-template-colum
 .side .small{font-size:14px;color:#777;margin:0}
 @media(max-width:900px){section.band .in{grid-template-columns:1fr}.hometop .nav{order:5;width:100%}}
 @media(max-width:600px){.hometop{padding:10px 16px}.hometop .logo{width:48px;height:48px}.school b{font-size:16px}.tdate{display:none}}
-</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="motion.css"></head><body>
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="path.css"></head><body class="mp-slim mp-goal">
 
 <style>
 .top{background:var(--brown);color:var(--htxt);min-height:72px;display:flex;align-items:center;gap:20px;padding:10px max(3vw,16px);flex-wrap:wrap}
@@ -341,4 +341,5 @@ apply();window.addEventListener('hashchange',apply);}
 </script>
 <script>{const e=document.getElementById('tdate');if(e)e.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});}</script>
 <script src="rewards.js"></script>
+<script src="path.js"></script>
 </body></html>
