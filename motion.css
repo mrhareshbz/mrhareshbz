@@ -1,0 +1,28 @@
+/* Page opening animations shared by every page of Mr Hares' Math Lab.
+   The page-to-page fade is switched on by the small @view-transition style in each page head (it must load first).
+   One idea everywhere: the header stays still, the page fades across, and cards rise 12px in order.
+   Everything is finished in under half a second, and nothing moves for people who ask their device to reduce motion. */
+@media (prefers-reduced-motion:no-preference){
+  .top{view-transition-name:site-top}
+  ::view-transition-group(site-top){animation-duration:.2s}
+  ::view-transition-old(root),::view-transition-new(root),::view-transition-old(site-top),::view-transition-new(site-top){animation-duration:.2s;animation-timing-function:ease-out}
+
+  @keyframes page-rise{from{opacity:0;transform:translateY(12px)}}
+  @keyframes page-fade{from{opacity:0}}
+
+  /* "backwards" lets each item go back to normal at the end, so text stays perfectly sharp */
+  .band .in>*,.hero .in>*,
+  .mods>.mod,.list>.les,.grid2>.card,.split>*,.wrap>.sect,.wrap2>h2,.wrap2>.hint,
+  main>.crumb,main>.title,main>.lead,main>.step,main>.player,main>.vnote,main>.deck,main>.learn,main>.quizzes,main>.runner,
+  main>.sect,main>.badges,main>.lessons,main>.note,main>.teacher{
+    animation:page-rise .32s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
+  .hero .in>.scene{animation-name:page-fade}
+
+  .band .in>:nth-child(2),.hero .in>:nth-child(2),main>.title,.wrap2>.hint{--d:.04s}
+  .mods>.mod,.list>.les,.grid2>.card,.split>*,main>.lead,main>.badges{--d:.06s}
+  main>.step,main>.player,main>.vnote{--d:.09s}
+  .mods>:nth-child(2),.list>:nth-child(2),.grid2>:nth-child(2),.split>:nth-child(2){--d:.09s}
+  .mods>:nth-child(3),.list>:nth-child(3){--d:.12s}
+  .mods>:nth-child(n+4),.list>:nth-child(n+4){--d:.15s}
+  main>.runner{--d:0s}
+}
