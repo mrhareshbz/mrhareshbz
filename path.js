@@ -115,59 +115,141 @@
     el.innerHTML = html + (pv ? '<a class="mp-prev" data-keep href="' + url(pv) + '">← Previous lesson: ' + pv + ' ' + name(pv) + '</a>' : '');
   }
 
-  var PARTS = [['watch', '▶', 'Video'], ['slides', '▤', 'Slides'], ['learn', 'Aa', 'Words'], ['quiz', '?', 'Quiz']];
-  function smooth() { return window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'; }
-  function jump(id) {
-    var r = document.getElementById('runner'), t = document.getElementById(id);
-    if (id === 'quiz' && r && !r.hidden) t = r; /* go back to the quiz they have open */
-    if (t) t.scrollIntoView({ behavior: smooth(), block: 'start' });
+  /* the four parts of a lesson: id, icon, short name, full name */
+  var PARTS = [['watch', '▶', 'Video', 'Video'], ['slides', '▤', 'Slides', 'Slides'], ['learn', 'Aa', 'Words', 'Key words'], ['quiz', '?', 'Quiz', 'Quizzes']];
+  /* lessons with worksheet-N.pdf and worksheet-N.jpg on the site */
+  var SHEETS = ['5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '6-1', '6-2', '6-3'];
+  function $(id) { return document.getElementById(id); }
+
+  /* slides on the whole screen; on an upright phone the slide is turned sideways so it is as big as possible */
+  function slideViewer(track) {
+    var imgs = [].slice.call(track.querySelectorAll('img')), at = 0, d = document.createElement('dialog');
+    var side = window.matchMedia('(orientation:portrait) and (max-width:900px)');
+    if (!d.showModal) return null; /* very old browsers keep the ordinary slides */
+    d.className = 'mp-view'; d.setAttribute('aria-label', 'Slides, full screen');
+    d.innerHTML = '<div class="mp-stage"><img alt=""><button type="button" class="v-prev" aria-label="Previous slide">‹</button><button type="button" class="v-next" aria-label="Next slide">›</button><button type="button" class="v-close" aria-label="Close full screen">✕</button><span class="v-n" aria-live="polite"></span></div>';
+    document.body.appendChild(d);
+    var img = d.querySelector('img'), pv = d.querySelector('.v-prev'), nx = d.querySelector('.v-next'), x0 = null;
+    function go(i) {
+      at = Math.max(0, Math.min(imgs.length - 1, i));
+      img.src = imgs[at].src; img.alt = imgs[at].alt;
+      d.querySelector('.v-n').textContent = (at + 1) + ' / ' + imgs.length;
+      pv.disabled = at === 0; nx.disabled = at === imgs.length - 1;
+      if (imgs[at + 1]) new Image().src = imgs[at + 1].src;
+    }
+    pv.addEventListener('click', function () { go(at - 1); });
+    nx.addEventListener('click', function () { go(at + 1); });
+    d.querySelector('.v-close').addEventListener('click', function () { d.close(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); } });
+    d.addEventListener('pointerdown', function (e) { x0 = e.isPrimary ? [e.clientX, e.clientY] : null; });
+    d.addEventListener('pointercancel', function () { x0 = null; });
+    d.addEventListener('pointerup', function (e) {
+      if (!x0) return;
+      var m = side.matches ? e.clientY - x0[1] : e.clientX - x0[0]; x0 = null;
+      if (Math.abs(m) > 45) go(at + (m < 0 ? 1 : -1));
+    });
+    d.addEventListener('close', function () { document.documentElement.classList.remove('mp-noscroll'); track.scrollLeft = at * (track.clientWidth + 12); });
+    return function (i) { go(i); document.documentElement.classList.add('mp-noscroll'); d.showModal(); };
   }
+
   function lessonPage(n) {
     nextCard(n);
     document.body.classList.add('mp-lesson');
-    var nav = document.createElement('nav');
-    nav.className = 'mp-tabs'; nav.setAttribute('aria-label', 'Lesson parts');
-    nav.innerHTML = PARTS.map(function (p) { return '<button type="button" data-part="' + p[0] + '"><i aria-hidden="true">' + p[1] + '</i>' + p[2] + '</button>'; }).join('');
-    document.body.appendChild(nav);
+    var track = $('track'), vid = $('vid'), slide = 0, now = 'watch';
+
+    /* pictures beside the key words */
+    if (window.HBZWords) document.querySelectorAll('.vrow').forEach(function (r) {
+      var pic = HBZWords.get(r.querySelector('b').textContent.trim());
+      r.querySelector('p').innerHTML = r.querySelector('p').innerHTML.replace(/\((\w+), (\w+)\)/g, '($1,&nbsp;$2)'); /* keep (1, 4) on one line */
+      if (pic) { r.classList.add('pic'); r.insertAdjacentHTML('afterbegin', '<span class="mp-pic">' + pic + '</span>'); }
+    });
+
+    /* put each part in its own panel, so one shows at a time */
+    var panels = {}, steps = PARTS.map(function (p) { return $(p[0]); });
+    steps.forEach(function (st, i) {
+      var box = document.createElement('section'), el = st, nx;
+      box.className = 'mp-panel'; box.setAttribute('aria-labelledby', 'mp-h-' + PARTS[i][0]);
+      st.querySelector('h2').id = 'mp-h-' + PARTS[i][0];
+      st.parentNode.insertBefore(box, st);
+      while (el && el !== steps[i + 1]) { nx = el.nextSibling; box.appendChild(el); el = nx; }
+      if (steps[i + 1]) box.insertAdjacentHTML('beforeend', '<div class="mp-on"><button type="button" class="btn" data-part="' + PARTS[i + 1][0] + '">Next: ' + PARTS[i + 1][3] + ' →</button></div>');
+      panels[PARTS[i][0]] = box;
+    });
+    if (SHEETS.indexOf(n) >= 0) {
+      var href = 'href="worksheet-' + n + '.pdf" download="Lesson ' + n + ' Worksheet.pdf"';
+      panels.learn.querySelector('.mp-on').insertAdjacentHTML('beforebegin', '<div class="card mp-ws"><img src="worksheet-' + n + '.jpg" alt="" width="300" height="424" loading="lazy"><div><h3>Practise on paper</h3><p>One page with three levels: Support, Core and Challenge. Print it, or type your answers on it.</p><a class="btn ghost" ' + href + '>Download the worksheet</a></div></div>');
+      $('qcards').insertAdjacentHTML('beforebegin', '<p class="mp-wl">Want to practise first? <a ' + href + '>Download the worksheet</a></p>');
+    }
+
+    function bar(cls, full) {
+      var nav = document.createElement('nav');
+      nav.className = cls; nav.setAttribute('aria-label', 'Lesson parts');
+      nav.innerHTML = PARTS.map(function (p, i) { return '<button type="button" data-part="' + p[0] + '"><i aria-hidden="true">' + (full ? i + 1 : p[1]) + '</i><span>' + p[full ? 3 : 2] + '</span></button>'; }).join('');
+      return nav;
+    }
+    var tabs = bar('mp-tabs'), strip = bar('mp-strip', true);
+    document.body.appendChild(tabs);
+    panels.watch.parentNode.insertBefore(strip, panels.watch);
+
     function ticks() {
-      var x = info(n), q = x.count - (R.lessonState(R.NUMS.indexOf(n) + 1).watched ? 1 : 0);
-      nav.children[0].classList.toggle('ok', x.count - q === 1);
-      nav.children[3].classList.toggle('ok', q === 3);
-      nav.children[3].lastChild.textContent = q && q < 3 ? 'Quiz ' + q + '/3' : 'Quiz';
+      var x = info(n), w = R.lessonState(R.NUMS.indexOf(n) + 1).watched, q = x.count - (w ? 1 : 0);
+      [tabs, strip].forEach(function (nav, full) {
+        nav.children[0].classList.toggle('ok', !!w);
+        nav.children[3].classList.toggle('ok', q === 3);
+        nav.children[3].querySelector('span').textContent = q && q < 3 ? (full ? 'Quizzes ' : 'Quiz ') + q + '/3' : PARTS[3][full ? 3 : 2];
+      });
+    }
+    function show(id, still) {
+      if (track && now === 'slides' && track.clientWidth) slide = Math.round(track.scrollLeft / (track.clientWidth + 12));
+      var moved = now !== id; now = id;
+      PARTS.forEach(function (p) { panels[p[0]].hidden = p[0] !== id; });
+      document.querySelectorAll('.mp-tabs button,.mp-strip button').forEach(function (b) { if (b.dataset.part === id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      document.querySelectorAll('.menu a[href^="#"]').forEach(function (a) { a.classList.toggle('mp-here', a.getAttribute('href') === '#' + id && !/^m-q/.test(a.id)); });
+      if (id !== 'watch' && vid && !vid.paused) vid.pause();
+      if (id === 'slides' && moved && track) track.scrollLeft = slide * (track.clientWidth + 12);
+      try { sessionStorage.setItem('hbz-tab', n + ':' + id); } catch (e) {}
+      if (still) return;
+      var run = $('runner'), to = id === 'quiz' && !run.hidden ? run : strip.offsetParent ? strip : panels[id];
+      if (to !== strip || to.getBoundingClientRect().top < 0) to.scrollIntoView({ block: 'start' });
     }
     ticks();
-    nav.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) jump(b.dataset.part); });
+    document.addEventListener('click', function (e) { var b = e.target.closest('button[data-part]'); if (b) show(b.dataset.part); });
 
-    /* highlight the part on screen */
-    var wait = false;
-    function spy() {
-      wait = false;
-      var on = 'watch';
-      PARTS.forEach(function (p) { var t = document.getElementById(p[0]); if (t && t.getBoundingClientRect().top < innerHeight * 0.45) on = p[0]; });
-      [].forEach.call(nav.children, function (b) { if (b.dataset.part === on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    }
-    addEventListener('scroll', function () { if (!wait) { wait = true; requestAnimationFrame(spy); } }, { passive: true });
-    spy();
+    /* these run before the page's own click code, so the right part is open when it scrolls or plays */
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.qz') && now !== 'quiz') show('quiz', true);
+      if (e.target.closest('[data-jump]')) { show('watch', true); back.hidden = false; }
+    }, true);
+    var back = document.createElement('button');
+    back.type = 'button'; back.className = 'btn green mp-back'; back.hidden = true; back.textContent = '← Back to my quiz';
+    back.addEventListener('click', function () { back.hidden = true; show('quiz'); });
+    document.querySelector('.player').insertAdjacentElement('afterend', back);
 
-    /* the side menu used to change the address to #slides, which made the page forget the student's class */
     document.querySelectorAll('.menu a[href^="#"]').forEach(function (a) {
       a.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (!/^m-q/.test(a.id)) jump(a.getAttribute('href').slice(1));
-        else if (/🔒/.test(a.textContent)) document.getElementById('quiz').scrollIntoView({ behavior: smooth(), block: 'start' });
+        e.preventDefault(); /* a plain #link would make the page forget the student's class */
+        show(/^m-q/.test(a.id) ? 'quiz' : a.getAttribute('href').slice(1));
       });
     });
 
-    var pill = document.getElementById('done-pill');
+    var open = track && slideViewer(track);
+    if (open) {
+      var here = function () { return Math.round(track.scrollLeft / (track.clientWidth + 12)); };
+      document.querySelector('.dctl').insertAdjacentHTML('beforebegin', '<button type="button" class="btn mp-full"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Full screen</button>');
+      document.querySelector('.mp-full').addEventListener('click', function () { open(here()); });
+      track.addEventListener('click', function (e) { if (e.target.tagName === 'IMG') open(here()); });
+    }
+
+    var pill = $('done-pill');
     if (pill) new MutationObserver(function () { nextCard(n); ticks(); }).observe(pill, { childList: true, characterData: true, subtree: true });
 
-    /* arrive at the exact step chosen by "Carry on" */
-    var go = null;
-    try { go = sessionStorage.getItem('hbz-go'); sessionStorage.removeItem('hbz-go'); } catch (e) {}
-    if (go && go.split(':')[0] === n) {
-      var k = +go.split(':')[1];
-      if (k > 0) setTimeout(function () { var q = document.querySelector('.qz[data-k="' + (k - 1) + '"]'); if (q) q.click(); }, 350);
-    }
+    /* arrive at the exact step chosen by "Carry on", or stay on the same part after a refresh */
+    var go = null, tab = null;
+    try { go = sessionStorage.getItem('hbz-go'); sessionStorage.removeItem('hbz-go'); tab = sessionStorage.getItem('hbz-tab'); } catch (e) {}
+    go = go && go.split(':')[0] === n ? +go.split(':')[1] : null;
+    tab = tab && tab.split(':')[0] === n && go === null ? tab.split(':')[1] : 'watch';
+    show(go > 0 ? 'quiz' : panels[tab] ? tab : 'watch', true);
+    if (go > 0) setTimeout(function () { var q = document.querySelector('.qz[data-k="' + (go - 1) + '"]'); if (q) q.click(); }, 350);
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-go]');
