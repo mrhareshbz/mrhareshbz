@@ -53,7 +53,7 @@
     'Constant rate': linear,
     'Varied rate': nonlin,
     'System of equations': l(9, 10, 9, 62, '#A55F34', 3.6) + t(18, 30, 'y = x + 1', 15, B, 'start') + t(18, 56, 'y = −x + 3', 15, O, 'start'),
-    'Solution': cross + dot(46, 36, G, 6) + halo(76, 24, '(x, y)', 14, G),
+    'Solution': l(12, 62, 80, 10) + l(12, 10, 80, 62, O) + dot(46, 36, G, 6.5) + t(76, 41, '(x, y)', 14, G),
     'Point of intersection': cross + dot(46, 36, G, 5) + '<circle cx="46" cy="36" r="11" stroke="' + G + '" stroke-width="2.6"/>',
     'Parallel lines': par,
     'No solution': par + p('M72 48l12 12m0-12l-12 12', R, 3.4),
