@@ -113,3 +113,8 @@ a.mp-node:hover{transform:translateY(-2px)}
 .mp-stage .v-close{right:10px;top:10px;font-size:22px}
 .v-n{position:absolute;left:0;width:72px;bottom:16px;text-align:center;color:#F6EBDD;font:700 15px "Josefin Sans",sans-serif}
 @media(orientation:portrait) and (max-width:900px){.mp-stage{inset:auto;left:50%;top:50%;width:100vh;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}}
+
+/* worked example video */
+.mp-wk{margin-top:34px;padding-top:26px;border-top:2px solid var(--lsand)}
+.mp-wk h3{font-size:26px;margin-bottom:4px}.mp-wk p{margin:0 0 14px;color:#5E5A55}
+.btn[hidden]{display:none}

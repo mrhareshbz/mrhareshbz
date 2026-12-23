@@ -123,6 +123,8 @@
   var PARTS = [['watch', '▶', 'Video', 'Video'], ['slides', '▤', 'Slides', 'Slides'], ['learn', 'Aa', 'Words', 'Key words'], ['quiz', '?', 'Quiz', 'Quizzes']];
   /* lessons with worksheet-N.pdf and worksheet-N.jpg on the site */
   var SHEETS = ['5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '6-1', '6-2', '6-3'];
+  /* lessons with a worked example video: worked-N.mp4, worked-N.jpg and worked-N.vtt */
+  var WORKED = { '6-3': '1 min 41 s' };
   function $(id) { return document.getElementById(id); }
 
   /* slides on the whole screen; on an upright phone the slide is turned sideways so it is as big as possible */
@@ -179,6 +181,13 @@
       if (steps[i + 1]) box.insertAdjacentHTML('beforeend', '<div class="mp-on"><button type="button" class="btn" data-part="' + PARTS[i + 1][0] + '">Next: ' + PARTS[i + 1][3] + ' →</button></div>');
       panels[PARTS[i][0]] = box;
     });
+    var worked = null;
+    if (WORKED[n]) {
+      panels.watch.querySelector('.mp-on').insertAdjacentHTML('beforebegin', '<div class="mp-wk"><h3>Watch one worked out</h3><p>One question, solved slowly, step by step. ' + WORKED[n] + '</p><div class="player"><video id="worked" src="worked-' + n + '.mp4" poster="worked-' + n + '.jpg" controls playsinline preload="none"><track kind="captions" srclang="en" label="English" src="worked-' + n + '.vtt"></video></div></div>');
+      worked = $('worked');
+      worked.addEventListener('play', function () { if (vid) vid.pause(); });
+      if (vid) vid.addEventListener('play', function () { worked.pause(); });
+    }
     if (SHEETS.indexOf(n) >= 0) {
       var href = 'href="worksheet-' + n + '.pdf" download="Lesson ' + n + ' Worksheet.pdf"';
       panels.learn.querySelector('.mp-on').insertAdjacentHTML('beforebegin', '<div class="card mp-ws"><img src="worksheet-' + n + '.jpg" alt="" width="300" height="424" loading="lazy"><div><h3>Practise on paper</h3><p>One page with three levels: Support, Core and Challenge. Print it, or type your answers on it.</p><a class="btn ghost" ' + href + '>Download the worksheet</a></div></div>');
@@ -210,6 +219,7 @@
       document.querySelectorAll('.mp-tabs button,.mp-strip button').forEach(function (b) { if (b.dataset.part === id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
       document.querySelectorAll('.menu a[href^="#"]').forEach(function (a) { a.classList.toggle('mp-here', a.getAttribute('href') === '#' + id && !/^m-q/.test(a.id)); });
       if (id !== 'watch' && vid && !vid.paused) vid.pause();
+      if (id !== 'watch' && worked) worked.pause();
       if (id === 'slides' && moved && track) track.scrollLeft = slide * (track.clientWidth + 12);
       try { sessionStorage.setItem('hbz-tab', n + ':' + id); } catch (e) {}
       if (still) return;
