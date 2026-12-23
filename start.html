@@ -32,7 +32,7 @@
 .hstep .n{width:46px;height:46px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;font:700 20px "Josefin Sans";flex:none}
 .hstep h4{font-size:20px;margin:2px 0 4px}.hstep p{color:#666;font-size:15px;line-height:1.45}
 .qchips{display:flex;gap:8px;margin-top:8px}.qchips span{background:var(--lsand);border-radius:10px;padding:6px 12px;font:700 13px "Josefin Sans";color:var(--dbrown)}
-.daily{background:var(--char);color:#fff;border-radius:20px;padding:30px;position:relative;overflow:hidden}
+.daily{margin-top:34px;background:var(--dbrown);color:#fff;border-radius:20px;padding:30px;position:relative;overflow:hidden}
 .daily .lbl{font:700 13px "Josefin Sans";letter-spacing:2px;color:var(--tan)}
 .daily h3{font-size:26px;margin:8px 0 4px}
 .daily .timer{position:absolute;right:28px;top:26px;font:700 14px "Josefin Sans";background:rgba(255,255,255,.12);padding:8px 14px;border-radius:20px}
@@ -107,18 +107,10 @@ section.band .in{max-width:1240px;margin:0 auto;display:grid;grid-template-colum
 <a href="grade-8.html#general" class="card grade"><div class="big">8G</div><h3>Grade 8 General</h3><p>Term 2 · Modules 5–8 · new lessons added each week</p><div class="mods"><span class="pill p-sand">Modules 5 and 6 are open</span></div><span class="go">Choose a module →</span></a>
 </div>
 
-<div class="sect"><h2>How it works</h2></div>
-<div class="split">
-<div class="card how">
-<div class="hstep"><div class="n">1</div><div><h4>Watch the video</h4><p>A short animated explainer with captions. Pause and rewind as much as you like.</p></div></div>
-<div class="hstep"><div class="n">2</div><div><h4>Look back at the slides</h4><p>The PowerPoint from class, plus every key word in English and Arabic.</p></div></div>
-<div class="hstep" style="margin-bottom:0"><div class="n">3</div><div><h4>Test yourself</h4><p>Three quizzes that get harder. Each one unlocks the next.</p><div class="qchips"><span>Quiz 1 · Warm-up</span><span>Quiz 2 · Practice</span><span>Quiz 3 · Challenge</span></div></div></div>
-</div>
 <div class="daily" id="challenge"><div class="lbl" id="dlbl" hidden></div><h3 id="dq">True or False?</h3>
 <div class="eq" id="deq"></div>
 <div class="opts" id="dopts"></div>
 <div class="streak" id="dres">Tap True or False.</div><div class="drow"><span id="dscore"></span><button id="dnext" hidden>Next question →</button></div></div>
-</div>
 </div>
 <footer><span>Hamdan Bin Zayed School</span><span>ASPIRE, COMMIT, ACHIEVE.</span></footer>
 <script>

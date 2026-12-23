@@ -72,7 +72,8 @@ a.mp-node:hover{transform:translateY(-2px)}
 .mp-panel .step{margin-top:26px}
 .mp-on{display:flex;justify-content:flex-end;margin-top:26px}
 .mp-back{margin-top:14px}
-.menu a.mp-here{background:rgba(255,255,255,.16);border-radius:12px}
+.menu a:hover{background:#F9F2E7}
+.menu a.mp-here{background:var(--brown);color:#fff}
 @media(max-width:900px){.mp-strip{display:none}}
 @media(max-width:600px){.mp-on .btn,.mp-back{width:100%;justify-content:center}}
 
