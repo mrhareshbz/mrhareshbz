@@ -1,248 +1,302 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Grade 8 Maths · Hamdan Bin Zayed School</title>
-<meta name="claude:search" content="Home page of a Grade 8 maths learning site for a school, in warm brown and cream. A cartoon teacher in a suit and glasses solves an equation on a whiteboard beside the headline. Students choose their class, open video lessons with self-marking quizzes, and try a daily challenge question. Like a class website or e-learning portal.">
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><style>
-.hero{background:var(--brown);color:var(--htxt);padding:46px 40px 0;overflow:hidden}
-.hero .in{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-.hero h1{font-size:72px;line-height:1.0;color:#fff;margin:18px 0 20px;letter-spacing:-.5px}
-.hero h1 span{color:var(--tan);display:block}
-.hero p{font-size:20px;opacity:.93;max-width:540px;line-height:1.5}
-.ctas{display:flex;gap:14px;margin:30px 0 26px}
-.hero .btn{background:var(--htxt);color:var(--brown);font-size:17px;padding:15px 26px}.hero .btn.ghost{background:transparent;color:var(--htxt);border-color:var(--htxt)}
-.stats{display:flex;gap:34px;padding-bottom:46px}
-.stats div b{display:block;font:700 34px "Josefin Sans";color:#fff}
-.stats div{font:600 14px "Josefin Sans";letter-spacing:1px;opacity:.85}
-.scene{position:relative;align-self:end}
-.scene svg{width:100%;display:block}
-.motto{background:var(--sand);text-align:center;padding:12px;font:700 15px "Josefin Sans";letter-spacing:3px;color:var(--dbrown)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.grade{padding:26px;position:relative;overflow:hidden;border-top:6px solid var(--brown)}
-.grade .big{font:700 80px "Josefin Sans";color:var(--lsand);position:absolute;right:22px;top:6px}
-.grade h3{font-size:28px;position:relative}.grade p{color:#666;margin:6px 0 18px;position:relative}
-.grade .mods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.grade .go{font:700 15px "Josefin Sans";color:var(--brown)}
-.lesson{padding:14px 14px 20px}
-.lesson .meta{font:700 13px "Josefin Sans";color:var(--brown);letter-spacing:1px;margin:14px 4px 4px}
-.lesson h4{font-size:21px;margin:0 4px 12px;line-height:1.2}
-.lesson .tags{display:flex;gap:7px;margin:0 4px;flex-wrap:wrap}
-.split{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
-.how{padding:30px}
-.how h3{font-size:26px;margin-bottom:20px}
-.hstep{display:flex;gap:18px;align-items:flex-start;margin-bottom:20px}
-.hstep .n{width:46px;height:46px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;font:700 20px "Josefin Sans";flex:none}
-.hstep h4{font-size:20px;margin:2px 0 4px}.hstep p{color:#666;font-size:15px;line-height:1.45}
-.qchips{display:flex;gap:8px;margin-top:8px}.qchips span{background:var(--lsand);border-radius:10px;padding:6px 12px;font:700 13px "Josefin Sans";color:var(--dbrown)}
-.daily{background:var(--char);color:#fff;border-radius:20px;padding:30px;position:relative;overflow:hidden}
-.daily .lbl{font:700 13px "Josefin Sans";letter-spacing:2px;color:var(--tan)}
-.daily h3{font-size:26px;margin:8px 0 4px}
-.daily .timer{position:absolute;right:28px;top:26px;font:700 14px "Josefin Sans";background:rgba(255,255,255,.12);padding:8px 14px;border-radius:20px}
-.daily .eq{font:700 54px "Josefin Sans";background:rgba(255,255,255,.08);border-radius:16px;padding:18px;text-align:center;margin:18px 0}
-.daily .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.daily .opts div{background:#fff;color:var(--ink);border-radius:12px;padding:14px;text-align:center;font:700 22px "Josefin Sans"}
-.daily .streak{margin-top:18px;font-size:14px;opacity:.85}
-
-a.card{text-decoration:none;color:inherit;display:block;transition:transform .15s,box-shadow .15s}
-a.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(165,95,52,.16)}
-.soon{opacity:.62}.muted{color:#999!important}
-.ph{aspect-ratio:16/9;border-radius:14px;border:2px dashed #e0d3bf;display:grid;place-items:center;font:700 22px "Josefin Sans";color:#c9b89f;background:#fbf8f2}
-.lesson .muted{margin:0 4px}
-.daily .opts.two{grid-template-columns:1fr 1fr}.daily .opts.three{grid-template-columns:repeat(3,1fr)}.daily .opts.four{grid-template-columns:repeat(2,1fr)}
-.daily .eq{overflow-wrap:anywhere}.daily .eq.stmt{font-size:clamp(20px,2.3vw,27px);line-height:1.3;text-align:left;padding:18px 20px}
-.daily button{background:#fff;color:var(--ink);border:0;border-radius:12px;padding:14px;font:700 21px "Josefin Sans";cursor:pointer;min-height:52px}
-.daily button.right{background:#dfead8;color:#3d5a33}.daily button.wrong{background:#f6dcd5;color:#8e3a2b}
-.daily .eq{font-size:clamp(30px,4vw,46px)}
-.daily .streak{font-size:16px;opacity:.95;min-height:48px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-@media(max-width:900px){.grid2{grid-template-columns:1fr}.hero .in{grid-template-columns:1fr}.hero h1{font-size:54px}.grid3,.split{grid-template-columns:1fr}.stats{flex-wrap:wrap;gap:20px}}
-@media(max-width:600px){.stats{display:none}.hero{padding:30px 16px 0}.hero h1{font-size:44px}.ctas{flex-wrap:wrap}.wrap{padding:24px 16px 40px}.sect h2{font-size:24px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><style>
-.scene{position:relative}
-.fact{position:relative;max-width:520px;background:#FFFDF8;color:var(--ink);border-radius:18px;padding:14px 18px 16px;box-shadow:0 12px 30px rgba(58,32,15,.22);border-left:8px solid #E0A458;margin-bottom:40px}
-.fact .fh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.fact .fh span{font:700 15px "Josefin Sans";color:var(--brown)}
-.fact button{font:700 13px "Josefin Sans";color:var(--dbrown);background:var(--lsand);border:0;border-radius:16px;padding:8px 12px;min-height:34px;cursor:pointer}
-.fact p{margin:0;font-size:15.5px;line-height:1.45;min-height:66px;transition:opacity .25s}
-@media(max-width:900px){.fact{margin-bottom:24px}}
-body{overflow-x:hidden}@media(max-width:600px){.hero .pill{white-space:normal}.hero p{font-size:17px}}
-</style><style>.hero{min-height:calc(100vh - 86px - 41px - 58px);display:flex;align-items:center}.hero .in{width:100%}</style><style>.brand .logo{width:56px;height:56px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}</style><style>
-.hometop{height:auto;min-height:84px;padding:12px max(40px,calc((100vw - 1360px)/2));gap:18px;border-bottom:1px solid rgba(246,235,221,.18);position:relative;z-index:1;flex-wrap:wrap}
-.hometop .logo{width:62px;height:62px}
-.school{display:flex;flex-direction:column;line-height:1.15}
-.school b{font:700 20px "Josefin Sans";letter-spacing:.3px;color:#fff}
-.school .ar{font:600 16px Arial,sans-serif;color:var(--tan);text-align:left}
-.tinfo{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.greet{font:700 16px "Josefin Sans";color:var(--htxt);margin-right:4px}
-.tpill{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.16);border:1px solid rgba(246,235,221,.22);color:var(--htxt);border-radius:30px;padding:8px 14px;font:600 14px "Josefin Sans";white-space:nowrap}
-.tpill b{color:#fff}
-.tpill i{width:9px;height:9px;border-radius:50%;background:#9CD08A;box-shadow:0 0 0 4px rgba(156,208,138,.25)}
-.tpill.date{background:var(--htxt);color:var(--brown);border-color:transparent;font-weight:700}
-.hero{background-color:var(--brown);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22260%22%20height%3D%22220%22%20viewBox%3D%220%200%20260%20220%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23F6EBDD%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.09%22%3E%3Cpath%20d%3D%22M30%2030h22M41%2019v22%22/%3E%3Cpath%20d%3D%22M150%2040h22%22/%3E%3Cpath%20d%3D%22M215%2018l16%2016M231%2018l-16%2016%22/%3E%3Cpath%20d%3D%22M60%20120h22%22/%3E%3Ccircle%20cx%3D%2271%22%20cy%3D%22111%22%20r%3D%222.5%22%20fill%3D%22%23F6EBDD%22/%3E%3Ccircle%20cx%3D%2271%22%20cy%3D%22129%22%20r%3D%222.5%22%20fill%3D%22%23F6EBDD%22/%3E%3Cpath%20d%3D%22M180%20110h22M180%20118h22%22/%3E%3Cpath%20d%3D%22M120%20175c0-12%2010-12%2010%200s10%2012%2010%200%22/%3E%3Cpath%20d%3D%22M20%20190l14%2014M34%20190l-14%2014%22/%3E%3Cpath%20d%3D%22M225%20160v26M212%20173h26%22/%3E%3Cpath%20d%3D%22M110%2080q10-14%2020%200%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23F6EBDD%22%20opacity%3D%22.08%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2226%22%20font-style%3D%22italic%22%3E%3Ctext%20x%3D%2295%22%20y%3D%2238%22%3Ex%3C/text%3E%3Ctext%20x%3D%22200%22%20y%3D%2280%22%3Ey%3C/text%3E%3Ctext%20x%3D%2215%22%20y%3D%22150%22%3E%CF%80%3C/text%3E%3Ctext%20x%3D%22150%22%20y%3D%22210%22%3E%E2%88%9A%3C/text%3E%3C/g%3E%3C/svg%3E"),radial-gradient(ellipse at 75% 40%,rgba(255,255,255,.08),transparent 60%);background-size:260px 220px,auto}
-@media(max-width:900px){.tinfo{margin-left:0;justify-content:flex-start;width:100%}.greet{display:none}}
-@media(max-width:600px){.hometop{padding:12px 16px}.hometop .logo{width:50px;height:50px}.school b{font-size:17px}.tpill{font-size:13px;padding:7px 12px}}
-</style><style>
-.lab-sign{width:370px;max-width:90%;margin:0 auto 18px;transform:rotate(-2deg);pointer-events:none}
-.lab-sign svg{display:block;width:100%;height:auto;margin-bottom:-4px}
-.lab-sign .pl{background:#7A4322;border:5px solid #5A3218;border-radius:12px;padding:14px 18px 13px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.18)}
-.lab-sign small{display:block;font:700 12px 'Josefin Sans',sans-serif;letter-spacing:4px;color:#D8B898}
-.lab-sign b{display:block;white-space:nowrap;font:700 28px/1.15 'Josefin Sans',sans-serif;color:#FFFDF8;margin:5px 0 3px}
-.lab-sign em{font:italic 14px 'DM Sans',sans-serif;color:#E1CDB0}
-@media(max-width:900px){.lab-sign{margin:6px auto 8px;width:340px}.lab-sign b{font-size:24px}}
-</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="motion.css"><style>
-.lgn{max-width:520px;background:#FFFDF8;color:var(--ink);border-radius:20px;padding:22px 24px 18px;margin:28px 0 22px;box-shadow:0 14px 34px rgba(58,32,15,.28);border-top:7px solid #7A4322;scroll-margin-top:16px}
-.lgn-tag{display:inline-block;background:#EFE4D2;color:#7A4322;border-radius:30px;padding:5px 13px;font:700 12px "Josefin Sans";letter-spacing:1px}
-.lgn h2{font:700 26px "Josefin Sans";margin:10px 0 4px;color:var(--ink)}
-.lgn-p{margin:0 0 14px!important;font-size:15px!important;color:#5E5A55;opacity:1!important}
-.lgn label{display:block;font:700 15px "Josefin Sans";margin-bottom:6px}
-.lgn-row{display:flex;gap:10px;flex-wrap:wrap}
-.lgn input{flex:1 1 200px;height:52px;border:2px solid #E1CDB0;border-radius:14px;padding:0 14px;font:700 20px "Josefin Sans";letter-spacing:2px;text-transform:uppercase;color:var(--ink);background:#fff;min-width:0}
-.lgn input::placeholder{letter-spacing:1px;font-weight:600;color:#A79E93;text-transform:none}
-.lgn input:focus{outline:3px solid #E0A458;outline-offset:1px}
-.lgn button[type=submit]{flex:0 0 auto;height:52px;border:0;border-radius:30px;background:var(--brown);color:#fff;font:700 17px "Josefin Sans";padding:0 24px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.lgn button[disabled]{opacity:.6;cursor:wait}
-.lgn-err{min-height:22px;margin-top:8px;color:#B4533F;font-weight:700;font-size:14px}
-.lgn-help{margin:2px 0 0!important;font-size:14px!important;color:#5E5A55;opacity:1!important}
-.lgn-help a{color:var(--brown);font-weight:700;margin-left:4px}
-.lgn-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.lgn .btn{background:var(--brown);color:#fff;font-size:16px;padding:13px 22px}
-.lgn .btn.ghost2{background:#EFE4D2;color:#7A4322}
-.lgn-out{background:none;border:0;color:#7A4322;font:700 15px "Josefin Sans";text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
-#lgnWho{color:var(--brown);letter-spacing:1px;white-space:nowrap}
-@media(max-width:600px){.lgn{padding:20px 18px 16px}.lgn button[type=submit]{flex:1 1 100%;justify-content:center}}
-</style></head><body>
-<div class="top hometop"><a class="brand" href="index.html" aria-label="Hamdan Bin Zayed School home"><img class="logo" src="hbz-logo.png" alt="Hamdan Bin Zayed School"></a>
-<div class="school"><b>Hamdan Bin Zayed School</b><span class="ar" lang="ar" dir="rtl">مدرسة حمدان بن زايد</span></div>
-<div class="tinfo"><span class="greet" id="greet">Welcome back!</span><span class="tpill"><i></i>Term 2 · Open now <b>Modules 5 and 6</b></span><span class="tpill date" id="today"></span></div>
-</div>
-
-<section class="hero"><div class="in">
-<div>
-<span class="pill p-sand">✎ GRADE 8 MATHEMATICS · GENERAL &amp; ADVANCED</span>
-<h1>Find x.<span>Find your confidence.</span></h1>
-<p>Every Grade 8 maths lesson, ready whenever you are. Watch the video, look back at the slides, then test yourself with three quick quizzes.</p>
-<section class="lgn" id="login" aria-labelledby="lgnT">
-<div id="lgnOut"><span class="lgn-tag">STUDENT LOG-IN</span><h2 id="lgnT">Log in to start</h2>
-<p class="lgn-p">Type the student code Mr Hares gave you. You don't need your name.</p>
-<form id="lgnF" autocomplete="off"><label for="lgnC">Student code</label>
-<div class="lgn-row"><input id="lgnC" placeholder="e.g. MOUSE-00" autocapitalize="characters" spellcheck="false"><button id="lgnB" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Log in</span></button></div>
-<div class="lgn-err" id="lgnE" role="alert"></div></form>
-<p class="lgn-help"><b>Lost your code?</b> Ask Mr Hares in class. <a href="start.html" id="lgnSkip" hidden>Continue without logging in →</a></p></div>
-<div id="lgnIn" hidden><span class="lgn-tag">LOGGED IN</span><h2>Welcome back, <span id="lgnWho"></span>!</h2>
-<div class="lgn-acts"><a class="btn" href="start.html">▶&nbsp; Choose your class</a><a class="btn ghost2" href="my-stars.html">★ My stars</a><button type="button" class="lgn-out" id="lgnO">Log out</button></div></div>
-</section>
-<div class="fact" id="fact" aria-live="polite"><div class="fh"><span>💡 Maths fun fact</span><button id="nf" aria-label="Show another fun fact">New fact ↻</button></div><p id="ft"></p></div>
-</div>
-
-<div class="scene">
-<div class="lab-sign"><svg viewBox="0 0 360 50" aria-hidden="true"><path d="M40 50 L180 8 L320 50" fill="none" stroke="#E1CDB0" stroke-width="2.5"/><circle cx="180" cy="8" r="7" fill="#F6EBDD"/></svg><div class="pl"><small>WELCOME TO</small><b>Mr Hares' Math Lab</b><em>where x always gets found</em></div></div>
-<svg viewBox="0 0 700 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cartoon teacher solving x + 5 = 12 on a whiteboard">
+<meta name="description" content="Grade 8 maths lessons at Hamdan Bin Zayed School: videos, class slides and quizzes.">
+<!-- Built on scroll-craft (scrollcraft.css and scrollcraft.js) by Nate Herk, MIT licence.
+     To add a lesson: copy one <article class="peg">, change the link, picture and title, and change "Nine lessons". -->
+<link rel="stylesheet" href="scrollcraft.css"><link rel="stylesheet" href="motion.css">
 <style>
-.chalk{font-family:"Josefin Sans";font-weight:700}
-</style>
-<defs>
-<clipPath id="c1"><rect x="70" y="60" height="70" width="0"><animate attributeName="width" dur="8s" repeatCount="indefinite" keyTimes="0;.06;.22;.92;1" values="0;0;290;290;0"/></rect></clipPath>
-<clipPath id="c2"><rect x="70" y="130" height="70" width="0"><animate attributeName="width" dur="8s" repeatCount="indefinite" keyTimes="0;.24;.36;.92;1" values="0;0;290;290;0"/></rect></clipPath>
-<clipPath id="c3"><rect x="70" y="205" height="80" width="0"><animate attributeName="width" dur="8s" repeatCount="indefinite" keyTimes="0;.40;.50;.92;1" values="0;0;290;290;0"/></rect></clipPath>
-</defs>
-<!-- glow -->
-<circle cx="330" cy="300" r="250" fill="#B8703F" opacity=".55"/>
-<!-- board -->
-<g>
-<rect x="40" y="36" width="350" height="290" rx="16" fill="#7A4322"/>
-<rect x="54" y="50" width="322" height="262" rx="8" fill="#FFFDF8"/>
-<rect x="150" y="326" width="16" height="120" fill="#7A4322"/><rect x="264" y="326" width="16" height="120" fill="#7A4322"/>
-<rect x="120" y="318" width="190" height="14" rx="6" fill="#5A3218"/>
-<g class="chalk" font-size="50" fill="#3A3937">
-<text x="84" y="112" clip-path="url(#c1)">x + 5 = 12</text>
-<text x="104" y="180" clip-path="url(#c2)" fill="#3E6E8E">−5&#160;&#160;&#160;&#160;−5</text>
-<line x1="80" y1="198" x2="330" y2="198" stroke="#3A3937" stroke-width="3" clip-path="url(#c2)"/>
-<text x="140" y="262" clip-path="url(#c3)" fill="#A55F34" font-size="58">x = 7</text>
-</g>
-<ellipse cx="210" cy="244" rx="102" ry="44" fill="none" stroke="#5B7B4F" stroke-width="5" stroke-dasharray="480" stroke-dashoffset="480">
-<animate attributeName="stroke-dashoffset" dur="8s" repeatCount="indefinite" keyTimes="0;.52;.62;.92;1" values="480;480;0;0;480"/></ellipse>
-<!-- stars -->
-<g fill="#E0A458">
-<path d="M330 92 l6 14 15 1 -12 9 4 15 -13 -8 -13 8 4 -15 -12 -9 15 -1z" opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" keyTimes="0;.62;.66;.9;.94;1" values="0;0;1;1;0;0"/><animateTransform attributeName="transform" type="rotate" values="0 336 112;20 336 112;0 336 112" dur="1.2s" repeatCount="indefinite"/></path>
-<path d="M90 270 l4 10 11 1 -9 6 3 11 -9 -6 -9 6 3 -11 -9 -6 11 -1z" opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" keyTimes="0;.65;.69;.9;.94;1" values="0;0;1;1;0;0"/></path>
-</g>
-</g>
-<!-- speech bubble -->
-<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" keyTimes="0;.64;.68;.9;.94;1" values="0;0;1;1;0;0"/>
-<rect x="560" y="40" width="136" height="88" rx="26" fill="#F6EBDD"/><path d="M566 96 l-22 10 26 4z" fill="#F6EBDD"/>
-<text x="628" y="78" text-anchor="middle" class="chalk" font-size="25" fill="#7A4322">You got</text><text x="628" y="108" text-anchor="middle" class="chalk" font-size="25" fill="#7A4322">this!</text></g>
+@font-face{font-family:"Josefin Sans";font-weight:600;font-display:block;src:url(assets/jos-600.woff2) format("woff2")}
+@font-face{font-family:"Josefin Sans";font-weight:700;font-display:block;src:url(assets/jos-700.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400 700;font-display:swap;src:url(assets/dm.woff2) format("woff2")}
+:root{color-scheme:light;
+  --brown:#A55F34;--dbrown:#7A4322;--deep:#5A3218;--tan:#D8B898;--sand:#EFE4D2;--paper:#FFFBF3;--gold:#F0C27A;--blue:#2F6286;--green:#4F7143;
+  --sc-canvas:#FFFBF3;--sc-surface:#EFE4D2;--sc-ink:#3A2A1F;--sc-ink-soft:#6A4A34;--sc-accent:#A55F34;--sc-accent-ink:#FFFBF3;
+  --sc-font-display:"Josefin Sans",sans-serif;--sc-font-text:"DM Sans",sans-serif;--sc-shadow-color:24 60% 14%;--sc-track-tight:-.02em}
+body{background:var(--paper);color:var(--sc-ink);overflow-x:clip;margin:0}
+h1,h2,h3,p{margin:0}
+.jos{font-family:"Josefin Sans",sans-serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:4px 28px 0;border:0;border-radius:999px;background:var(--brown);color:#fff;font:700 18px/1 "Josefin Sans",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .14s var(--sc-ease-out),background .14s}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:var(--dbrown)}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
-<!-- teacher -->
-<g transform="translate(500 500)">
-<ellipse cx="0" cy="4" rx="95" ry="14" fill="#000" opacity=".15"/>
-<rect x="-36" y="-140" width="30" height="134" rx="12" fill="#2A3447"/><rect x="6" y="-140" width="30" height="134" rx="12" fill="#2A3447"/>
-<ellipse cx="-24" cy="-4" rx="28" ry="11" fill="#1E1A18"/><ellipse cx="24" cy="-4" rx="28" ry="11" fill="#1E1A18"/>
-<path d="M62 -312 C 88 -270 92 -228 84 -186" stroke="#2E3D55" stroke-width="34" fill="none" stroke-linecap="round"/>
-<circle cx="84" cy="-176" r="15" fill="#F1C7A5"/>
-<path d="M-70 -300 C -70 -322 -52 -332 -30 -332 L 30 -332 C 52 -332 70 -322 70 -300 L 74 -130 L -74 -130 Z" fill="#2E3D55"/>
-<path d="M-26 -332 L 0 -262 L 26 -332 Z" fill="#FFFFFF"/>
-<path d="M-8 -322 L 8 -322 L 12 -238 L 0 -224 L -12 -238 Z" fill="#A55F34"/>
-<path d="M-30 -332 L -6 -250 L -22 -230 L -40 -300 Z" fill="#24314A"/><path d="M30 -332 L 6 -250 L 22 -230 L 40 -300 Z" fill="#24314A"/>
-<circle cx="0" cy="-200" r="4.5" fill="#1A2233"/><circle cx="0" cy="-170" r="4.5" fill="#1A2233"/>
-<path d="M42 -296 l16 0 l-3 9 z" fill="#F6EBDD"/>
-<rect x="-14" y="-352" width="28" height="26" rx="6" fill="#F1C7A5"/>
-<g>
-<animateTransform attributeName="transform" type="rotate" values="0 0 -340;-3 0 -340;0 0 -340;3 0 -340;0 0 -340" dur="4s" repeatCount="indefinite"/>
-<circle cx="-47" cy="-392" r="11" fill="#E9B894"/><circle cx="47" cy="-392" r="11" fill="#E9B894"/>
-<ellipse cx="0" cy="-394" rx="47" ry="54" fill="#F1C7A5"/>
-<path d="M-49 -398 C -56 -448 -20 -464 6 -460 C 34 -458 58 -440 50 -398 C 46 -418 36 -428 22 -430 C 4 -432 -12 -442 -20 -436 C -30 -430 -43 -420 -49 -398 Z" fill="#6B4630"/>
-<path d="M-18 -437 C -4 -455 30 -455 44 -434" stroke="#5A3A26" stroke-width="3" fill="none"/>
-<g fill="#2B211C"><ellipse cx="-19" cy="-392" rx="4.8" ry="5.6"><animate attributeName="ry" dur="4.3s" repeatCount="indefinite" keyTimes="0;.93;.96;1" values="5.6;5.6;1;5.6"/></ellipse><ellipse cx="19" cy="-392" rx="4.8" ry="5.6"><animate attributeName="ry" dur="4.3s" repeatCount="indefinite" keyTimes="0;.93;.96;1" values="5.6;5.6;1;5.6"/></ellipse></g>
-<g fill="none" stroke="#2B211C" stroke-width="3.6"><rect x="-35" y="-405" width="31" height="25" rx="8"/><rect x="4" y="-405" width="31" height="25" rx="8"/><path d="M-4 -396 q4 -4 8 0 M-35 -398 L-47 -400 M35 -398 L47 -400"/></g>
-<path d="M-31 -415 q10 -6 21 -2 M10 -417 q11 -4 21 2" stroke="#5A3A26" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-<path d="M-2 -382 q6 10 -2 14" stroke="#D49C78" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-<path d="M-15 -363 q15 13 30 0" stroke="#8A3A2C" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-</g>
-<g>
-<animateTransform attributeName="transform" type="rotate" dur="8s" repeatCount="indefinite" keyTimes="0;.06;.10;.14;.18;.22;.26;.30;.34;.40;.44;.48;.52;.58;.62;.92;1" values="0 -58 -312;-6 -58 -312;-2 -58 -312;-7 -58 -312;-3 -58 -312;-6 -58 -312;8 -58 -312;4 -58 -312;9 -58 -312;20 -58 -312;17 -58 -312;22 -58 -312;19 -58 -312;14 -58 -312;-30 -58 -312;-30 -58 -312;0 -58 -312"/>
-<path d="M-58 -312 C -92 -306 -122 -310 -144 -326" stroke="#2E3D55" stroke-width="32" fill="none" stroke-linecap="round"/>
-<circle cx="-152" cy="-332" r="15" fill="#F1C7A5"/>
-<rect x="-178" y="-346" width="30" height="9" rx="4" fill="#3E6E8E" transform="rotate(-25 -162 -342)"/>
-</g>
-</g>
-</svg>
-</div>
-</div></section>
-<div class="motto">ASPIRE, COMMIT, ACHIEVE.</div>
+/* top bar */
+.bar{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:14px;padding:14px max(20px,calc((100vw - 1320px)/2));color:#FFF6E8;transition:color .24s,background .24s}
+.bar img{width:54px;height:54px;display:block}
+.bar .nm{font:700 19px/1.15 "Josefin Sans",sans-serif}.bar .nm span{display:block;font:600 15px Arial,sans-serif;text-align:left;opacity:.9}
+.bar .btn{margin-left:auto;min-height:46px;background:#FFF6E8;color:var(--dbrown)}
+.bar.light{color:var(--dbrown);background:var(--paper)}.bar.light .btn{background:var(--brown);color:#fff}
 
-<footer><span>Hamdan Bin Zayed School</span><span>Grade 8 Mathematics</span></footer>
-<script>
-{const F=["The word <b>algebra</b> comes from the Arabic <i>al-jabr</i>, from a book by al-Khwarizmi written in Baghdad around 820 CE.", "The word <b>algorithm</b> comes from the name of the mathematician al-Khwarizmi.", "111,111,111 \u00d7 111,111,111 = <b>12,345,678,987,654,321</b>.", "In a group of just <b>23 people</b>, there is a better than 50% chance that two share a birthday.", "A <b>googol</b> is 1 followed by 100 zeros. The company name Google comes from it.", "There are more ways to shuffle a pack of 52 cards than there are atoms on Earth.", "The equals sign <b>=</b> was invented by Robert Recorde in 1557, because \u201cno two things can be more equal\u201d than two parallel lines.", "Bees build hexagon cells: hexagons hold the most honey using the least wax.", "<b>0.999\u2026</b> (repeating forever) is exactly equal to <b>1</b>.", "The Burj Khalifa is <b>828 m</b> tall, about two and a half Eiffel Towers stacked up.", "Every odd number has the letter <b>e</b> in its English spelling.", "Pi has been calculated to more than <b>100 trillion</b> digits, and it never repeats.", "Indian mathematicians treated <b>zero</b> as a number; Brahmagupta wrote rules for it in 628 CE.", "Your age \u2192 your shoe size is a <b>function</b>: each age (at one moment) gives one shoe size."];
-const t=document.getElementById('ft');let i=-1;
-try{const last=+localStorage.getItem('hbz-fact');do{i=Math.floor(Math.random()*F.length)}while(F.length>1&&i===last);localStorage.setItem('hbz-fact',i)}catch(e){i=Math.floor(Math.random()*F.length)}
-const show=()=>{t.style.opacity=0;setTimeout(()=>{t.innerHTML=F[i];t.style.opacity=1},180)};
-t.innerHTML=F[i];
-document.getElementById('nf').addEventListener('click',()=>{i=(i+1)%F.length;try{localStorage.setItem('hbz-fact',i)}catch(e){}show()});
-setInterval(()=>{i=(i+1)%F.length;show()},15000);}
-</script>
-<script>
-{const d=new Date(),hr=d.getHours();
-document.getElementById('greet').textContent=hr<12?'Good morning! ☀️':hr<17?'Good afternoon!':'Good evening!';
-document.getElementById('today').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});}
-</script>
-<script src="rewards.js"></script>
-<script>
-{
-const R=window.HBZRewards,$=id=>document.getElementById(id);
-const nextPage=()=>{const n=new URLSearchParams(location.search).get('next');return n&&/^[a-z0-9-]+\.html(#[a-z0-9-]*)?$/i.test(n)&&n!=='index.html'?n:null};
-function show(){const me=R.student();$('lgnOut').hidden=!!me;$('lgnIn').hidden=!me;if(me)$('lgnWho').textContent=me.code;
-  if(!R.loginOn()){$('lgnSkip').hidden=false;$('lgnE').style.color='#5E5A55';$('lgnE').textContent='Log-in opens soon. For now your work is saved on this device.'}}
-show();
-if(new URLSearchParams(location.search).get('next')&&!R.student()){$('login').scrollIntoView({block:'center'});$('lgnC').focus()}
-$('lgnF').addEventListener('submit',async e=>{
-  e.preventDefault();const b=$('lgnB'),err=$('lgnE');err.style.color='';err.textContent='';
-  const v=$('lgnC').value.trim();if(!v){err.textContent='Type your student code.';return}
-  if(!R.loginOn()){err.style.color='#5E5A55';err.textContent='Log-in opens soon. For now your work is saved on this device.';return}
-  b.disabled=true;b.lastChild.textContent='Checking…';
-  const r=await R.login(v);b.disabled=false;b.lastChild.textContent='Log in';
-  if(r.ok){const n=nextPage();if(n){location.replace(n);return}show();R.refreshPill();R.lockStream();return}
-  err.textContent=r.error==='network'?'Could not connect. Check your internet and try again.':'We don\u2019t know that code. Check your slip or ask Mr Hares.';
-});
-$('lgnO').addEventListener('click',e=>{e.target.disabled=true;R.logout()});
+/* the room */
+.room{overflow:hidden;background:var(--brown)}
+.ly{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.ly svg{max-width:none;max-height:none;display:block;overflow:visible;position:absolute;left:0;top:0;width:1px;height:1px}
+.hero{position:absolute;z-index:20;left:max(20px,calc((100vw - 1320px)/2));top:0;bottom:0;width:min(44vw,540px);display:flex;flex-direction:column;justify-content:center;padding-top:60px;color:#fff}
+.hero h1{font:700 clamp(46px,5.6vw,84px)/.98 "Josefin Sans",sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.hero h1 span{display:block;color:#F6D9A8}
+.login{margin-top:clamp(20px,4vh,36px);background:var(--paper);color:var(--sc-ink);border-radius:20px;padding:22px 24px 20px;box-shadow:var(--sc-e3);max-width:480px}
+.login label{display:block;font:700 22px/1.2 "Josefin Sans",sans-serif;margin-bottom:12px}
+.login .r{display:flex;gap:10px}
+.login input{flex:1;min-width:0;height:52px;border:2px solid var(--tan);border-radius:14px;background:#fff;padding:3px 14px 0;font:700 19px "Josefin Sans",sans-serif;letter-spacing:1px;color:var(--sc-ink);text-transform:uppercase}
+.login input::placeholder{color:#856A56;text-transform:none;font-weight:600;opacity:1}
+.login p{font-size:15px;line-height:1.45;color:var(--sc-ink-soft);margin-top:10px}
+
+.login h2{font:700 26px/1.15 "Josefin Sans",sans-serif}.login h2 span{color:var(--brown);white-space:nowrap}
+.login .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn.soft{background:var(--sand);color:var(--dbrown)}
+@media(hover:hover){.btn.soft:hover{background:var(--tan)}}
+.lnk{background:none;border:0;min-height:44px;padding:4px 6px 0;font:700 16px "Josefin Sans",sans-serif;color:var(--dbrown);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.login p.err{color:#A63F2B;font-weight:700}.login a.skip{color:var(--brown);font-weight:700}
+.btn[disabled]{opacity:.65;cursor:wait}[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.bar{view-transition-name:site-top}}
+
+/* the working */
+.say{position:absolute;z-index:21;left:0;right:0;bottom:clamp(44px,11vh,110px);text-align:center;padding:0 20px;font:700 clamp(25px,3.3vw,46px)/1.15 "Josefin Sans",sans-serif;color:var(--dbrown);letter-spacing:-.01em;text-wrap:balance;opacity:0}
+.say b{color:var(--blue)}.say.win{color:var(--green)}
+#eq text{font:700 130px "Josefin Sans",sans-serif;text-anchor:middle}
+
+/* washing line of lessons */
+.line{background:var(--paper);height:100svh;overflow:hidden}
+.rail{height:100%;align-items:center;width:max-content;position:relative;padding:0 max(20px,6vw)}
+.rail .lead{width:min(78vw,430px);flex:none;padding-right:40px}
+.rail h2,.fact h2,.end h2{font:700 clamp(40px,5vw,76px)/1 "Josefin Sans",sans-serif;letter-spacing:-.02em;color:var(--dbrown);text-wrap:balance}
+.rail .lead p{font-size:19px;line-height:1.55;color:var(--sc-ink-soft);margin-top:16px;max-width:30ch}
+.peg{position:relative;flex:none;width:clamp(280px,min(33vw,62svh),520px);margin:40px clamp(14px,1.6vw,26px) 0}
+.peg>svg{position:absolute;left:calc(-1*clamp(14px,1.6vw,26px));top:0;width:calc(100% + 2*clamp(14px,1.6vw,26px));height:60px;overflow:visible}
+.card{position:relative;width:100%;margin-top:34px;transform-origin:50% -10px;transform:rotate(calc(var(--r)*1deg + var(--sw,0deg)));background:#fff;padding:12px 12px 16px;border-radius:10px;box-shadow:0 2px 4px rgba(90,50,24,.14),0 18px 34px -12px rgba(90,50,24,.32)}
+.card:before,.card:after{content:"";position:absolute;top:-17px;width:12px;height:36px;border-radius:4px;background:#D9A05B;box-shadow:inset -3px 0 0 #B97F3F,0 2px 3px rgba(90,50,24,.25)}
+.card:before{left:18%}.card:after{right:18%}
+.card img{display:block;width:100%;height:auto;border-radius:5px;background:var(--sand)}
+.card h3{font:700 clamp(20px,1.7vw,25px)/1.12 "Josefin Sans",sans-serif;margin-top:15px;color:var(--sc-ink);display:flex;gap:12px;align-items:baseline}
+.card h3 i{font-style:normal;color:var(--brown);flex:none}
+.rail .tail{width:min(74vw,400px);flex:none;padding-left:50px;font:700 clamp(26px,2.6vw,38px)/1.15 "Josefin Sans",sans-serif;color:var(--brown)}
+
+a.card{display:block;text-decoration:none;color:inherit}
+@media(hover:hover){a.card:hover h3{color:var(--brown)}a.card:hover{box-shadow:0 2px 4px rgba(90,50,24,.16),0 26px 44px -12px rgba(90,50,24,.45)}}
+
+/* fun fact */
+.fact{background:var(--sand);padding:clamp(80px,15vh,170px) 20px}
+.fact .in{max-width:1080px;margin:0 auto}
+.fact h2{font-size:clamp(24px,2.4vw,34px);color:var(--brown);letter-spacing:0}
+.fact p{font:700 clamp(31px,4.7vw,66px)/1.12 "Josefin Sans",sans-serif;letter-spacing:-.015em;color:var(--dbrown);margin:18px 0 34px;min-height:3.4em;text-wrap:balance;transition:opacity .2s;overflow-wrap:anywhere}
+
+/* the end */
+.end{background:var(--brown);color:#fff;overflow:hidden}
+.end .pat{position:absolute;inset:-60px 0}
+.end .tx{position:absolute;z-index:3;left:max(20px,calc((100vw - 1320px)/2));top:50%;transform:translateY(-58%);width:min(50vw,620px)}
+.end h2{color:#fff;font-size:clamp(50px,7.4vw,112px);line-height:.95}
+.end .btn{background:#FFF6E8;color:var(--dbrown);margin-top:34px;min-height:60px;font-size:21px;padding-inline:38px}
+.end .man{position:absolute;z-index:2;right:max(2vw,calc((100vw - 1320px)/2));bottom:62px;height:min(82svh,56vw);aspect-ratio:330/480}
+.end .man svg{width:100%;height:100%;overflow:visible;display:block}
+.end footer{position:absolute;z-index:4;inset:auto 0 0;height:62px;padding:0 max(20px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--deep);font:700 15px "Josefin Sans",sans-serif;color:#F6E4CB}
+
+@media(max-width:860px){
+  .bar{padding:10px 16px}.bar img{width:44px;height:44px}.bar .nm{font-size:16px}.bar .nm span{font-size:13px}.bar .btn{padding-inline:20px;font-size:16px}
+  .hero{left:16px;right:16px;width:auto;justify-content:flex-start;padding-top:82px}
+  .hero h1{font-size:clamp(38px,11.4vw,56px)}
+  .login{margin-top:16px;padding:16px 16px 14px;max-width:none}.login label{font-size:19px;margin-bottom:9px}.login .btn{padding-inline:20px}.login p{font-size:14px;margin-top:8px}
+  .say{bottom:17svh}
+  .peg{width:76vw}.rail .tail{width:52vw;padding-left:24px}.bar .nm{white-space:nowrap}.rail .lead{padding-right:20px}
+  .end .tx{top:92px;transform:none;width:auto;right:16px;left:16px}.end .btn{margin-top:20px}
+  .end .man{right:auto;left:50%;transform:translateX(-46%);height:min(56svh,125vw)}
+  .end footer{font-size:13px}
 }
+@media(max-width:440px){.bar{gap:10px}.bar .nm{font-size:15px}.bar .btn{padding-inline:15px}}
+@media(max-width:385px){.bar{gap:9px;padding-inline:12px}.bar .nm{font-size:13.5px}.bar .btn{padding-inline:12px;font-size:15px}.bar img{width:40px;height:40px}}
+@media(max-height:560px) and (min-width:861px){.hero h1{font-size:44px}.login{margin-top:12px;padding:14px 18px}}
+@media(prefers-reduced-motion:reduce){.card{--sw:0deg!important}}
+</style>
+</head>
+<body data-no-pill>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="signs" width="260" height="220" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFF1DC" stroke-width="3" stroke-linecap="round" opacity=".13"><path d="M30 30h22M41 19v22M150 40h22M215 18l16 16M231 18l-16 16M60 120h22M180 110h22M180 118h22M120 175c0-12 10-12 10 0s10 12 10 0M20 190l14 14M34 190l-14 14M225 160v26M212 173h26M110 80q10-14 20 0"/><circle cx="71" cy="111" r="1.5"/><circle cx="71" cy="129" r="1.5"/></g></pattern>
+<g id="legs"><rect x="-36" y="-140" width="30" height="134" rx="12" fill="#2A3447"/><rect x="6" y="-140" width="30" height="134" rx="12" fill="#2A3447"/><ellipse cx="-24" cy="-4" rx="28" ry="11" fill="#1E1A18"/><ellipse cx="24" cy="-4" rx="28" ry="11" fill="#1E1A18"/></g>
+<g id="torso"><path d="M-70 -300C-70 -322 -52 -332 -30 -332L30 -332C52 -332 70 -322 70 -300L74 -130L-74 -130Z" fill="#2E3D55"/><path d="M-26 -332L0 -262L26 -332Z" fill="#fff"/><path d="M-8 -322L8 -322L12 -238L0 -224L-12 -238Z" fill="#A55F34"/><path d="M-30 -332L-6 -250L-22 -230L-40 -300Z" fill="#24314A"/><path d="M30 -332L6 -250L22 -230L40 -300Z" fill="#24314A"/><circle cx="0" cy="-200" r="4.5" fill="#1A2233"/><circle cx="0" cy="-170" r="4.5" fill="#1A2233"/><path d="M42 -296l16 0l-3 9z" fill="#F6EBDD"/><rect x="-14" y="-352" width="28" height="26" rx="6" fill="#F1C7A5"/></g>
+<g id="head"><circle cx="-47" cy="-392" r="11" fill="#E9B894"/><circle cx="47" cy="-392" r="11" fill="#E9B894"/><ellipse cx="0" cy="-394" rx="47" ry="54" fill="#F1C7A5"/><path d="M-49 -398C-56 -448 -20 -464 6 -460C34 -458 58 -440 50 -398C46 -418 36 -428 22 -430C4 -432 -12 -442 -20 -436C-30 -430 -43 -420 -49 -398Z" fill="#6B4630"/><path d="M-18 -437C-4 -455 30 -455 44 -434" stroke="#5A3A26" stroke-width="3" fill="none"/><ellipse cx="-19" cy="-392" rx="4.8" ry="5.6" fill="#2B211C"><animate attributeName="ry" dur="4.3s" repeatCount="indefinite" keyTimes="0;.93;.96;1" values="5.6;5.6;1;5.6"/></ellipse><ellipse cx="19" cy="-392" rx="4.8" ry="5.6" fill="#2B211C"><animate attributeName="ry" dur="4.3s" repeatCount="indefinite" keyTimes="0;.93;.96;1" values="5.6;5.6;1;5.6"/></ellipse><g fill="none" stroke="#2B211C" stroke-width="3.6"><rect x="-35" y="-405" width="31" height="25" rx="8"/><rect x="4" y="-405" width="31" height="25" rx="8"/><path d="M-4 -396q4 -4 8 0M-35 -398L-47 -400M35 -398L47 -400"/></g><path d="M-30 -414q10 -8 20 -4M10 -418q10 -4 20 4" stroke="#5A3A26" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-2 -382q6 10 -2 14" stroke="#D49C78" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-19 -366Q0 -360 19 -366Q15 -346 0 -346Q-15 -346 -19 -366Z" fill="#7E2F2A"/><path d="M-18 -365.500Q0 -360 18 -365.500L16 -359Q0 -354 -16 -359Z" fill="#fff"/></g>
+</defs></svg>
+
+<header class="bar" id="bar"><img src="assets/logo.png" alt=""><div class="nm">Hamdan Bin Zayed School<span lang="ar" dir="rtl">مدرسة حمدان بن زايد</span></div><a class="btn" href="#login" data-login>Log in</a></header>
+
+<main>
+<!-- 1. The room, then into the board, then the equation solves -->
+<section id="top" data-sc-act="pin" data-sc-span="6">
+<div data-sc-stage class="room" id="room">
+  <div class="ly" data-z="1" aria-hidden="true"><svg>
+    <rect x="-2600" y="-1600" width="5200" height="3200" fill="#A55F34"/><rect x="-2600" y="-1600" width="5200" height="3200" fill="url(#signs)"/>
+    <circle cx="60" cy="40" r="330" fill="#C07A48" opacity=".42"/>
+    <rect x="-2600" y="292" width="5200" height="1400" fill="#7A4322"/><rect x="-2600" y="280" width="5200" height="14" fill="#5A3218"/>
+    <g id="swing"><path d="M-120 -196L40 -268L200 -196" fill="none" stroke="#F6E4CB" stroke-width="3"/><circle cx="40" cy="-268" r="7" fill="#F6E4CB"/><rect x="-150" y="-200" width="380" height="74" rx="13" fill="#5A3218"/><rect x="-143" y="-193" width="366" height="60" rx="8" fill="#7A4322"/><text x="40" y="-150" text-anchor="middle" fill="#FFF6E8" style="font:700 34px 'Josefin Sans',sans-serif">Mr Hares' Math Lab</text></g>
+    <path d="M-120 140L-160 306M120 140L160 306" stroke="#5A3218" stroke-width="16"/>
+    <rect x="-222" y="-112" width="444" height="282" rx="16" fill="#5A3218"/><rect x="-206" y="-96" width="412" height="250" rx="6" fill="#FFFBF3"/><rect x="-120" y="162" width="240" height="14" rx="6" fill="#462511"/><rect x="-86" y="154" width="46" height="9" rx="4" fill="#2F6286"/><rect x="-30" y="154" width="46" height="9" rx="4" fill="#4F7143"/></svg></div>
+  <div class="ly" data-z=".9" aria-hidden="true"><svg><g fill="none" stroke="#F0C27A" stroke-width="11" stroke-linecap="round"><path d="M-292 -150h44M-270 -172v44"/><path d="M330 -190l32 32M362 -190l-32 32"/></g></svg></div>
+  <div class="ly" data-z=".76" aria-hidden="true"><svg><g transform="translate(296 330)"><ellipse cy="4" rx="95" ry="13" fill="#3A1F0E" opacity=".35"/><use href="#legs"/><path d="M62 -312C88 -270 92 -228 84 -186" stroke="#2E3D55" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="84" cy="-176" r="15" fill="#F1C7A5"/><use href="#torso"/><g><animateTransform attributeName="transform" type="rotate" values="0 0 -340;-3 0 -340;0 0 -340;3 0 -340;0 0 -340" dur="4s" repeatCount="indefinite"/><use href="#head"/></g><g><animateTransform attributeName="transform" type="rotate" values="0 -58 -312;-5 -58 -312;0 -58 -312" dur="2.6s" repeatCount="indefinite"/><path d="M-58 -312C-84 -300 -104 -300 -124 -310" stroke="#2E3D55" stroke-width="32" fill="none" stroke-linecap="round"/><circle cx="-132" cy="-315" r="15" fill="#F1C7A5"/><rect x="-164" y="-330" width="34" height="9" rx="4" fill="#A55F34" transform="rotate(12 -146 -326)"/></g></g></svg></div>
+  <div class="ly" data-z=".56" aria-hidden="true"><svg><g fill="none" stroke="#FFF1DC" stroke-width="13" stroke-linecap="round" opacity=".9"><path d="M-330 60h46"/><circle cx="-307" cy="36" r="3"/><circle cx="-307" cy="84" r="3"/><path d="M420 -60h44M420 -38h44" stroke="#F0C27A"/></g></svg></div>
+  <div class="ly" data-z=".46" data-floor aria-hidden="true"><svg>
+    <rect x="-2600" y="0" width="5200" height="700" fill="#4A2712"/><rect x="-2600" y="0" width="5200" height="13" fill="#8F5631"/>
+    <g transform="translate(-150 0)"><rect x="-74" y="-25" width="150" height="25" rx="4" fill="#2F6286"/><rect x="-66" y="-50" width="136" height="25" rx="4" fill="#F0C27A"/><rect x="-70" y="-74" width="128" height="24" rx="4" fill="#4F7143"/><g fill="#FFFBF3"><rect x="58" y="-21" width="18" height="17"/><rect x="52" y="-46" width="18" height="17"/><rect x="42" y="-70" width="16" height="16"/></g><circle cx="-14" cy="-96" r="22" fill="#C24B36"/><path d="M-14 -116q2 -12 10 -16" stroke="#5A3218" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-10 -122q14 -12 24 0q-14 9 -24 0" fill="#6E9A5C"/></g>
+    <g transform="translate(330 0)"><g stroke-linecap="round" stroke-width="11"><path d="M-14 -50L-28 -120" stroke="#F0C27A"/><path d="M2 -50L4 -132" stroke="#6FA3C7"/><path d="M16 -50L34 -112" stroke="#D77A5C"/></g><path d="M-34 -72h70l-7 72h-56z" fill="#FFF1DC"/><path d="M-32 -50h66l-2 14h-62z" fill="#A55F34"/></g></svg></div>
+  <div class="ly" id="eqly"><svg id="eq" role="img" aria-label="x plus 5 equals 12. Take 5 away from both sides. x equals 7.">
+    <text id="e-x" fill="#A55F34">x</text><g id="e-p" fill="#3A2A1F"><text id="e-plus">+</text><text id="e-5">5</text></g><text id="e-eq" fill="#3A2A1F">=</text><text id="e-12" fill="#3A2A1F">12</text><text id="e-7" fill="#A55F34">7</text>
+    <g id="e-m1" fill="#2F6286"><text x="-24">−</text><text x="58">5</text></g><g id="e-m2" fill="#2F6286"><text x="-52">−</text><text x="30">5</text></g>
+    <path id="e-ring" fill="none" stroke="#4F7143" stroke-width="13" stroke-linecap="round" d="M150 -128C20 -176 -290 -150 -300 0C-306 146 60 172 232 118C356 78 330 -104 96 -146"/>
+    <g id="e-pen"><path d="M0 0L16 -40L36 -22Z" fill="#4F7143"/><path d="M16 -40L36 -22L128 -126L108 -144Z" fill="#FFF1DC" stroke="#D8B898" stroke-width="3"/><path d="M92 -126L112 -108L128 -126L108 -144Z" fill="#4F7143"/></g></svg></div>
+  <div class="hero" id="hero"><h1>Find x. <span>Find your confidence.</span></h1>
+    <section class="login" id="login" aria-label="Student log-in">
+      <form id="lgnF" autocomplete="off"><label for="code">Log in to start</label><div class="r"><input id="code" autocapitalize="characters" spellcheck="false" placeholder="Student code"><button class="btn" id="lgnB">Log in</button></div><p id="msg" role="status">Use the code Mr Hares gave you. No names needed.</p><p id="skipP" hidden><a class="skip" href="start.html">Continue without logging in</a></p></form>
+      <div id="lgnIn" hidden><h2>Welcome back, <span id="who"></span>!</h2><div class="acts"><a class="btn" href="start.html">Choose your class</a><a class="btn soft" href="my-stars.html">My stars</a><button type="button" class="lnk" id="lgnO">Log out</button></div></div>
+    </section></div>
+  <p class="say">Take <b>5</b> away from both sides.</p>
+  <p class="say">Plus 5 and minus 5 make zero.</p>
+  <p class="say">12 − 5 leaves 7.</p>
+  <p class="say win">You found x. One step at a time.</p>
+</div></section>
+
+<!-- 2. Lessons on a washing line -->
+<section data-sc-act="pan" data-sc-span="4.4" id="lessons"><div data-sc-stage class="line"><div class="rail" data-sc-pan="0.02" id="rail">
+<div class="lead"><h2>Nine lessons, ready now.</h2><p>Each one has a video, the class slides and three short quizzes.</p></div>
+<article class="peg"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 52 100 4" fill="none" stroke="#B98A5E" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><a class="card" data-keep data-lesson="5-1" href="lesson-5-1.html" style="--r:-1.6"><img loading="lazy" src="assets/l-l1.webp" width="696" height="348" alt=""><h3><i>5-1</i>Identify Functions</h3></a></article>
+<article class="peg"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 52 100 4" fill="none" stroke="#B98A5E" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><a class="card" data-keep data-lesson="5-2" href="lesson-5-2.html" style="--r:1.2"><img loading="lazy" src="assets/l-l2.webp" width="696" height="348" alt=""><h3><i>5-2</i>Function Tables</h3></a></article>
+<article class="peg"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 52 100 4" fill="none" stroke="#B98A5E" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><a class="card" data-keep data-lesson="5-3" href="lesson-5-3.html" style="--r:-0.7"><img loading="lazy" src="assets/l-l3.webp" width="696" height="348" alt=""><h3><i>5-3</i>Construct Linear Functions</h3></a></article>
+<article class="peg"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 52 100 4" fill="none" stroke="#B98A5E" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><a class="card" data-keep data-lesson="5-4" href="lesson-5-4.html" style="--r:1.8"><img loading="lazy" src="assets/l-l4.webp" width="696" height="348" alt=""><h3><i>5-4</i>Compare Functions</h3></a></article>
+<article class="peg"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 52 100 4" fill="none" stroke="#B98A5E" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><a class="card" data-keep data-lesson="5-5" href="lesson-5-5.html" style="--r:-1.3"><img loading="lazy" src="assets/l-l5.webp" width="696" height="348" alt=""><h3><i>5-5</i>Nonlinear Functions</h3></a></article>
+<article class="peg"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 52 100 4" fill="none" stroke="#B98A5E" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><a class="card" data-keep data-lesson="5-6" href="lesson-5-6.html" style="--r:0.8"><img loading="lazy" src="assets/l-l6.webp" width="696" height="348" alt=""><h3><i>5-6</i>Qualitative Graphs</h3></a></article>
+<article class="peg"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 52 100 4" fill="none" stroke="#B98A5E" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><a class="card" data-keep data-lesson="6-1" href="lesson-6-1.html" style="--r:-1.8"><img loading="lazy" src="assets/l-6-1.webp" width="696" height="348" alt=""><h3><i>6-1</i>Solve Systems by Graphing</h3></a></article>
+<article class="peg"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 52 100 4" fill="none" stroke="#B98A5E" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><a class="card" data-keep data-lesson="6-2" href="lesson-6-2.html" style="--r:1.4"><img loading="lazy" src="assets/l-6-2.webp" width="696" height="348" alt=""><h3><i>6-2</i>Determine Number of Solutions</h3></a></article>
+<article class="peg"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 52 100 4" fill="none" stroke="#B98A5E" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><a class="card" data-keep data-lesson="6-3" href="lesson-6-3.html" style="--r:-0.9"><img loading="lazy" src="assets/l-6-3.webp" width="696" height="348" alt=""><h3><i>6-3</i>Solve Systems by Substitution</h3></a></article>
+<p class="tail">Modules 7 and 8 are on the way.</p>
+</div></div></section>
+
+<!-- 3. Fun fact -->
+<section class="fact" data-sc-act="flow"><div class="in" data-sc-in data-sc-stagger="70"><h2>Maths fun fact</h2><p id="ft" aria-live="polite"></p><div><button class="btn" id="nf" type="button">Another one</button></div></div></section>
+
+<!-- 4. Your turn -->
+<section data-sc-act="pin" data-sc-span="1.5"><div data-sc-stage class="end" id="end">
+<svg class="pat" width="100%" height="120%" aria-hidden="true" data-sc-parallax="-0.9"><rect width="100%" height="100%" fill="url(#signs)"/></svg>
+<div class="tx"><h2 data-sc-cue="0 1 0 0" data-sc-rise="0">Now it's your turn.</h2><a class="btn" href="#login" data-login data-sc-magnet="0.22">Log in</a></div>
+<div class="man" aria-hidden="true"><svg viewBox="-150 -474 330 480"><use href="#legs"/><path d="M-62 -312C-88 -270 -92 -228 -84 -186" stroke="#2E3D55" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="-84" cy="-176" r="15" fill="#F1C7A5"/><g><animateTransform attributeName="transform" type="rotate" values="-7 58 -308;9 58 -308;-7 58 -308" dur="1.1s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/><path d="M58 -308C92 -304 112 -340 122 -392" stroke="#2E3D55" stroke-width="32" fill="none" stroke-linecap="round"/><circle cx="125" cy="-412" r="17" fill="#F1C7A5"/><g stroke="#F1C7A5" stroke-width="8" stroke-linecap="round"><path d="M114 -420L106 -436M121 -426L118 -445M130 -426L132 -445M138 -418L146 -434M111 -408L98 -412"/></g></g><use href="#torso"/><g><animateTransform attributeName="transform" type="rotate" values="0 0 -340;4 0 -340;0 0 -340" dur="2.2s" repeatCount="indefinite"/><use href="#head"/></g></svg></div>
+<footer><span>Hamdan Bin Zayed School</span><span>Aspire, Commit, Achieve.</span></footer>
+</div></section>
+</main>
+<script src="rewards.js"></script><script src="scrollcraft.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var top=$('top');
+if(reduce){top.dataset.scSpan='1.02';document.querySelectorAll('svg').forEach(function(s){s.pauseAnimations&&s.pauseAnimations()})}
+ScrollCraft.mount(document.body);
+
+/* a camera moving forward: things nearer to you grow faster and pass by */
+var room=$('room'),lys=[].slice.call(room.querySelectorAll('[data-z]')),eq=$('eqly'),hero=$('hero'),bar=$('bar'),says=[].slice.call(document.querySelectorAll('.say'));
+var W,H,k,A,cEnd,eq0,eq1,phone,tx=0,ty=0;
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function seg(p,a,b){return clamp((p-a)/(b-a),0,1)}
+function io(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function out(t){return 1-Math.pow(1-t,3)}
+function mix(a,b,t){return a+(b-a)*t}
+function size(){
+  W=room.clientWidth;H=room.clientHeight;phone=W<=860;
+  if(phone){var fr=$('login').getBoundingClientRect(),st=room.getBoundingClientRect(),y0=fr.bottom-st.top+10;var room_h=Math.max(H-y0,190);k=Math.min(W/652,(room_h)/560);A=[W/2-86*k,y0+272*k]}
+  else{k=Math.min(W*.53/740,(H-90)/640);A=[Math.max(W*.665,W-430*k-20),H*.5+26*k]}
+  var s=Math.max(W/(400*k),H/(186*k))*1.1;cEnd=1-1/s;
+  eq0=k*.44;eq1=Math.min(W/900,H/620)*(phone?1.02:1.0);
+}
+function put(id,x,y,o,s){var e=$(id);e.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+(s||1).toFixed(3)+')');e.style.opacity=o}
+var ring=$('e-ring'),pen=$('e-pen'),RL=ring.getTotalLength();ring.style.strokeDasharray=RL+' '+RL;
+function working(p){
+  var a=out(seg(p,.33,.41)),c=io(seg(p,.50,.58)),n=io(seg(p,.63,.72)),f=io(seg(p,.74,.83)),r=seg(p,.83,.93);
+  var up=-60*a*(1-c*.0)*(1-n);
+  put('e-x',mix(-300,-150,f),mix(45+up,45,f),1,1+.45*f);
+  put('e-plus',-185,45+up,1-c,1);put('e-5',mix(-82,-110,c),45+up,1-c,1);
+  put('e-eq',mix(50,0,f),mix(45+up,45,f),1,1+.45*f);
+  put('e-12',mix(215,235,n),45+up,1-seg(n,.35,.7),1-.1*n);
+  put('e-7',mix(235,150,f),mix(45,45,f),seg(n,.45,.85),(1+.45*f)*(1+.18*Math.sin(Math.PI*seg(n,.45,1))));
+  put('e-m1',-140,mix(230,125,a)-c*95,a*(1-seg(c,.35,1)),1);
+  put('e-m2',215,mix(230,125,a)-n*85,a*(1-seg(n,.25,.6)),1);
+  ring.style.strokeDashoffset=RL*(1-r);ring.style.opacity=r>0?1:0;
+  var q=ring.getPointAtLength(RL*r),po=seg(p,.80,.83)*(1-seg(p,.95,.985));pen.setAttribute('transform','translate('+q.x+' '+q.y+')');pen.style.opacity=po;
+}
+var windows=[[.35,.52],[.52,.64],[.64,.77],[.85,2]];
+function draw(p){
+  if(reduce)p=0;
+  var t=io(seg(p,.02,.31)),c=cEnd*t,cx=mix(A[0],W/2,t),cy=mix(A[1],H/2,t);
+  lys.forEach(function(l){
+    var z=+l.dataset.z,d=z-c,vis=d>.05;l.style.visibility=vis?'':'hidden';if(!vis)return;
+    var s=k*z/d,near=(1/z-1),x=cx+tx*(near*16+3),y=cy+ty*(near*9+2);
+    if('floor' in l.dataset)y=mix(H-Math.max(30,40*k),0,0)+ (z/d-1)*H*.5;
+    l.style.transform='translate('+x.toFixed(2)+'px,'+y.toFixed(2)+'px) scale('+s.toFixed(4)+')';
+    l.style.opacity=z<1?clamp((d-.05)/.14,0,1):1;
+  });
+  var e=reduce?eq0:Math.exp(mix(Math.log(eq0),Math.log(eq1),t));
+  eq.style.transform='translate('+(cx+tx*3*(1-t))+'px,'+(cy+ty*2*(1-t)+mix(28*k,phone?-H*.06:-H*.05,t))+'px) scale('+e.toFixed(4)+')';
+  working(p);
+  var ho=1-seg(p,.03,.13);hero.style.opacity=ho;hero.style.transform='translateY('+(-60*(1-ho))+'px)';hero.style.visibility=ho>.01?'':'hidden';
+  says.forEach(function(s,i){var w=windows[i],o=reduce?0:seg(p,w[0],w[0]+.03)*(1-seg(p,w[1]-.03,w[1]));s.style.opacity=o;s.style.transform='translateY('+(1-seg(p,w[0],w[0]+.04))*18+'px)'});
+}
+/* one loop: follows the scroll smoothly, then rests */
+var cur=0,goal=0,run=false,lastY=scrollY,sw=0,cards=[].slice.call(document.querySelectorAll('.card')),end=$('end');
+function read(){var r=top.getBoundingClientRect();goal=clamp(-r.top/Math.max(r.height-innerHeight,1),0,1);
+  var y=scrollY,yEnd=end.parentNode.getBoundingClientRect().top;bar.classList.toggle('light',(goal>.24&&!reduce||r.bottom<60)&&yEnd>50)}
+function frame(){
+  cur+=(goal-cur)*(reduce?1:.2);if(Math.abs(goal-cur)<.0002)cur=goal;
+  tx+=(tx0-tx)*.08;ty+=(ty0-ty)*.08;
+  var v=scrollY-lastY;lastY=scrollY;if(!reduce){sw+=(clamp(v*-.09,-7,7)-sw)*.12;cards.forEach(function(c,i){c.style.setProperty('--sw',(sw*(1+(i%3)*.18)).toFixed(2)+'deg')})}
+  if(goal<1||cur<1)draw(cur);
+  if(cur!==goal||Math.abs(tx0-tx)>.004||Math.abs(ty0-ty)>.004||Math.abs(sw)>.02||v)requestAnimationFrame(frame);else run=false;
+}
+var tx0=0,ty0=0;
+function go(){read();if(!run){run=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',go,{passive:true});
+addEventListener('resize',function(){size();read();draw(cur);go()});
+if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches)room.addEventListener('pointermove',function(e){tx0=-(e.clientX/W*2-1);ty0=-(e.clientY/H*2-1);go()});
+function start(){size();read();cur=goal;draw(cur)}
+start();document.fonts.ready.then(start);
+
+/* keyboard: bring a lesson card into view when it is tabbed to */
+var line=document.querySelector('.line');
+if(!reduce)$('rail').addEventListener('focusin',function(e){
+  if(!e.target.matches(':focus-visible'))return;line.scrollLeft=0;
+  var act=$('lessons'),peg=e.target.closest('.peg'),travel=$('rail').scrollWidth-W;
+  scrollTo({top:act.offsetTop+clamp((peg.offsetLeft+peg.offsetWidth/2-W/2)/travel,0,1)*(act.offsetHeight-innerHeight),behavior:'instant'});
+});
+
+/* student log-in (rewards.js does the work and saves the stars) */
+var R=window.HBZRewards,msg=$('msg'),hint=msg.textContent;
+function say(t,bad){msg.textContent=t;msg.classList.toggle('err',!!bad)}
+function toTop(){scrollTo({top:0,behavior:'instant'});cur=goal=0;draw(0);go()}
+function next(){var n=new URLSearchParams(location.search).get('next');return n&&/^[a-z0-9-]+\.html(#[a-z0-9-]*)?$/i.test(n)&&n!=='index.html'?n:null}
+function state(){
+  var me=R.student(),st=me&&R.streamOf(me.cls)||'advanced';
+  $('lgnF').hidden=!!me;$('lgnIn').hidden=!me;if(me)$('who').textContent=me.code;
+  document.querySelectorAll('[data-login]').forEach(function(a){a.textContent=me?'My class':'Log in';a.setAttribute('href',me?'start.html':'#login')});
+  document.querySelectorAll('[data-lesson]').forEach(function(a){a.setAttribute('href','lesson-'+a.dataset.lesson+'.html#'+st)});
+  if(!R.loginOn()){$('skipP').hidden=false;say('Log-in opens soon. For now your work is saved on this device.')}
+  R.lockStream();start();
+}
+state();
+if(!R.student()&&(next()||location.hash==='#login')){var f=function(){toTop();$('code').focus({preventScroll:true})};f();addEventListener('load',function(){setTimeout(f,0)})}
+document.querySelectorAll('[data-login]').forEach(function(a){a.addEventListener('click',function(e){if(R.student())return;e.preventDefault();toTop();$('code').focus({preventScroll:true})})});
+$('lgnF').addEventListener('submit',function(e){
+  e.preventDefault();var b=$('lgnB'),v=$('code').value.trim();
+  if(!v){say('Type your student code.',1);return}
+  if(!R.loginOn()){say('Log-in opens soon. For now your work is saved on this device.');return}
+  b.disabled=true;b.textContent='Checking…';say(hint);
+  R.login(v).then(function(r){
+    b.disabled=false;b.textContent='Log in';
+    if(r.ok){var n=next();if(n){location.replace(n);return}state();return}
+    say(r.error==='network'?'Could not connect. Check your internet and try again.':'We don\u2019t know that code. Check your slip or ask Mr Hares.',1);start();
+  });
+});
+$('lgnO').addEventListener('click',function(e){e.target.disabled=true;e.target.textContent='Logging out…';R.logout()});
+addEventListener('pageshow',function(e){if(e.persisted)state()});
+
+var F=["The word algebra comes from the Arabic al-jabr, from a book by al-Khwarizmi written in Baghdad around 820 CE.", "The word algorithm comes from the name of the mathematician al-Khwarizmi.", "111,111,111 × 111,111,111 = 12,345,678,987,654,321.", "In a group of just 23 people, there is a better than 50% chance that two share a birthday.", "A googol is 1 followed by 100 zeros. The company name Google comes from it.", "There are more ways to shuffle a pack of 52 cards than there are atoms on Earth.", "The equals sign = was invented by Robert Recorde in 1557, because “no two things can be more equal” than two parallel lines.", "Bees build hexagon cells: hexagons hold the most honey using the least wax.", "0.999… (repeating forever) is exactly equal to 1.", "The Burj Khalifa is 828 m tall, about two and a half Eiffel Towers stacked up.", "Every odd number has the letter e in its English spelling.", "Pi has been calculated to more than 100 trillion digits, and it never repeats.", "Indian mathematicians treated zero as a number; Brahmagupta wrote rules for it in 628 CE.", "Your age → your shoe size is a function: each age (at one moment) gives one shoe size."],fi=Math.floor(Math.random()*F.length),ft=$('ft');
+ft.textContent=F[fi];
+$('nf').addEventListener('click',function(){fi=(fi+1)%F.length;ft.style.opacity=0;setTimeout(function(){ft.textContent=F[fi];ft.style.opacity=''},180)});
+})();
 </script>
 </body></html>
