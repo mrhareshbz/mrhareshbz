@@ -1,127 +1,37 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8"><style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>My stars and badges · Grade 8 Maths · HBZ</title>
 <meta name="claude:search" content="A student's stars and badges page on a Grade 8 maths class website in brown and cream. Shows a star total with Bronze, Silver and Gold levels, eight medal badges to unlock, progress and completion codes for each lesson's quizzes. Like a gamified progress or rewards page.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--brown:#A55F34;--dbrown:#7A4322;--tan:#D8B898;--sand:#E1CDB0;--lsand:#EFE4D2;--cream:#F9F6F0;--char:#5A5957;--ink:#3A3937;--blue:#3E6E8E;--green:#5B7B4F;--red:#B4533F;--htxt:#F6EBDD}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 "DM Sans",Helvetica,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Josefin Sans",sans-serif;margin:0;line-height:1.1}
-a{color:inherit}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.top{background:var(--brown);color:var(--htxt);min-height:84px;display:flex;align-items:center;gap:18px;padding:12px max(40px,calc((100vw - 1320px)/2));flex-wrap:wrap;border-bottom:1px solid rgba(246,235,221,.18)}
-.brand{display:flex;align-items:center;text-decoration:none}.logo{width:58px;height:58px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
-.school{display:flex;flex-direction:column;line-height:1.15;margin-right:auto}
-.school b{font:700 19px "Josefin Sans";color:#fff}.school .ar{font:600 15px Arial,sans-serif;color:var(--tan);text-align:left}
-.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{font:600 16px "Josefin Sans";padding:10px 16px;border-radius:22px;text-decoration:none}
-.hero{background:var(--brown);color:#fff;padding:30px max(40px,calc((100vw - 1240px)/2)) 40px}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
-.hero .k{font:700 13px "Josefin Sans";letter-spacing:3px;color:#F0D9BE}
-.hero h1{font-size:clamp(36px,5vw,52px);margin:8px 0 10px}
-.hero p{margin:0;color:var(--htxt);font-size:17px;max-width:520px}
-.tot{background:#FFFDF8;color:var(--ink);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(58,32,15,.25)}
-.tot .row{display:flex;align-items:center;gap:14px}
-.tot .n{font:700 56px "Josefin Sans";line-height:1}.tot .l{font:700 18px "Josefin Sans";color:var(--dbrown)}
-.tot .bar{height:12px;background:var(--lsand);border-radius:8px;overflow:hidden;margin:16px 0 6px}.tot .bar i{display:block;height:100%;background:#E8B04B;border-radius:8px}
-.tot .sm{font-size:14px;color:#5E5A55}
-.lv{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.lv span{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:5px 12px 5px 8px;font:700 14px "Josefin Sans";background:var(--lsand);color:#6B655E}
-.lv span.got{background:#FBF0DC;color:#7A4322}
-main{max-width:1240px;margin:0 auto;padding:34px clamp(16px,3.5vw,40px) 60px}
-.sect{font-size:clamp(24px,2.8vw,30px);color:var(--dbrown);margin:8px 0 16px}
-.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.bd{background:#fff;border:1.5px solid #eadfcd;border-radius:20px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
-.bd h3{font-size:20px;margin-top:4px}.bd p{margin:0;font-size:14px;color:#5E5A55;line-height:1.45}
-.bd .st{margin-top:8px;font:700 13px "Josefin Sans";border-radius:20px;padding:4px 12px}
-.bd.got .st{background:#E4EEDD;color:#2F4A27}.bd.no{background:#FBFAF7}.bd.no h3{color:#6B655E}.bd.no .st{background:#EFEBE5;color:#6B655E}
-.lessons{display:flex;flex-direction:column;gap:12px}
-.ls{background:#fff;border:1.5px solid #eadfcd;border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:14px;align-items:center}
-.ls h3{font-size:20px}.ls .meta{font-size:14px;color:#5E5A55;margin-top:4px}.ls h3 a{text-decoration:none}.ls h3 a:hover{color:var(--brown)}
-.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.q{background:var(--cream);border-radius:14px;padding:10px 12px;font-size:14px}
-.q b{display:block;font:700 15px "Josefin Sans"}
-.q .code{display:inline-block;margin-top:4px;font:700 17px "Josefin Sans";letter-spacing:2px;background:#5A5957;color:#fff;border-radius:8px;padding:3px 9px}
-.q .none{color:#8a837a}
-.note{margin-top:26px;background:var(--lsand);border-radius:16px;padding:16px 20px;font-size:15px;color:#4F4A44}
-.teacher{margin-top:30px;background:#fff;border:1.5px dashed var(--tan);border-radius:18px;padding:6px 20px}
-.teacher summary{cursor:pointer;font:700 16px "Josefin Sans";color:var(--dbrown);padding:12px 0;min-height:44px}
-.teacher .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 16px}
-.teacher input{height:46px;border:2px solid var(--sand);border-radius:12px;padding:0 14px;font:16px "DM Sans";width:200px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:2px solid var(--brown);background:var(--brown);color:#fff;font:700 15px "Josefin Sans";padding:8px 18px;border-radius:30px}
-.btn.ghost{background:#fff;color:var(--brown)}
-.who{margin-top:14px!important;font:600 16px "Josefin Sans"!important;color:#F6EBDD}.who b{color:#fff;letter-spacing:1px}
-.lo{background:#FFFDF8;color:var(--dbrown);border:0;border-radius:20px;padding:6px 14px;font:700 14px "Josefin Sans";min-height:36px;margin-left:6px}
-.msg{font-size:14px;color:var(--red);min-height:20px}
-footer{background:var(--sand);padding:20px max(3vw,16px);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:700 15px "Josefin Sans";color:var(--dbrown)}
-@media(max-width:900px){.hero .in{grid-template-columns:1fr}.badges{grid-template-columns:repeat(2,minmax(0,1fr))}.ls{grid-template-columns:1fr}}
-@media(max-width:600px){.top{padding:10px 16px}.logo{width:48px;height:48px}.school b{font-size:16px}.hero{padding:24px 16px 30px}.qs{grid-template-columns:1fr}.nav{order:5;width:100%}}
-</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="motion.css"></head><body>
-<header class="top"><a class="brand" href="index.html" aria-label="Hamdan Bin Zayed School home"><img class="logo" src="hbz-logo.png" alt="Hamdan Bin Zayed School"></a><div class="school"><b>Hamdan Bin Zayed School</b><span class="ar" lang="ar" dir="rtl">مدرسة حمدان بن زايد</span></div><nav class="nav"><a href="index.html">Home</a><a href="grade-8.html#advanced">Grade 8 Advanced</a><a href="grade-8.html#general">Grade 8 General</a></nav></header>
-
-<section class="hero"><div class="in">
-<div><span class="k">MR HARES' MATH LAB</span><h1>My stars &amp; badges</h1>
-<p>Watch the videos and do the quizzes to collect stars and unlock badges. Show Mr Hares your codes in class to get your rewards.</p><p class="who" id="who"></p></div>
-<div class="tot"><div class="row" id="trow"></div><div class="bar"><i id="tbar"></i></div><div class="sm" id="tnext"></div><div class="lv" id="tlv"></div></div>
-</div></section>
-
+<link rel="stylesheet" href="scrollcraft.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="module.css"><link rel="stylesheet" href="stars.css">
+</head>
+<body class="stars" data-no-pill>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="signs" width="260" height="220" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFF1DC" stroke-width="3" stroke-linecap="round" opacity=".13"><path d="M30 30h22M41 19v22M150 40h22M215 18l16 16M231 18l-16 16M60 120h22M180 110h22M180 118h22M120 175c0-12 10-12 10 0s10 12 10 0M20 190l14 14M34 190l-14 14M225 160v26M212 173h26M110 80q10-14 20 0"/><circle cx="71" cy="111" r="1.5"/><circle cx="71" cy="129" r="1.5"/></g></pattern>
+<g id="legs"><rect x="-36" y="-140" width="30" height="134" rx="12" fill="#2A3447"/><rect x="6" y="-140" width="30" height="134" rx="12" fill="#2A3447"/><ellipse cx="-24" cy="-4" rx="28" ry="11" fill="#1E1A18"/><ellipse cx="24" cy="-4" rx="28" ry="11" fill="#1E1A18"/></g>
+<g id="torso"><path d="M-70 -300C-70 -322 -52 -332 -30 -332L30 -332C52 -332 70 -322 70 -300L74 -130L-74 -130Z" fill="#2E3D55"/><path d="M-26 -332L0 -262L26 -332Z" fill="#fff"/><path d="M-8 -322L8 -322L12 -238L0 -224L-12 -238Z" fill="#A55F34"/><path d="M-30 -332L-6 -250L-22 -230L-40 -300Z" fill="#24314A"/><path d="M30 -332L6 -250L22 -230L40 -300Z" fill="#24314A"/><circle cx="0" cy="-200" r="4.5" fill="#1A2233"/><circle cx="0" cy="-170" r="4.5" fill="#1A2233"/><path d="M42 -296l16 0l-3 9z" fill="#F6EBDD"/><rect x="-14" y="-352" width="28" height="26" rx="6" fill="#F1C7A5"/></g>
+<g id="head"><circle cx="-47" cy="-392" r="11" fill="#E9B894"/><circle cx="47" cy="-392" r="11" fill="#E9B894"/><ellipse cx="0" cy="-394" rx="47" ry="54" fill="#F1C7A5"/><path d="M-49 -398C-56 -448 -20 -464 6 -460C34 -458 58 -440 50 -398C46 -418 36 -428 22 -430C4 -432 -12 -442 -20 -436C-30 -430 -43 -420 -49 -398Z" fill="#6B4630"/><path d="M-18 -437C-4 -455 30 -455 44 -434" stroke="#5A3A26" stroke-width="3" fill="none"/><ellipse cx="-19" cy="-392" rx="4.8" ry="5.6" fill="#2B211C"><animate attributeName="ry" dur="4.3s" repeatCount="indefinite" keyTimes="0;.93;.96;1" values="5.6;5.6;1;5.6"/></ellipse><ellipse cx="19" cy="-392" rx="4.8" ry="5.6" fill="#2B211C"><animate attributeName="ry" dur="4.3s" repeatCount="indefinite" keyTimes="0;.93;.96;1" values="5.6;5.6;1;5.6"/></ellipse><g fill="none" stroke="#2B211C" stroke-width="3.6"><rect x="-35" y="-405" width="31" height="25" rx="8"/><rect x="4" y="-405" width="31" height="25" rx="8"/><path d="M-4 -396q4 -4 8 0M-35 -398L-47 -400M35 -398L47 -400"/></g><path d="M-30 -414q10 -8 20 -4M10 -418q10 -4 20 4" stroke="#5A3A26" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-2 -382q6 10 -2 14" stroke="#D49C78" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-19 -366Q0 -360 19 -366Q15 -346 0 -346Q-15 -346 -19 -366Z" fill="#7E2F2A"/><path d="M-18 -365.500Q0 -360 18 -365.500L16 -359Q0 -354 -16 -359Z" fill="#fff"/></g>
+</defs></svg>
+<div class="head">
+<svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#signs)"/></svg>
+<header class="bar"><a class="home" href="index.html"><img src="assets/logo.png" alt=""><span>Hamdan Bin Zayed School<span lang="ar" dir="rtl">مدرسة حمدان بن زايد</span></span></a><a class="btn" data-class data-keep href="grade-8.html">My class</a></header>
+<div class="in">
+  <div><div class="eye"><span id="who"></span></div><h1>My stars</h1>
+    <div class="total"><svg viewBox="-1.2 -1.2 2.4 2.4" aria-hidden="true"><path d="M0 -1L.26 -.36L.95 -.31L.42 .14L.59 .81L0 .45L-.59 .81L-.42 .14L-.95 -.31L-.26 -.36Z" fill="#F4BE45" stroke="#C9892B" stroke-width=".22" stroke-linejoin="round"/></svg><b id="tn"></b><p id="tx"></p><div class="meter"><i id="tb"></i></div></div>
+    <div class="acts"><a class="btn" id="go" data-keep href="grade-8.html"></a><button type="button" class="lnk" id="lo" hidden>Log out</button></div></div>
+  <svg class="hero-man" viewBox="-170 -540 340 544" aria-hidden="true"><use href="#legs"/><path d="M-62 -312C-88 -270 -92 -228 -84 -186" stroke="#2E3D55" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="-84" cy="-176" r="15" fill="#F1C7A5"/><g><animateTransform attributeName="transform" type="rotate" values="-4 58 -308;5 58 -308;-4 58 -308" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/><path d="M58 -308C92 -304 106 -340 112 -388" stroke="#2E3D55" stroke-width="32" fill="none" stroke-linecap="round"/><g transform="translate(116 -462) scale(66)"><path d="M0 -1L.26 -.36L.95 -.31L.42 .14L.59 .81L0 .45L-.59 .81L-.42 .14L-.95 -.31L-.26 -.36Z" fill="#F4BE45" stroke="#C9892B" stroke-width=".2" stroke-linejoin="round"/></g><circle cx="115" cy="-408" r="17" fill="#F1C7A5"/></g><use href="#torso"/><use href="#head"/></svg>
+</div></div>
 <main>
-<h2 class="sect">My badges <span id="bcount" style="font-size:18px;color:#8a837a"></span></h2>
-<div class="badges" id="badges"></div>
-
-<h2 class="sect" style="margin-top:38px">My lessons</h2>
-<div class="lessons" id="lessons"></div>
-
-<div class="note"><b>How stars work:</b> +1 star for watching a lesson video, +1 for each correct answer, and +3 bonus for full marks on a quiz. Doing a quiz again only adds stars if you beat your best score. Your stars and scores are saved to <b>your student code</b>, so you can log in on any phone or laptop. Always log out on a shared computer.</div>
-
-<details class="teacher" id="teacher"><summary>For Mr Hares</summary>
-<div id="tlock"><p style="margin:0 0 8px;font-size:15px">Enter the teacher password to give a class badge or bonus stars on this device.</p>
-<div class="row"><label for="pin" style="font:700 15px 'Josefin Sans'">Password</label><input id="pin" type="password" autocomplete="off"><button class="btn" id="unlock">Unlock</button></div><div class="msg" id="pmsg" aria-live="polite"></div></div>
-<div id="tbox" hidden><div class="row"><button class="btn" data-give="early">Give Early Bird badge</button><button class="btn" data-give="helping">Give Helping Hand badge</button><button class="btn ghost" data-bonus="1">+1 bonus star</button><button class="btn ghost" data-bonus="3">+3 bonus stars</button></div>
-<p style="margin:0 0 14px;font-size:14px;color:#5E5A55">Bonus stars given on this device: <b id="bonusN">0</b>. To check a student's quiz code, use <a href="check.html">the code checker</a>.</p></div>
-</details>
+<section data-sc-act="pin" data-sc-span="2.3" id="pin"><div data-sc-stage class="shelf"><h2>My star jars</h2><canvas id="jars" role="img"></canvas></div></section>
+<section class="sec medals"><h2>My badges: <span id="bn"></span></h2><ul id="bl"></ul></section>
+<section class="sec codes"><h2>My quiz codes</h2><p id="ctx"></p><div id="tk"></div><p class="todo" id="todo"></p></section>
+<section class="sec how"><h2>How to get stars</h2><ul><li><b>+1</b>Watch a lesson video</li><li><b>+1</b>Each correct answer</li><li><b>+3</b>Full marks on a quiz</li></ul><p>Doing a quiz again adds stars only if you beat your best score.</p>
+<details class="teacher"><summary>For Mr Hares</summary>
+<div id="tlock"><p>Enter the teacher password to give a class badge or bonus stars on this device.</p><div class="row"><label for="pin2">Password</label><input id="pin2" type="password" autocomplete="off"><button class="btn" type="button" id="unlock">Unlock</button></div><div class="msg" id="pmsg" aria-live="polite"></div></div>
+<div id="tbox" hidden><div class="row"><button type="button" class="btn" data-give="early">Give Early Bird badge</button><button type="button" class="btn" data-give="helping">Give Helping Hand badge</button><button type="button" class="btn soft" data-bonus="1">+1 bonus star</button><button type="button" class="btn soft" data-bonus="3">+3 bonus stars</button></div><p>Bonus stars given on this device: <b id="bonusN">0</b>. To check a student's quiz code, use <a href="check.html">the code checker</a>.</p></div></details></section>
 </main>
-<footer><span>Hamdan Bin Zayed School</span><span>ASPIRE, COMMIT, ACHIEVE.</span></footer>
-<script src="rewards.js"></script>
-<script>
-{
-const R=window.HBZRewards,$=s=>document.querySelector(s);
-function render(){
-  const r=R.rw(),t=R.total(r),lv=R.lvl(t),e=R.earned(r);
-  $('#trow').innerHTML=R.starSVG(58)+`<div><div class="n">${t}</div><div class="l">${lv.cur?lv.cur.n:'Stars collected'}</div></div>`;
-  $('#tbar').style.width=lv.pct+'%';
-  $('#tnext').textContent=lv.txt;
-  $('#tlv').innerHTML=R.LEVELS.map(l=>`<span class="${t>=l.at?'got':''}">${R.starSVG(18,t>=l.at?l.c:'#D9D3CB',t>=l.at?'#8A5424':'#BDB5AA')}${l.n} · ${l.at}</span>`).join('');
-  const n=R.BADGES.filter(b=>e[b.id]).length;
-  $('#bcount').textContent=`· ${n} of ${R.BADGES.length} unlocked`;
-  $('#badges').innerHTML=R.BADGES.map(b=>`<div class="bd ${e[b.id]?'got':'no'}">${R.badgeSVG(b,!e[b.id],96)}<h3>${b.name}</h3><p>${b.how}</p><span class="st">${e[b.id]?'✓ Unlocked':'Locked'}</span></div>`).join('');
-  $('#lessons').innerHTML=R.LESSONS.map((name,i)=>{
-    const L=i+1,s=R.lessonState(L);
-    const qs=[0,1,2].map(k=>{const b=s.best[k],c=r.codes[L+'-'+k];
-      return `<div class="q"><b>Quiz ${k+1} · ${R.QN[k]}</b>${b===null||b===undefined?'<span class="none">Not done yet</span>':`Best: ${b}/5${c?`<br><span class="code">${R.encode(L,k,c.s,c.d)}</span>`:''}`}</div>`}).join('');
-    return `<div class="ls"><div><h3><a href="lesson-${R.NUMS[i]}.html">Lesson ${R.NUMS[i]}: ${name}</a></h3><div class="meta">${s.watched?'✓ Video watched':'Video not watched yet'} · ${R.lessonStars(s)} stars</div></div><div class="qs">${qs}</div></div>`}).join('');
-  $('#bonusN').textContent=r.bonus||0;
-  const me=R.student();
-  $('#who').innerHTML=me?`Logged in as <b>${me.code}</b> · <button class="lo" id="lo">Log out</button>`:'';
-  R.refreshPill();
-}
-render();
-let open=false;
-$('#unlock').addEventListener('click',()=>{if(R.fnv('pin:'+$('#pin').value.trim().toLowerCase())===R.PIN_HASH){open=true;$('#tlock').hidden=true;$('#tbox').hidden=false}else{$('#pmsg').textContent='That password is not right.'}});
-$('#pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#unlock').click()});
-document.addEventListener('click',e=>{
-  if(!open)return;
-  const g=e.target.closest('[data-give]'),b=e.target.closest('[data-bonus]');
-  if(!g&&!b)return;
-  const r=R.rw();
-  if(g){r.given[g.dataset.give]=true}
-  if(b){r.bonus=(r.bonus||0)+(+b.dataset.bonus);R.toast('+'+b.dataset.bonus+' bonus star'+(b.dataset.bonus==='1'?'':'s'),'From Mr Hares')}
-  const nb=R.newBadges(r);R.saveRw(r);R.badgeToasts(nb);render();
-  R.sync({what:g?('Badge from Mr Hares: '+g.dataset.give):('Bonus stars from Mr Hares: +'+b.dataset.bonus)});
-});
-document.addEventListener('click',e=>{if(e.target.closest('#lo')){e.target.disabled=true;R.logout()}});
-}
-</script>
+<footer><span>Hamdan Bin Zayed School</span><span>Aspire, Commit, Achieve.</span></footer>
+<script src="rewards.js"></script><script src="path.js"></script><script src="scrollcraft.js"></script><script src="stars.js"></script>
 </body></html>

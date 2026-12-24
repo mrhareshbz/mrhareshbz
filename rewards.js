@@ -91,7 +91,7 @@
     { id: 'master', name: 'Quiz Master', how: 'Get full marks on a challenge quiz.', c: '#E0A458', d: '#B07A2E', icon: 'cup' },
     { id: 'module5', name: 'Function Finder', how: 'Complete every lesson in Module 5.', c: '#3E6E8E', d: '#2B4E66', icon: 'fx' },
     { id: 'roll', name: 'On a Roll', how: 'Do some maths on the site 5 days in a row.', c: '#C8643A', d: '#8E3F22', icon: 'bolt' },
-    { id: 'early', name: 'Early Bird', how: 'Finish homework before the due date. Given by Mr Hares.', c: '#5A5957', d: '#3F3E3C', icon: 'clock', teacher: true },
+    { id: 'early', name: 'Early Bird', how: 'Finish homework before the due date. Given by Mr Hares.', c: '#3F7F78', d: '#2A5C56', icon: 'clock', teacher: true },
     { id: 'comeback', name: 'Comeback Kid', how: 'Try a quiz again and beat your score.', c: '#B9845A', d: '#7A4322', icon: 'up' },
     { id: 'helping', name: 'Helping Hand', how: 'Help a classmate. Given by Mr Hares in class.', c: '#9A5274', d: '#6E3A52', icon: 'heart', teacher: true }
   ];
@@ -146,7 +146,7 @@
     '.rw-toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;align-items:center;z-index:9999;pointer-events:none;width:min(92vw,420px)}' +
     '.rw-toast{display:flex;align-items:center;gap:12px;background:#5B7B4F;color:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 12px 30px rgba(0,0,0,.25);font:700 19px "Josefin Sans",sans-serif;animation:rwin .35s ease-out;width:100%}' +
     '.rw-toast small{display:block;font:500 14px "DM Sans",sans-serif;opacity:.92}' +
-    '.rw-toast.badge{background:#3A3937}.rw-toast.badge small{color:#F0D9BE}' +
+    '.rw-toast.badge{background:#5A3218}.rw-toast.badge small{color:#F0D9BE}' +
     '@keyframes rwin{from{transform:translateY(20px);opacity:0}}' +
     '.rw-panel{max-width:560px;margin:26px auto 4px;display:flex;flex-direction:column;gap:14px;text-align:left}' +
     '.rw-gain{display:flex;align-items:center;justify-content:center;gap:10px;font:700 22px "Josefin Sans",sans-serif;color:#7A4322}' +
