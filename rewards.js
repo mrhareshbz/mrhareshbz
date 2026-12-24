@@ -159,7 +159,7 @@
     '.rw-tot .rw-top em{font-style:normal;color:#8A5424;font-size:15px}' +
     '.rw-bar{height:10px;background:#EFE4D2;border-radius:6px;overflow:hidden}.rw-bar i{display:block;height:100%;background:#E8B04B;border-radius:6px}' +
     '.rw-tot .rw-sm{display:block;margin-top:6px;font-size:13px;color:#5E5A55}' +
-    '.rw-code{background:#5A5957;color:#fff;border-radius:18px;padding:16px;text-align:center}' +
+    '.rw-code{background:#7A4322;color:#fff;border-radius:18px;padding:16px;text-align:center}' +
     '.rw-code small{display:block;font:700 12px "Josefin Sans",sans-serif;letter-spacing:1.5px;color:#F0D9BE}' +
     '.rw-code b{display:inline-block;margin:8px 0 6px;background:#FFFDF8;color:#3A3937;border-radius:12px;padding:8px 16px;font:700 30px "Josefin Sans",sans-serif;letter-spacing:4px}' +
     '.rw-code span{display:block;font-size:13px;color:#ECE8E2}' +
