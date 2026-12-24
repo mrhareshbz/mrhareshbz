@@ -270,6 +270,8 @@
     if (a) try { sessionStorage.setItem('hbz-go', a.dataset.go); } catch (x) {}
   });
 
+  window.HBZPath = { info: info, current: current, stream: stream }; /* used by module.js */
+
   function draw() {
     var m;
     if (page === 'grade-8') classPage();

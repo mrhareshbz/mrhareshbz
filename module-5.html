@@ -1,150 +1,45 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8"><style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Module 5 Functions · Grade 8 Maths · HBZ</title>
 <meta name="claude:search" content="A module page of a Grade 8 school maths site in brown and cream, for Module 5 Functions. It lists the module's lessons, from Identify Functions to Qualitative Graphs, each with a video, slides and quizzes. Like a course unit or chapter menu.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-/* VOICE warm, encouraging classroom · IDEA the lesson slide deck from class, opened up as a page
-   PICTURE the animated explainer video, then mapping diagrams in every question
-   COLOUR HBZ brown #A55F34 lead, sand/cream support, blue #3E6E8E reasons, green/red for right/wrong
-   TYPE Josefin Sans titles and maths, DM Sans body · LAYOUT charcoal step menu left, lesson column right */
-:root{color-scheme:light;--brown:#A55F34;--dbrown:#7A4322;--tan:#D8B898;--sand:#E1CDB0;--lsand:#EFE4D2;--cream:#F9F6F0;--char:#5A5957;--ink:#3A3937;--blue:#3E6E8E;--green:#5B7B4F;--red:#B4533F;--htxt:#F6EBDD}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 "DM Sans",Helvetica,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,.jos{font-family:"Josefin Sans",sans-serif;margin:0;line-height:1.1}
-a{color:inherit}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.pill{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:6px 14px;font:700 13px "Josefin Sans";white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:2px solid var(--brown);background:var(--brown);color:#fff;font:700 16px "Josefin Sans";padding:10px 22px;border-radius:30px}
-.btn.ghost{background:transparent;color:var(--brown)}.btn.green{background:var(--green);border-color:var(--green)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.card{background:#fff;border:1.5px solid #eadfcd;border-radius:20px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><style>.brand .logo{width:56px;height:56px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}</style><style>
-.hometop{height:auto;min-height:84px;padding:12px max(40px,calc((100vw - 1320px)/2));gap:18px;border-bottom:1px solid rgba(246,235,221,.18);flex-wrap:wrap;background:var(--brown)}
-.hometop .logo{width:58px;height:58px}
-.school{display:flex;flex-direction:column;line-height:1.15;margin-right:auto}
-.school b{font:700 19px "Josefin Sans";color:#fff}
-.school .ar{font:600 15px Arial,sans-serif;color:var(--tan);text-align:left}
-.hometop .nav{margin-left:0}
-.tdate{display:inline-flex;align-items:center;background:var(--htxt);color:var(--brown);border-radius:30px;padding:8px 14px;font:700 14px "Josefin Sans";white-space:nowrap}
-section.band{background-color:var(--brown);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22260%22%20height%3D%22220%22%20viewBox%3D%220%200%20260%20220%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23F6EBDD%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.09%22%3E%3Cpath%20d%3D%22M30%2030h22M41%2019v22%22/%3E%3Cpath%20d%3D%22M150%2040h22%22/%3E%3Cpath%20d%3D%22M215%2018l16%2016M231%2018l-16%2016%22/%3E%3Cpath%20d%3D%22M60%20120h22%22/%3E%3Ccircle%20cx%3D%2271%22%20cy%3D%22111%22%20r%3D%222.5%22%20fill%3D%22%23F6EBDD%22/%3E%3Ccircle%20cx%3D%2271%22%20cy%3D%22129%22%20r%3D%222.5%22%20fill%3D%22%23F6EBDD%22/%3E%3Cpath%20d%3D%22M180%20110h22M180%20118h22%22/%3E%3Cpath%20d%3D%22M120%20175c0-12%2010-12%2010%200s10%2012%2010%200%22/%3E%3Cpath%20d%3D%22M20%20190l14%2014M34%20190l-14%2014%22/%3E%3Cpath%20d%3D%22M225%20160v26M212%20173h26%22/%3E%3Cpath%20d%3D%22M110%2080q10-14%2020%200%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23F6EBDD%22%20opacity%3D%22.08%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2226%22%20font-style%3D%22italic%22%3E%3Ctext%20x%3D%2295%22%20y%3D%2238%22%3Ex%3C/text%3E%3Ctext%20x%3D%22200%22%20y%3D%2280%22%3Ey%3C/text%3E%3Ctext%20x%3D%2215%22%20y%3D%22150%22%3E%CF%80%3C/text%3E%3Ctext%20x%3D%22150%22%20y%3D%22210%22%3E%E2%88%9A%3C/text%3E%3C/g%3E%3C/svg%3E"),radial-gradient(ellipse at 80% 30%,rgba(255,255,255,.08),transparent 60%);background-size:260px 220px,auto}
-section.band .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.side{background:#FFFDF8;color:var(--ink);border-radius:20px;padding:20px 22px;box-shadow:0 14px 34px rgba(58,32,15,.25);border-top:7px solid #E0A458}
-.side h3{font:700 18px "Josefin Sans";color:var(--brown);margin:0 0 12px;letter-spacing:.3px}
-.side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
-.side li{display:flex;align-items:center;gap:12px;font:600 16px "Josefin Sans"}
-.side li .n{width:34px;height:34px;border-radius:10px;background:var(--lsand);color:var(--dbrown);display:grid;place-items:center;font-weight:700;flex:none}
-.side li.ok .n{background:var(--brown);color:#fff}
-.side li .s{margin-left:auto;font:600 13px "DM Sans",sans-serif;color:#8a837a;display:inline-flex;gap:5px;align-items:center}
-.side li.ok .s{color:var(--green)}
-.side .go{display:flex;justify-content:center;margin-top:16px;background:var(--brown);color:#fff;border-radius:30px;padding:12px 18px;font:700 16px "Josefin Sans";text-decoration:none}
-.side .meter{height:10px;border-radius:6px;background:var(--lsand);overflow:hidden;margin:4px 0 6px}.side .meter i{display:block;height:100%;background:var(--green);border-radius:6px}
-.side .small{font-size:14px;color:#777;margin:0}
-@media(max-width:900px){section.band .in{grid-template-columns:1fr}.hometop .nav{order:5;width:100%}}
-@media(max-width:600px){.hometop{padding:10px 16px}.hometop .logo{width:48px;height:48px}.school b{font-size:16px}.tdate{display:none}}
-</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="path.css"></head><body class="mp-slim">
-
-<style>
-.top{background:var(--brown);color:var(--htxt);min-height:72px;display:flex;align-items:center;gap:20px;padding:10px max(3vw,16px);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.mark{width:44px;height:44px;border-radius:50%;background:var(--htxt);display:grid;place-items:center;flex:none}
-.brand b{font:700 23px "Josefin Sans";display:block}.brand small{font:600 11px "Josefin Sans";letter-spacing:2px;opacity:.85}
-.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-.nav a{font:600 16px "Josefin Sans";padding:10px 16px;border-radius:22px;text-decoration:none}.nav a.on{background:var(--dbrown)}
-.sub{background:var(--lsand);display:flex;align-items:center;gap:8px 22px;padding:10px max(3vw,16px);flex-wrap:wrap}
-.sub b{font:700 16px "Josefin Sans";color:var(--dbrown)}.sub em{color:#555;font-size:15px}
-</style>
-<header class="top hometop"><a class="brand" href="index.html" aria-label="Hamdan Bin Zayed School home"><img class="logo" src="hbz-logo.png" alt="Hamdan Bin Zayed School"></a><div class="school"><b>Hamdan Bin Zayed School</b><span class="ar" lang="ar" dir="rtl">مدرسة حمدان بن زايد</span></div><nav class="nav"><a href="index.html">Home</a><a href="grade-8.html#advanced" data-s="advanced">Grade 8 Advanced</a><a href="grade-8.html#general" data-s="general">Grade 8 General</a></nav><span class="tdate" id="tdate"></span></header>
-<div class="sub"><b>Module 5 · Functions</b><em>Pick a lesson.</em></div>
-<style>
-.band{background:var(--brown);color:var(--htxt);padding:clamp(26px,4vw,44px) max(4vw,16px) clamp(30px,4vw,48px)}
-
-.crumb2{font:600 14px "Josefin Sans";opacity:.85;margin-bottom:10px}.crumb2 a{text-decoration:none;border-bottom:1px solid rgba(246,235,221,.5)}
-.band h1{font-size:clamp(34px,4.5vw,52px);color:#fff;margin:0 0 8px}
-.band p{margin:0;font-size:18px;opacity:.92;max-width:62ch}
-.switch{display:inline-flex;gap:6px;background:rgba(0,0,0,.15);padding:5px;border-radius:30px;margin-top:18px}
-.switch a{font:700 15px "Josefin Sans";padding:9px 18px;border-radius:24px;text-decoration:none;color:var(--htxt)}
-.switch a.on{background:var(--htxt);color:var(--brown)}
-.wrap2{max-width:1240px;margin:0 auto;padding:34px max(4vw,16px) 60px}
-.wrap2 h2{font-size:clamp(24px,3vw,30px);margin:0 0 6px}
-.wrap2 .hint{color:#777;margin:0 0 20px}
-</style><style>
-.p-brown{background:var(--brown);color:#fff}.p-blue{background:var(--blue);color:#fff}.p-sand{background:var(--lsand);color:var(--dbrown)}.p-green{background:var(--green);color:#fff}
-.eq{display:inline-block;margin-top:16px;background:rgba(0,0,0,.14);border-radius:14px;padding:12px 16px;font-size:16px}
-.eq b{font-family:"Josefin Sans";display:block;font-size:13px;letter-spacing:1px;opacity:.85}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.les.ready{grid-column:1/-1}@media(max-width:800px){.list{grid-template-columns:1fr}}
-.les{display:flex;align-items:center;gap:20px;background:#fff;border:1.5px solid #eadfcd;border-radius:18px;padding:14px;text-decoration:none;color:var(--ink)}
-.les .th{width:210px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;flex:none;position:relative;background:var(--lsand)}
-.les .th img{width:100%;height:100%;object-fit:cover;display:block}
-.les .pl{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(165,95,52,.95)}
-.les .pl:after{content:"";position:absolute;left:18px;top:13px;border-left:15px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
-.les .ph{display:grid;place-items:center;font:700 26px "Josefin Sans";color:#c9b89f;border:2px dashed #e0d3bf;background:#fbf8f2}
-.les .lt{display:flex;flex-direction:column;gap:4px;flex:1}
-.les .ll{font:700 12px "Josefin Sans";letter-spacing:1.2px;color:var(--brown)}
-.les b{font:700 23px/1.15 "Josefin Sans"}
-[hidden]{display:none!important}.les .obj{color:#777;font-size:15px}.les .obj.lock{display:inline-flex;align-items:center;gap:6px;color:#8a837a}.lk{flex:none;color:#b9a98f}
-.les .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
-.les .go{font:700 17px "Josefin Sans";color:#fff;background:var(--brown);padding:12px 20px;border-radius:30px;flex:none}
-.les.ready{border:2.5px solid var(--brown);box-shadow:0 8px 24px rgba(165,95,52,.14)}
-.les.soon{opacity:.8;background:#fbf8f2}.les.soon .th{width:84px}
-@media(max-width:700px){.les{flex-direction:column;align-items:stretch}.les .th,.les.soon .th{width:100%}.les .go{text-align:center}}
-</style><section class="band"><div class="in">
-<div>
-<div class="crumb2"><a href="index.html">Home</a> › <a href="grade-8.html#advanced" data-keep data-stream-name>Grade 8 Advanced</a> › Module 5</div>
-<h1>Module 5 · Functions</h1>
-<p>Choose the lesson you want to study.</p>
-<div class="eq"><b>ESSENTIAL QUESTION</b>What does it mean for a relationship to be a function?</div>
-</div>
-<aside class="side"><h3>MODULE 5 AT A GLANCE</h3><ul><li class="ok"><span class="n" style="font-size:12px">5-1</span>Identify Functions<span class="s">Ready</span></li><li class="ok"><span class="n" style="font-size:12px">5-2</span>Function Tables<span class="s">Ready</span></li><li class="ok"><span class="n" style="font-size:12px">5-3</span>Construct Linear Functions<span class="s">Ready</span></li><li class="ok"><span class="n" style="font-size:12px">5-4</span>Compare Functions<span class="s">Ready</span></li><li class="ok"><span class="n" style="font-size:12px">5-5</span>Nonlinear Functions<span class="s">Ready</span></li><li class="ok"><span class="n" style="font-size:12px">5-6</span>Qualitative Graphs<span class="s">Ready</span></li></ul></aside>
-</div></section>
-<main class="wrap2"><h2>Lessons</h2><p class="hint">Locked lessons open as soon as they are added.</p>
-<div class="list">
-<a class="les ready" href="lesson-5-1.html#advanced" data-keep>
-<span class="th"><img src="thumb-l1.jpg" alt="Mapping diagram from the Identify Functions video"><span class="pl"></span></span>
-<span class="lt"><span class="ll">LESSON 5-1</span><b>Identify Functions</b><span class="obj">I can determine whether a relation is a function by identifying the number of outputs assigned to each input.</span>
-<span class="tags"><span class="pill p-blue">▶ Video 1:31</span><span class="pill p-brown">▤ Slides</span><span class="pill p-sand">3 quizzes</span><span class="pill p-green" id="prog" hidden></span></span></span>
-<span class="go">Start →</span></a>
-<a class="les ready" href="lesson-5-2.html#advanced" data-keep>
-<span class="th"><img src="thumb-l2.jpg" alt="A function table and its graph from the Function Tables video"><span class="pl"></span></span>
-<span class="lt"><span class="ll">LESSON 5-2</span><b>Function Tables</b><span class="obj">I can generate function tables from function rules and use the sets of ordered pairs to graph the functions.</span>
-<span class="tags"><span class="pill p-blue">▶ Video 1:31</span><span class="pill p-brown">▤ Slides</span><span class="pill p-sand">3 quizzes</span><span class="pill p-green" id="prog2" hidden></span></span></span>
-<span class="go">Start →</span></a>
-<a class="les ready" href="lesson-5-3.html#advanced" data-keep>
-<span class="th"><img src="thumb-l3.jpg" alt="Finding y = 15x + 30 from a graph in the Construct Linear Functions video"><span class="pl"></span></span>
-<span class="lt"><span class="ll">LESSON 5-3</span><b>Construct Linear Functions</b><span class="obj">I can write linear functions from graphs, tables and verbal descriptions by finding the rate of change and initial value.</span>
-<span class="tags"><span class="pill p-blue">▶ Video 2:01</span><span class="pill p-brown">▤ Slides</span><span class="pill p-sand">3 quizzes</span><span class="pill p-green" id="prog3" hidden></span></span></span>
-<span class="go">Start →</span></a>
-<a class="les ready" href="lesson-5-4.html#advanced" data-keep>
-<span class="th"><img src="thumb-l4.jpg" alt="Comparing the Chinese and Japanese high-speed trains in the Compare Functions video"><span class="pl"></span></span>
-<span class="lt"><span class="ll">LESSON 5-4</span><b>Compare Functions</b><span class="obj">I can compare functions that are represented in different ways using their initial values and rates of change.</span>
-<span class="tags"><span class="pill p-blue">▶ Video 1:51</span><span class="pill p-brown">▤ Slides</span><span class="pill p-sand">3 quizzes</span><span class="pill p-green" id="prog4" hidden></span></span></span>
-<span class="go">Start →</span></a>
-<a class="les ready" href="lesson-5-5.html#advanced" data-keep>
-<span class="th"><img src="thumb-l5.jpg" alt="The tiger cub table from the Nonlinear Functions video"><span class="pl"></span></span>
-<span class="lt"><span class="ll">LESSON 5-5</span><b>Nonlinear Functions</b><span class="obj">I can determine if a function is linear or nonlinear by using the rate of change, the shape of the graph, or the structure of the equation.</span>
-<span class="tags"><span class="pill p-blue">▶ Video 1:45</span><span class="pill p-brown">▤ Slides</span><span class="pill p-sand">3 quizzes</span><span class="pill p-green" id="prog5" hidden></span></span></span>
-<span class="go">Start →</span></a>
-<a class="les ready" href="lesson-5-6.html#advanced" data-keep>
-<span class="th"><img src="thumb-l6.jpg" alt="The bathtub graph from the Qualitative Graphs video"><span class="pl"></span></span>
-<span class="lt"><span class="ll">LESSON 5-6</span><b>Qualitative Graphs</b><span class="obj">I can recognize a qualitative graph and interpret the scenario it represents as well as create a qualitative graph.</span>
-<span class="tags"><span class="pill p-blue">▶ Video 1:33</span><span class="pill p-brown">▤ Slides</span><span class="pill p-sand">3 quizzes</span><span class="pill p-green" id="prog6" hidden></span></span></span>
-<span class="go">Start →</span></a>
-<div class="les soon"><span class="th ph"><svg class="lk" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span><span class="lt"><span class="ll">REVIEW</span><b>Module 5 Review</b><span class="obj lock"><svg class="lk" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg> Locked · not added yet</span></span></div>
-</div></main>
-<script>{[['mhml-lesson1','prog'],['mhml-lesson2','prog2'],['mhml-lesson3','prog3'],['mhml-lesson4','prog4'],['mhml-lesson5','prog5'],['mhml-lesson6','prog6']].forEach(([k,id])=>{try{const s=JSON.parse(localStorage.getItem(k)||'null');if(s&&Array.isArray(s.best)){const d=s.best.filter(b=>b!==null).length;if(d){const p=document.getElementById(id);p.hidden=false;p.textContent='✓ '+d+' of 3 quizzes done'}}}catch(e){}})}</script>
-<style>footer{background:var(--sand);padding:20px max(3vw,16px);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:700 15px "Josefin Sans";color:var(--dbrown)}</style><footer><span>Hamdan Bin Zayed School</span><span>ASPIRE, COMMIT, ACHIEVE.</span></footer><script>
-{const S={advanced:'Grade 8 Advanced',general:'Grade 8 General'};
-const apply=()=>{const h=(location.hash||'').slice(1);const k=S[h]?h:'advanced';
-document.querySelectorAll('[data-stream-name]').forEach(e=>e.textContent=S[k]);
-document.querySelectorAll('[data-stream-short]').forEach(e=>e.textContent=k==='advanced'?'8A':'8G');
-document.querySelectorAll('.nav a[data-s]').forEach(a=>a.classList.toggle('on',a.dataset.s===k));
-document.querySelectorAll('a[data-keep]').forEach(a=>{a.href=a.getAttribute('href').split('#')[0]+'#'+k});};
-apply();window.addEventListener('hashchange',apply);}
+<link rel="stylesheet" href="scrollcraft.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="module.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="signs" width="260" height="220" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFF1DC" stroke-width="3" stroke-linecap="round" opacity=".13"><path d="M30 30h22M41 19v22M150 40h22M215 18l16 16M231 18l-16 16M60 120h22M180 110h22M180 118h22M120 175c0-12 10-12 10 0s10 12 10 0M20 190l14 14M34 190l-14 14M225 160v26M212 173h26M110 80q10-14 20 0"/><circle cx="71" cy="111" r="1.5"/><circle cx="71" cy="129" r="1.5"/></g></pattern>
+<g id="legs"><rect x="-36" y="-140" width="30" height="134" rx="12" fill="#2A3447"/><rect x="6" y="-140" width="30" height="134" rx="12" fill="#2A3447"/><ellipse cx="-24" cy="-4" rx="28" ry="11" fill="#1E1A18"/><ellipse cx="24" cy="-4" rx="28" ry="11" fill="#1E1A18"/></g>
+<g id="torso"><path d="M-70 -300C-70 -322 -52 -332 -30 -332L30 -332C52 -332 70 -322 70 -300L74 -130L-74 -130Z" fill="#2E3D55"/><path d="M-26 -332L0 -262L26 -332Z" fill="#fff"/><path d="M-8 -322L8 -322L12 -238L0 -224L-12 -238Z" fill="#A55F34"/><path d="M-30 -332L-6 -250L-22 -230L-40 -300Z" fill="#24314A"/><path d="M30 -332L6 -250L22 -230L40 -300Z" fill="#24314A"/><circle cx="0" cy="-200" r="4.5" fill="#1A2233"/><circle cx="0" cy="-170" r="4.5" fill="#1A2233"/><path d="M42 -296l16 0l-3 9z" fill="#F6EBDD"/><rect x="-14" y="-352" width="28" height="26" rx="6" fill="#F1C7A5"/></g>
+<g id="head"><circle cx="-47" cy="-392" r="11" fill="#E9B894"/><circle cx="47" cy="-392" r="11" fill="#E9B894"/><ellipse cx="0" cy="-394" rx="47" ry="54" fill="#F1C7A5"/><path d="M-49 -398C-56 -448 -20 -464 6 -460C34 -458 58 -440 50 -398C46 -418 36 -428 22 -430C4 -432 -12 -442 -20 -436C-30 -430 -43 -420 -49 -398Z" fill="#6B4630"/><path d="M-18 -437C-4 -455 30 -455 44 -434" stroke="#5A3A26" stroke-width="3" fill="none"/><ellipse cx="-19" cy="-392" rx="4.8" ry="5.6" fill="#2B211C"><animate attributeName="ry" dur="4.3s" repeatCount="indefinite" keyTimes="0;.93;.96;1" values="5.6;5.6;1;5.6"/></ellipse><ellipse cx="19" cy="-392" rx="4.8" ry="5.6" fill="#2B211C"><animate attributeName="ry" dur="4.3s" repeatCount="indefinite" keyTimes="0;.93;.96;1" values="5.6;5.6;1;5.6"/></ellipse><g fill="none" stroke="#2B211C" stroke-width="3.6"><rect x="-35" y="-405" width="31" height="25" rx="8"/><rect x="4" y="-405" width="31" height="25" rx="8"/><path d="M-4 -396q4 -4 8 0M-35 -398L-47 -400M35 -398L47 -400"/></g><path d="M-30 -414q10 -8 20 -4M10 -418q10 -4 20 4" stroke="#5A3A26" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-2 -382q6 10 -2 14" stroke="#D49C78" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-19 -366Q0 -360 19 -366Q15 -346 0 -346Q-15 -346 -19 -366Z" fill="#7E2F2A"/><path d="M-18 -365.500Q0 -360 18 -365.500L16 -359Q0 -354 -16 -359Z" fill="#fff"/></g>
+</defs></svg>
+<div class="head">
+<svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#signs)"/></svg>
+<header class="bar"><a class="home" href="index.html"><img src="assets/logo.png" alt=""><span>Hamdan Bin Zayed School<span lang="ar" dir="rtl">مدرسة حمدان بن زايد</span></span></a><a class="btn" data-class data-keep href="grade-8.html">My class</a></header>
+<div class="in">
+  <div><div class="eye"><span>Module 5</span><div class="tinfo"></div></div><h1>Functions</h1><div class="next" id="next"></div></div>
+  <svg class="graph" id="graph" viewBox="0 0 500 400" role="img" aria-label="The function y = 2x + 1 as a line through three points.">
+    <rect width="500" height="400" rx="20" fill="#5A3218"/><rect x="14" y="14" width="472" height="372" rx="9" fill="#FFFBF3"/>
+    <path d="M50 14v372M90 14v372M130 14v372M170 14v372M210 14v372M290 14v372M330 14v372M370 14v372M410 14v372M450 14v372M14 40h472M14 80h472M14 120h472M14 160h472M14 240h472M14 280h472M14 320h472M14 360h472" stroke="#EFE0CB" stroke-width="2"/>
+    <path d="M250 24v352M24 200h452" stroke="#7A4322" stroke-width="4" stroke-linecap="round"/>
+    <path class="gl" fill="none" stroke-width="10" stroke-linecap="round" stroke="#A55F34" d="M154 352L313 34"/>
+    <g id="gdot"><g fill="#2F6286" stroke="#FFFBF3" stroke-width="5"><circle cx="170" cy="320" r="15"/><circle cx="210" cy="240" r="15"/><circle cx="250" cy="160" r="15"/><circle cx="290" cy="80" r="15"/></g><g transform="translate(312 96)"><rect width="148" height="50" rx="14" fill="#2F6286"/><path d="M2 20L-12 -4L26 2Z" fill="#2F6286"/><text x="74" y="34" text-anchor="middle" fill="#fff" style="font:700 25px 'Josefin Sans',sans-serif">y = 2x + 1</text></g></g>
+  </svg>
+</div></div>
+<main class="path" id="path"><svg aria-hidden="true"><path class="gh" stroke="#A55F34"/><path class="ln" stroke="#A55F34"/><circle class="tip" r="9" fill="#A55F34"/></svg><ol class="stops" id="stops"></ol></main>
+<footer><span>Hamdan Bin Zayed School</span><span>Aspire, Commit, Achieve.</span></footer>
+<script>
+/* [number, title, picture]. No picture = locked. */
+window.HBZModule={n:5,lessons:[
+  ["5-1", "Identify Functions", "l-l1"],
+  ["5-2", "Function Tables", "l-l2"],
+  ["5-3", "Construct Linear Functions", "l-l3"],
+  ["5-4", "Compare Functions", "l-l4"],
+  ["5-5", "Nonlinear Functions", "l-l5"],
+  ["5-6", "Qualitative Graphs", "l-l6"],
+  ["", "Module 5 Review"]
+]};
 </script>
-<script>{const e=document.getElementById('tdate');if(e)e.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});}</script>
-<script src="rewards.js"></script>
-<script src="path.js"></script>
+<script src="rewards.js"></script><script src="path.js"></script><script src="scrollcraft.js"></script><script src="module.js"></script>
 </body></html>
