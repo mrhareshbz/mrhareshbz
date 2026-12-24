@@ -1,0 +1,35 @@
+/* Class page: the corridor (see class.js). Uses module.css for the top bar, buttons and footer. */
+.switch{display:inline-flex;gap:6px;background:rgba(58,32,15,.28);padding:5px;border-radius:99px;margin-top:18px}
+.switch a{font:700 16px/1 "Josefin Sans",sans-serif;padding:15px 18px 11px;border-radius:99px;text-decoration:none;color:#FFF6E8}.switch a.on{background:#FFF6E8;color:var(--dbrown)}
+.head h1{white-space:nowrap}
+.greet{height:clamp(280px,46vh,400px);width:auto;justify-self:center;align-self:end;margin-bottom:calc(-1*clamp(40px,8vh,84px));overflow:visible;display:block}
+.hall{background:var(--sand);overflow:hidden;padding:clamp(44px,8vh,80px) var(--pad) clamp(60px,10vh,100px)}
+.hall h2{font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.02em;font-weight:700;color:var(--dbrown);text-align:center;margin-bottom:clamp(26px,5vh,48px)}
+.doors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px clamp(24px,4vw,56px)}
+.doors li{position:relative}
+/* the floor line runs behind every door */
+.doors li:before{content:"";position:absolute;left:-100vw;right:-100vw;top:calc(var(--dh) - 16px);height:16px;z-index:0;background:var(--dbrown);box-shadow:0 5px 0 rgba(90,50,24,.16)}
+.doors{--dw:min(calc((min(100vw,1240px + 2*var(--pad)) - 2*var(--pad) - 3*clamp(24px,4vw,56px))/4),46vh);--dh:calc(var(--dw)*1.62)}
+.dr{z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;position:relative;color:inherit;text-decoration:none;text-align:center;border-radius:14px}
+.frame{position:relative;width:var(--dw);height:var(--dh);background:var(--deep);border-radius:12px 12px 0 0;padding:12px 12px 0;perspective:calc(var(--dw)*3.4);perspective-origin:50% 45%}
+.in-room{display:block;width:100%;height:100%;border-radius:4px 4px 0 0;background:var(--paper)}
+.leaf{position:absolute;inset:12px 12px 0;transform-origin:0 50%;transform:rotateY(calc(var(--o,0)*1deg));background:linear-gradient(90deg,#B4703F,#A55F34 30%);border-radius:4px 4px 0 0;box-shadow:inset 0 0 0 3px rgba(90,50,24,.35);backface-visibility:visible;will-change:transform}
+.leaf:before,.leaf:after{content:"";position:absolute;left:13%;right:13%;border-radius:6px;box-shadow:inset 0 0 0 3px rgba(90,50,24,.4);background:rgba(90,50,24,.12)}
+.leaf:before{top:7%;height:46%;background:#FFF1DC;box-shadow:inset 0 0 0 5px var(--deep)}.leaf:after{bottom:7%;height:29%}
+.leaf b{position:absolute;z-index:1;left:0;right:0;top:7%;height:46%;display:grid;place-items:center;font:700 calc(var(--dw)*.42)/1 "Josefin Sans",sans-serif;color:var(--dbrown);padding-top:.12em}
+.leaf i{position:absolute;right:6%;top:57%;width:calc(var(--dw)*.075);aspect-ratio:1;border-radius:50%;background:var(--gold);box-shadow:0 2px 0 #B9812F}
+.shade{position:absolute;inset:0;background:#3A1F0E;opacity:calc(var(--o,0)*.0018);border-radius:inherit}
+.lock .leaf{background:linear-gradient(90deg,#CDAA84,#C39D74 30%)}.lock .leaf b{color:#A9835B}.lock .leaf i{display:none}
+.pad{position:absolute;left:50%;top:59%;width:calc(var(--dw)*.27);translate:-50% 0;transform-origin:50% 0}
+@media(hover:hover){a.dr:hover .frame{box-shadow:0 0 0 5px var(--gold)}}
+.dr h3{font-size:clamp(22px,2vw,28px);line-height:1.1;font-weight:700;margin-top:26px;text-wrap:balance}.dr h3{margin-bottom:13px}.dr h3 small{display:block;font-size:.66em;color:var(--brown);margin-bottom:5px}
+.dr p{font-size:16px;line-height:1.35;color:var(--sc-ink-soft);margin-top:7px}
+.dr .mt{width:min(100%,210px);height:11px;border-radius:8px;background:#DCC7A6;margin-top:auto;overflow:hidden;flex:none}.dr .mt s{display:block;height:100%;background:var(--green);border-radius:8px}
+.dr .btn{margin-top:15px;min-height:48px}.lock p{margin-top:0}.lock h3{color:var(--sc-ink-soft)}
+.tag{position:absolute;z-index:4;top:-17px;left:50%;translate:-50% 0;background:var(--gold);color:var(--deep);font:700 17px/1 "Josefin Sans",sans-serif;padding:12px 16px 8px;border-radius:99px;white-space:nowrap;box-shadow:0 5px 12px -3px rgba(58,32,15,.4)}
+.tag.ok{background:var(--green);color:#fff}
+@media(max-width:860px){
+  .greet{height:210px;margin-bottom:-36px}
+  .doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 20px;--dw:min(calc((100vw - 2*var(--pad) - 20px)/2),250px)}
+  .frame{padding:9px 9px 0}.leaf{inset:9px 9px 0}.tag{font-size:15px;padding:11px 12px 7px}.dr h3{font-size:20px;margin-top:22px}.dr p{font-size:15px}.doors li:before{height:12px;top:calc(var(--dh) - 12px)}
+}
