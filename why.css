@@ -1,34 +1,52 @@
-/* Front page: "But we have calculators!" (see why.js). A big calculator whose keys 1 to 5 bring up a video each. */
-.why{background:var(--sand)}
-.whyst{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--sand);box-sizing:border-box;padding:92px max(20px,calc((100vw - 1320px)/2)) 28px;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4vw,72px);--cw:min(56vw,calc((100svh - 292px)*16/9 + 48px),800px)}
-.whytx{position:relative;z-index:1}
-.whytx h2{font:700 clamp(40px,4.9vw,76px)/.98 "Josefin Sans",sans-serif;letter-spacing:-.02em;color:var(--dbrown);text-wrap:balance}
-.whytx>p{font-size:19px;line-height:1.5;color:var(--sc-ink-soft);margin-top:16px;max-width:30ch}
-.rsn{pointer-events:none;position:relative;margin-top:clamp(22px,4.4vh,44px);height:3.5em;font:700 clamp(25px,2.6vw,40px)/1.1 "Josefin Sans",sans-serif;color:var(--brown)}
-.rsn span{position:absolute;inset:0 auto auto 0;opacity:0;text-wrap:balance}
-.rsn span:first-child{opacity:1}
-/* the calculator */
-.calc{width:var(--cw);justify-self:end;box-sizing:border-box;padding:24px;border-radius:34px;background:linear-gradient(180deg,#6B3D20,var(--deep) 30%);box-shadow:inset 0 2px 0 rgba(255,241,220,.28),inset 0 -10px 0 #3F210F,0 34px 60px -26px rgba(58,32,15,.65);transform-origin:50% 100%;will-change:transform}
+/* Front page: the calculator keys along the bottom, and the big calculator that opens to play a video (see why.js). */
+.strip{position:absolute;z-index:30;inset:auto 0 0;box-sizing:border-box;padding:16px max(20px,calc((100vw - 1320px)/2)) 24px;display:grid;grid-template-columns:minmax(210px,.22fr) minmax(0,1fr);gap:clamp(20px,2.6vw,44px);align-items:center;background:linear-gradient(180deg,#6B3D20,var(--deep) 34%);box-shadow:inset 0 2px 0 rgba(255,241,220,.28),0 -14px 30px -14px rgba(58,32,15,.6);color:#FFF6E8;transition:transform .36s cubic-bezier(.5,0,.8,.4)}
+.dive .strip{transform:translateY(110%)}
+.strip h2{font:700 clamp(22px,2vw,28px)/1.05 "Josefin Sans",sans-serif;color:#FFF6E8}
+.strip p{font-size:16px;line-height:1.35;margin-top:6px;text-wrap:balance;color:#F6E4CB}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.keys button{position:relative;border:0;border-radius:15px;cursor:pointer;color:var(--dbrown);background:#FFF1DC;box-shadow:0 8px 0 #C9A67C;transition:transform .13s var(--sc-ease-out),box-shadow .13s var(--sc-ease-out),background .16s}
+.keys button:active,.keys button[aria-pressed=true]{transform:translateY(6px);box-shadow:0 2px 0 #C9A67C;background:var(--gold)}
+@media(hover:hover){.keys button:hover{background:var(--gold)}}
+.keys b{font:700 30px/1 "Josefin Sans",sans-serif}
+.strip .keys button{display:flex;align-items:center;gap:8px;min-height:72px;padding:8px 9px 8px 11px;text-align:left}
+.strip .keys b{display:flex;align-items:center;gap:5px;flex:none;padding-top:0}
+.strip .keys b svg{width:15px;height:15px;margin-top:-5px;color:var(--brown)}
+.strip .keys span{font:700 16px/1.12 "Josefin Sans",sans-serif;padding-top:3px}
+.tk{position:absolute;right:-5px;top:-8px;width:26px;height:26px;opacity:0;scale:.4;transition:opacity .2s,scale .28s var(--sc-ease-out)}
+.seen .tk{opacity:1;scale:1}
+/* one wave across the keys when the page opens, so they are noticed */
+@media(prefers-reduced-motion:no-preference){
+  @keyframes key-tap{0%,100%{transform:none;box-shadow:0 8px 0 #C9A67C;background:#FFF1DC}45%{transform:translateY(6px);box-shadow:0 2px 0 #C9A67C;background:var(--gold)}}
+  .strip .keys button{animation:key-tap .42s ease-in-out calc(.7s + var(--n,0)*.13s)}
+  .strip .keys :nth-child(2){--n:1}.strip .keys :nth-child(3){--n:2}.strip .keys :nth-child(4){--n:3}.strip .keys :nth-child(5){--n:4}
+}
+/* the big calculator */
+dialog.why{border:0;padding:0 0 12px;margin:auto;background:none;overflow:visible;max-width:none;max-height:none;width:min(94vw,calc((100svh - 230px)*16/9 + 48px),980px)}
+.why::backdrop{background:rgba(58,32,15,.72)}
+.calc{box-sizing:border-box;padding:16px 24px 32px;border-radius:32px;background:linear-gradient(180deg,#6B3D20,var(--deep) 30%);box-shadow:inset 0 2px 0 rgba(255,241,220,.28),inset 0 -10px 0 #3F210F,0 34px 60px -26px rgba(58,32,15,.65)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:#FFF6E8}
+.hd h2{font:700 clamp(20px,2.4vw,30px)/1.1 "Josefin Sans",sans-serif;padding-top:4px}
+.hd .x{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#FFF1DC;color:var(--dbrown);display:grid;place-items:center;cursor:pointer}
+.hd .x svg{width:20px;height:20px}
 .scr{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#F3F0EA;box-shadow:0 0 0 6px #3F210F}
-.film{position:absolute;inset:0;display:flex;will-change:transform}
+.film{position:absolute;inset:0;display:flex;transition:transform .5s cubic-bezier(.6,0,.2,1)}
 .film button{position:relative;flex:none;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;display:block}
 .film img{width:100%;height:100%;object-fit:cover;display:block}
-.film i{position:absolute;left:50%;top:50%;width:clamp(58px,6.4vw,96px);aspect-ratio:1;margin:0;translate:-50% -50%;border-radius:50%;background:var(--gold);box-shadow:0 6px 0 #B9812F,0 16px 28px -6px rgba(58,32,15,.5);display:grid;place-items:center;transition:transform .14s var(--sc-ease-out)}
+.film i{position:absolute;left:50%;top:50%;width:clamp(58px,6.4vw,92px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--gold);color:var(--deep);box-shadow:0 6px 0 #B9812F;display:grid;place-items:center}
 .film i svg{width:42%;margin-left:9%;display:block}
-.film button:active i{transform:translateY(4px) scale(.97)}
-@media(hover:hover){.film button:hover i{transform:scale(1.07)}}
 .film button:focus-visible{outline-offset:-6px;outline-color:var(--brown)}
 .scr video{position:absolute;inset:0;width:100%;height:100%;background:#F3F0EA;display:block}
-.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(9px,1.2vw,18px);margin-top:24px;padding-bottom:16px}
-.keys button{--k:0;position:relative;min-height:clamp(54px,8.6svh,76px);border:0;border-radius:16px;padding:6px 0 0;cursor:pointer;font:700 clamp(28px,2.7vw,40px)/1 "Josefin Sans",sans-serif;color:var(--dbrown);background:#FFF1DC;box-shadow:0 calc(9px - 7px*var(--k)) 0 #C9A67C;transform:translateY(calc(7px*var(--k)))}
-.keys button:before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--gold);opacity:var(--k)}
-.keys button b{position:relative;font-weight:700}
-.keys svg{position:absolute;right:-5px;top:-8px;width:27px;height:27px;opacity:0;scale:.4;transition:opacity .2s,scale .28s var(--sc-ease-out)}
-.keys .seen svg{opacity:1;scale:1}
-@media(max-width:860px){
-  .whyst{grid-template-columns:minmax(0,1fr);align-content:center;gap:clamp(16px,3.2svh,30px);padding:78px 16px 20px;--cw:min(calc(100vw - 32px),calc((100svh - 390px)*16/9 + 28px))}
-  .whytx h2{font-size:clamp(34px,10vw,54px)}.whytx>p{font-size:16.500px;margin-top:10px;max-width:none}
-  .rsn{margin-top:clamp(12px,2.4svh,22px);height:1.2em;font-size:clamp(20px,5.7vw,30px)}.rsn span{white-space:nowrap}
-  .calc{justify-self:center;padding:14px;border-radius:24px}.keys{margin-top:18px;padding-bottom:12px}.keys button{min-height:56px;border-radius:13px}.scr{border-radius:10px;box-shadow:0 0 0 4px #3F210F}
+.why .keys{margin-top:22px}.why .keys button{min-height:56px;padding:5px 0 0}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes calc-up{from{transform:translateY(46vh) rotate(5deg)}}
+  @keyframes shade{from{opacity:0}}
+  .why[open]{animation:calc-up .42s cubic-bezier(.2,.8,.2,1)}.why[open]::backdrop{animation:shade .25s}
 }
-@media(min-width:861px) and (max-height:560px){.whytx h2{font-size:38px}.whytx>p{font-size:16px}.rsn{margin-top:12px;font-size:23px}}
+@media(prefers-reduced-motion:reduce){.film{transition:none}}
+@media(min-width:861px) and (max-width:1120px){.strip .keys button{flex-direction:column;align-items:flex-start;gap:3px}.strip .keys span{font-size:15px}}
+@media(max-width:860px){
+  .strip{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px 16px 22px}
+  .strip h2{font-size:21px}.strip p{font-size:14.5px;margin-top:3px}
+  .strip .keys button{min-height:54px;padding:4px 0 0;justify-content:center}.strip .keys span{display:none}.strip .keys b{font-size:26px;gap:4px}.strip .keys b svg{width:12px;height:12px}
+  .calc{padding:12px 14px 28px;border-radius:24px}.scr{border-radius:10px;box-shadow:0 0 0 4px #3F210F}.why .keys{margin-top:16px}
+}
