@@ -1,0 +1,38 @@
+/* The desert look on lesson pages, My Stars, the class chooser and the code checker. Load last. */
+@font-face{font-family:Baloo;font-weight:400 800;font-display:swap;src:url(assets/baloo.woff2) format("woff2");unicode-range:U+0000-024F,U+2000-22FF}
+@font-face{font-family:Baloo;font-weight:400 800;font-display:swap;src:url(assets/baloo-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+:root{--night:#17364F;--brown:#A84E26;--dbrown:#7A3318;--deep:#4A2411;--tan:#E0B07A;--sand:#F9DDB0;--lsand:#FBE8C9;--cream:#FFF9EE;--paper:#FFF9EE;--ink:#3B1B0C;--char:#6B3A20;--gold:#F2B33D;--green:#1F6F78;--htxt:#FFF6E6;--sc-canvas:#FFF9EE;--sc-ink:#3B1B0C;--sc-ink-soft:#6B3A20;
+ --ridge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 44C200 8 420 6 700 40S1200 76 1440 30V91H0Z' fill='%23C96A35'/%3E%3Cpath d='M0 72C260 40 520 34 800 60S1240 84 1440 58V91H0Z' fill='%23A84E26'/%3E%3C/svg%3E")}
+body{background:var(--cream);color:var(--ink)}
+.top.hometop{background:var(--ridge) 0 101%/100% 46px no-repeat,linear-gradient(100deg,#17364F,#7C4A5C 58%,#D9793F);border:0;padding-bottom:34px}
+.hometop .school .ar{color:#FFE3B8;font-family:Baloo}.hometop .nav a.on{background:rgba(23,54,79,.65)}
+.tdate{background:rgba(23,54,79,.55);color:var(--htxt)}
+section.band,.head{background:var(--ridge) 0 100.5%/100% clamp(50px,9vh,90px) no-repeat,linear-gradient(#17364F,#7C4A5C 52%,#E0803F 100%)}
+section.band{padding-bottom:clamp(76px,12vh,120px)}
+.head .pat{display:none}.head .in{padding-bottom:clamp(80px,14vh,130px)}
+.btn,.side .go{background:var(--night);border-color:var(--night);color:var(--htxt);border-radius:16px;font-weight:700}
+.btn{transition:transform .12s,background .15s}.btn:active:not([disabled]),.side .go:active,.chap:active{transform:scale(.95)}
+@media(hover:hover){.btn:hover:not([disabled]){background:#21486A}}
+.btn.ghost{background:transparent;color:var(--night)}@media(hover:hover){.btn.ghost:hover:not([disabled]){background:#FBE8C9}}
+.btn.green{background:var(--green);border-color:var(--green)}
+.bar .btn,.acts .btn{background:var(--htxt);color:var(--ink)}@media(hover:hover){.bar .btn:hover,.acts .btn:hover{background:#FFE7C0}}
+.bar .home span span{font-family:Baloo;font-weight:500;font-size:16px}
+.sub{background:var(--sand)}.sub em,.lead,.vnote,.vrow p,.qz p,.slides p,.dnote,.crumb,.side .small,.side li .s,.hstep p,.grade p,.muted{color:#6B3A20!important}
+.menu{background:var(--lsand)}.menu a.on{background:var(--night)}
+.step .num{background:var(--gold);color:var(--ink)}
+.qz.done{background:#EDF6F3;border-color:#8FC0BC}.opt.right{background:#E4F2F0}.fb{background:#E4F2F0}.fb.no{background:#FBEAE2}
+footer{background:var(--deep);color:#FFE7C4}
+.medals,.how,.hall{background:var(--sand)}.meter{background:#F0D5A8}
+.mp-node{background:conic-gradient(var(--gold) var(--p,0%),var(--tan) 0)}
+.daily{background:linear-gradient(120deg,#17364F,#7C4A5C)}
+@media(prefers-reduced-motion:no-preference){
+  /* each click shows what changed */
+  @keyframes sk-in{from{opacity:0;transform:translateX(34px)}}.mp-panel:not([hidden]){animation:sk-in .36s cubic-bezier(.2,.8,.2,1)}
+  @keyframes sk-pop{35%{transform:scale(1.045)}}.opt.right{animation:sk-pop .38s ease-out}
+  @keyframes sk-no{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}.opt.wrong{animation:sk-no .38s ease-out}
+  @keyframes sk-up{from{opacity:0;transform:translateY(16px)}}.fb,.result>*,.rfoot .btn{animation:sk-up .32s ease-out backwards}
+  .qz,.grade,.opt{transition:transform .16s,box-shadow .16s,border-color .16s}.opt:active:not([disabled]),.qz:active:not(.lock){transform:scale(.97)}
+  @media(hover:hover){.qz:hover:not(.lock),.grade:hover{transform:translateY(-4px)}}
+}
+@media(max-width:860px){.top.hometop{background-size:100% 30px,auto;padding-bottom:26px}.bar .home span span{font-size:13.500px}}
+.quizzes .qz.lock{background:#FBE8C9;border-color:#D79A62}.quizzes .qz.lock h3,.quizzes .qz.lock .lv,.quizzes .qz.lock p{color:#6B3A20}

@@ -1,199 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Grade 8 Maths · Hamdan Bin Zayed School</title>
-<meta name="claude:search" content="The front page of a Grade 8 school maths learning site in brown and cream. Students log in on a big whiteboard where an equation solves itself, beside a cartoon teacher and a calculator that plays five short videos on why maths matters. Like a class website home or log-in page.">
+<meta name="theme-color" content="#17364F">
+<title>Mr Hares' Math Lab · Hamdan Bin Zayed School</title>
+<meta name="claude:search" content="The front page of a Grade 8 school maths learning site, set in an illustrated UAE desert at sunset with dunes, palms and a tent. Students log in with a code beside a cartoon teacher and can play five short videos on why maths matters. Like a class website home or log-in page.">
 <meta name="description" content="Grade 8 maths lessons at Hamdan Bin Zayed School: videos, class slides and quizzes.">
-<!-- Front page, version 2: one big whiteboard with the log-in on it, the teacher, and one calculator that plays the videos.
-     scrollcraft.css is by Nate Herk, MIT licence. Lessons are listed on the class and module pages, not here. -->
-<link rel="stylesheet" href="scrollcraft.css"><link rel="stylesheet" href="motion.css">
-<style>
-@font-face{font-family:"Josefin Sans";font-weight:600;font-display:block;src:url(assets/jos-600.woff2) format("woff2")}
-@font-face{font-family:"Josefin Sans";font-weight:700;font-display:block;src:url(assets/jos-700.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-weight:400 700;font-display:swap;src:url(assets/dm.woff2) format("woff2")}
-:root{color-scheme:light;
-  --brown:#A55F34;--dbrown:#7A4322;--deep:#5A3218;--tan:#D8B898;--sand:#EFE4D2;--paper:#FFFBF3;--gold:#F0C27A;--blue:#2F6286;--green:#4F7143;
-  --sc-canvas:#FFFBF3;--sc-surface:#EFE4D2;--sc-ink:#3A2A1F;--sc-ink-soft:#6A4A34;--sc-accent:#A55F34;--sc-accent-ink:#FFFBF3;
-  --sc-font-display:"Josefin Sans",sans-serif;--sc-font-text:"DM Sans",sans-serif;--sc-shadow-color:24 60% 14%;--sc-track-tight:-.02em}
-body{background:var(--paper);color:var(--sc-ink);overflow-x:clip;margin:0}
-h1,h2,h3,p{margin:0}
-.jos{font-family:"Josefin Sans",sans-serif}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:4px 28px 0;border:0;border-radius:999px;background:var(--brown);color:#fff;font:700 18px/1 "Josefin Sans",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .14s var(--sc-ease-out),background .14s}
-.btn:active{transform:scale(.97)}
-@media(hover:hover){.btn:hover{background:var(--dbrown)}}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-
-/* top bar */
-.bar{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:14px;padding:14px max(20px,calc((100vw - 1320px)/2));color:#FFF6E8;transition:color .24s,background .24s}
-.bar img{width:54px;height:54px;display:block}
-.bar .nm{font:700 19px/1.15 "Josefin Sans",sans-serif}.bar .nm span{display:block;font:600 15px Arial,sans-serif;text-align:left;opacity:.9}
-.bar .btn{margin-left:auto;min-height:46px;background:#FFF6E8;color:var(--dbrown)}
-.bar.light{color:var(--dbrown);background:var(--paper)}.bar.light .btn{background:var(--brown);color:#fff}
-
-
-/* the classroom: a calm wall, a floor, and three things standing in it */
-.bar{color:var(--dbrown);position:absolute}
-.motto{margin-left:auto;font:700 17px/1 "Josefin Sans",sans-serif}
-.page{--floor:clamp(64px,13svh,120px);position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--sand);box-sizing:border-box;padding:0 max(20px,calc((100vw - 1320px)/2));display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:clamp(4px,1vw,18px)}
-.wall{position:absolute;inset:0;width:100%;height:100%}
-.floor{position:absolute;inset:auto 0 0;height:var(--floor);background:var(--brown);border-top:12px solid var(--dbrown);box-sizing:border-box}
-.board{position:relative;z-index:2;align-self:center;margin:clamp(104px,17svh,150px) 0 clamp(26px,5svh,56px);transform-origin:50% 50%}
-.sign{position:absolute;z-index:1;left:50%;bottom:calc(100% - 10px);translate:-50% 0;padding:12px 26px 8px;border-radius:12px;background:var(--dbrown);box-shadow:inset 0 0 0 5px var(--deep);color:#FFF6E8;font:700 clamp(20px,2vw,28px)/1.1 "Josefin Sans",sans-serif;white-space:nowrap}
-.face{position:relative;border:14px solid var(--deep);border-radius:22px;background:var(--paper);padding:clamp(20px,3.4svh,34px) clamp(18px,2.4vw,36px) clamp(16px,2.6svh,28px);box-shadow:0 26px 44px -20px rgba(58,32,15,.55)}
-.face h1{font:700 clamp(25px,min(3vw,5.2svh),44px)/1.05 "Josefin Sans",sans-serif;letter-spacing:-.02em;color:var(--dbrown);text-align:center;text-wrap:balance}
-.face h1 span{color:var(--brown);white-space:nowrap}
-#eq{display:block;width:100%;height:clamp(120px,32svh,330px);overflow:visible;margin:4px 0 clamp(6px,1.4svh,16px)}
-#eq text{font:700 130px "Josefin Sans",sans-serif;text-anchor:middle}
-#eq #e-say{font-size:50px;fill:var(--dbrown)}#eq #e-say.win{fill:var(--green)}
-.login{max-width:500px;margin:0 auto;border-top:3px solid var(--sand);padding-top:clamp(10px,2svh,18px)}
-.login label{display:block;font:700 22px/1.2 "Josefin Sans",sans-serif;margin-bottom:12px}
-.login .r{display:flex;gap:10px}
-.login input{flex:1;min-width:0;height:52px;border:2px solid var(--tan);border-radius:14px;background:#fff;padding:3px 14px 0;font:700 19px "Josefin Sans",sans-serif;letter-spacing:1px;color:var(--sc-ink);text-transform:uppercase}
-.login input::placeholder{color:#856A56;text-transform:none;font-weight:600;opacity:1}
-.login p{font-size:15px;line-height:1.45;color:var(--sc-ink-soft);margin-top:10px}
-
-.login h2{font:700 26px/1.15 "Josefin Sans",sans-serif}.login h2 span{color:var(--brown);white-space:nowrap}
-.login .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
-.btn.soft{background:var(--sand);color:var(--dbrown)}
-@media(hover:hover){.btn.soft:hover{background:var(--tan)}}
-.lnk{background:none;border:0;min-height:44px;padding:4px 6px 0;font:700 16px "Josefin Sans",sans-serif;color:var(--dbrown);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.login p.err{color:#A63F2B;font-weight:700}.login a.skip{color:var(--brown);font-weight:700}
-.btn[disabled]{opacity:.65;cursor:wait}[hidden]{display:none!important}
-
-.login input{background:#fff}
-.again{position:absolute;right:-26px;top:22px;z-index:3;width:50px;height:50px;padding:0;border:0;border-radius:50%;background:var(--gold);color:var(--deep);box-shadow:0 4px 0 #B9812F;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;scale:.6;transition:opacity .25s,scale .3s var(--sc-ease-out),visibility .25s}
-.again.on{opacity:1;visibility:visible;scale:1}.again:active{scale:.94}.again svg{width:26px;height:26px}
-.man{position:relative;z-index:3;align-self:end;height:min(62svh,37vw);width:auto;aspect-ratio:290/484;overflow:visible;margin:0 0 calc(var(--floor)*.42) clamp(-34px,-2vw,-10px);display:block}
-/* the calculator: one big button */
-.cal{position:relative;z-index:3;align-self:end;width:clamp(218px,21vw,300px);margin-bottom:calc(var(--floor)*.3);box-sizing:border-box;border:0;padding:16px 16px 26px;border-radius:26px;cursor:pointer;color:#FFF6E8;text-align:left;font:inherit;background:linear-gradient(180deg,#6B3D20,var(--deep) 34%);box-shadow:inset 0 2px 0 rgba(255,241,220,.28),inset 0 -9px 0 #3F210F,0 20px 26px -14px rgba(58,32,15,.7);transition:transform .2s var(--sc-ease-out)}
-.cal strong{display:block;font:700 clamp(20px,1.8vw,25px)/1.05 "Josefin Sans",sans-serif;padding:4px 2px 0}
-.cal .pic{position:relative;display:block;margin:10px 0 14px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 4px #3F210F;aspect-ratio:16/9;background:#F3F0EA}
-.cal img{width:100%;height:100%;object-fit:cover;display:block}
-.cal .pic i{position:absolute;left:50%;top:50%;translate:-50% -50%;width:58px;height:58px;border-radius:50%;background:var(--gold);color:var(--deep);box-shadow:0 5px 0 #B9812F;display:grid;place-items:center}
-.cal .pic i svg{width:24px;margin-left:5px}
-.cal .go{display:block;border-radius:12px;background:var(--gold);color:var(--deep);box-shadow:0 6px 0 #B9812F;padding:13px 12px 9px;text-align:center;font:700 18px/1.1 "Josefin Sans",sans-serif;transition:transform .13s,box-shadow .13s}
-.cal .go small{display:block;font:600 14px/1.2 "DM Sans",sans-serif;margin-top:2px}
-.cal .pad{display:grid;grid-template-columns:repeat(4,1fr);gap:9px 8px;margin-top:16px}
-.cal .pad b{border-radius:8px;background:#FFF1DC;box-shadow:0 4px 0 #C9A67C;color:var(--dbrown);text-align:center;font:700 17px/1 "Josefin Sans",sans-serif;padding:9px 0 5px}
-.cal:active .go{transform:translateY(5px);box-shadow:0 1px 0 #B9812F}
-@media(hover:hover){.cal:hover{transform:translateY(-5px) rotate(-1deg)}}
-@media(prefers-reduced-motion:no-preference){
-  @keyframes hop{0%{transform:translateY(-70svh) rotate(9deg)}52%{transform:none}68%{transform:translateY(-26px) rotate(-3deg)}84%{transform:none}92%{transform:translateY(-6px)}100%{transform:none}}
-  .cal{animation:hop .95s cubic-bezier(.45,0,.6,1) .5s backwards}
-}
-/* going in: the board grows until it fills the screen */
-.dive .face>*,.dive .sign,.dive .again{opacity:0;transition:opacity .2s}
-.dive .man,.dive .cal{animation:none;transform:translateX(60vw);transition:transform .6s cubic-bezier(.5,0,.8,.4)}
-.dive .board{z-index:9;transform:var(--fill);transition:transform .72s cubic-bezier(.6,0,.3,1)}
-@media(min-width:861px) and (max-height:700px){.cal .pad b:nth-child(n+5){display:none}}
-@media(max-width:860px){
-  .bar{padding:10px 16px}.bar img{width:44px;height:44px}.bar .nm{font-size:16px;white-space:nowrap}.bar .nm span{font-size:13px}.motto{display:none}
-  .page{--floor:clamp(46px,9svh,90px);padding:0 14px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto minmax(0,1fr);min-height:600px}
-  .board{grid-column:1/-1;margin:104px 0 10px;align-self:start}
-  .sign{font-size:19px;padding:10px 20px 6px}
-  .face{border-width:9px;border-radius:18px;padding:16px 14px 12px}
-  .face h1{font-size:clamp(20px,6.1vw,40px);white-space:nowrap}
-  #eq{height:clamp(110px,22svh,300px);margin-bottom:4px}
-  .login{padding-top:10px}.login label{font-size:18px;margin-bottom:7px}.login .btn{padding-inline:20px}.login input,.login .btn{height:48px;min-height:48px}.login p{font-size:13.5px;margin-top:7px}
-  .again{right:-10px;top:-14px;width:46px;height:46px}
-  .man{height:calc(100% - var(--floor)*.3 - 10px);max-height:min(40svh,72vw);width:100%;margin:0;justify-self:center;margin-bottom:calc(var(--floor)*.3);align-self:end}
-  .cal{width:100%;max-width:330px;justify-self:end;padding:12px 12px 20px;border-radius:20px;margin-bottom:14px}.cal strong{font-size:clamp(13.5px,3.85vw,24px);white-space:nowrap}.cal .go small{display:none}.cal .pic{margin:8px 0 11px}.cal .go{font-size:16px;padding:11px 6px 8px}
-  .cal .pad{margin-top:13px;gap:7px}.cal .pad b{font-size:15px;padding:8px 0 4px}
-  @media(max-height:800px){.cal .pad{display:none}}
-  @media(max-height:680px){.cal .pic{aspect-ratio:auto;height:9.5svh}.cal .pic i{width:42px;height:42px}.cal .pic i svg{width:18px}.board{margin-top:96px}.face{padding:12px 12px 9px}}
-}
-@media(max-width:860px) and (max-height:580px){.page{min-height:540px}.face h1{display:none}.login p{font-size:12.5px}}
-</style>
-<link rel="stylesheet" href="why.css">
+<script src="go.js"></script>
+<link rel="preload" href="assets/baloo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="desert.css"><link rel="stylesheet" href="why.css">
 </head>
 <body data-no-pill>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<pattern id="signs" width="260" height="220" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFF1DC" stroke-width="3" stroke-linecap="round" opacity=".13"><path d="M30 30h22M41 19v22M150 40h22M215 18l16 16M231 18l-16 16M60 120h22M180 110h22M180 118h22M120 175c0-12 10-12 10 0s10 12 10 0M20 190l14 14M34 190l-14 14M225 160v26M212 173h26M110 80q10-14 20 0"/><circle cx="71" cy="111" r="1.5"/><circle cx="71" cy="129" r="1.5"/></g></pattern>
 <g id="legs"><rect x="-36" y="-140" width="30" height="134" rx="12" fill="#2A3447"/><rect x="6" y="-140" width="30" height="134" rx="12" fill="#2A3447"/><ellipse cx="-24" cy="-4" rx="28" ry="11" fill="#1E1A18"/><ellipse cx="24" cy="-4" rx="28" ry="11" fill="#1E1A18"/></g>
 <g id="torso"><path d="M-70 -300C-70 -322 -52 -332 -30 -332L30 -332C52 -332 70 -322 70 -300L74 -130L-74 -130Z" fill="#2E3D55"/><path d="M-26 -332L0 -262L26 -332Z" fill="#fff"/><path d="M-8 -322L8 -322L12 -238L0 -224L-12 -238Z" fill="#A55F34"/><path d="M-30 -332L-6 -250L-22 -230L-40 -300Z" fill="#24314A"/><path d="M30 -332L6 -250L22 -230L40 -300Z" fill="#24314A"/><circle cx="0" cy="-200" r="4.5" fill="#1A2233"/><circle cx="0" cy="-170" r="4.5" fill="#1A2233"/><path d="M42 -296l16 0l-3 9z" fill="#F6EBDD"/><rect x="-14" y="-352" width="28" height="26" rx="6" fill="#F1C7A5"/></g>
 <g id="head"><circle cx="-47" cy="-392" r="11" fill="#E9B894"/><circle cx="47" cy="-392" r="11" fill="#E9B894"/><ellipse cx="0" cy="-394" rx="47" ry="54" fill="#F1C7A5"/><path d="M-49 -398C-56 -448 -20 -464 6 -460C34 -458 58 -440 50 -398C46 -418 36 -428 22 -430C4 -432 -12 -442 -20 -436C-30 -430 -43 -420 -49 -398Z" fill="#6B4630"/><path d="M-18 -437C-4 -455 30 -455 44 -434" stroke="#5A3A26" stroke-width="3" fill="none"/><ellipse cx="-19" cy="-392" rx="4.8" ry="5.6" fill="#2B211C"><animate attributeName="ry" dur="4.3s" repeatCount="indefinite" keyTimes="0;.93;.96;1" values="5.6;5.6;1;5.6"/></ellipse><ellipse cx="19" cy="-392" rx="4.8" ry="5.6" fill="#2B211C"><animate attributeName="ry" dur="4.3s" repeatCount="indefinite" keyTimes="0;.93;.96;1" values="5.6;5.6;1;5.6"/></ellipse><g fill="none" stroke="#2B211C" stroke-width="3.6"><rect x="-35" y="-405" width="31" height="25" rx="8"/><rect x="4" y="-405" width="31" height="25" rx="8"/><path d="M-4 -396q4 -4 8 0M-35 -398L-47 -400M35 -398L47 -400"/></g><path d="M-30 -414q10 -8 20 -4M10 -418q10 -4 20 4" stroke="#5A3A26" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-2 -382q6 10 -2 14" stroke="#D49C78" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-19 -366Q0 -360 19 -366Q15 -346 0 -346Q-15 -346 -19 -366Z" fill="#7E2F2A"/><path d="M-18 -365.500Q0 -360 18 -365.500L16 -359Q0 -354 -16 -359Z" fill="#fff"/></g>
 </defs></svg>
-<header class="bar" id="bar"><img src="assets/logo.png" alt=""><div class="nm">Hamdan Bin Zayed School<span lang="ar" dir="rtl">مدرسة حمدان بن زايد</span></div><span class="motto">Aspire, Commit, Achieve.</span></header>
-<main class="page" id="top">
-<svg class="wall" aria-hidden="true"><defs><pattern id="signs2" width="260" height="220" patternUnits="userSpaceOnUse"><g fill="none" stroke="#A55F34" stroke-width="3" stroke-linecap="round" opacity=".13"><path d="M30 30h22M41 19v22M150 40h22M215 18l16 16M231 18l-16 16M60 120h22M180 110h22M180 118h22M120 175c0-12 10-12 10 0s10 12 10 0M20 190l14 14M34 190l-14 14M225 160v26M212 173h26M110 80q10-14 20 0"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#signs2)"/></svg>
-<div class="floor"></div>
-<div class="board" id="board"><div class="sign">Mr Hares' Math Lab</div><div class="face"><h1>Find x. <span>Find your confidence.</span></h1>
-<svg id="eq" viewBox="-345 -165 690 430" role="img" aria-label="">
-    <text id="e-x" fill="#A55F34">x</text><g id="e-p" fill="#3A2A1F"><text id="e-plus">+</text><text id="e-5">5</text></g><text id="e-eq" fill="#3A2A1F">=</text><text id="e-12" fill="#3A2A1F">12</text><text id="e-7" fill="#A55F34">7</text>
-    <g id="e-m1" fill="#2F6286"><text x="-24">−</text><text x="58" class="e-a">5</text></g><g id="e-m2" fill="#2F6286"><text x="-52">−</text><text x="30" class="e-a">5</text></g>
-    <text id="e-say" x="0" y="243"></text>
-    <path id="e-ring" fill="none" stroke="#4F7143" stroke-width="13" stroke-linecap="round" d="M150 -128C20 -176 -290 -150 -300 0C-306 146 60 172 232 118C356 78 330 -104 96 -146"/>
-    <g id="e-pen"><path d="M0 0L16 -40L36 -22Z" fill="#4F7143"/><path d="M16 -40L36 -22L128 -126L108 -144Z" fill="#FFF1DC" stroke="#D8B898" stroke-width="3"/><path d="M92 -126L112 -108L128 -126L108 -144Z" fill="#4F7143"/></g></svg>
-<section class="login" id="login" aria-label="Student log-in">
-      <form id="lgnF" autocomplete="off"><label for="code">Log in to start</label><div class="r"><input id="code" autocapitalize="characters" spellcheck="false" placeholder="Student code"><button class="btn" id="lgnB">Log in</button></div><p id="msg" role="status">Use the code Mr Hares gave you. No names needed.</p><p id="skipP" hidden><a class="skip" href="start.html">Continue without logging in</a></p></form>
-      <div id="lgnIn" hidden><h2>Welcome back, <span id="who"></span>!</h2><div class="acts"><a class="btn" href="start.html">Choose your class</a><a class="btn soft" href="my-stars.html">My stars</a><button type="button" class="lnk" id="lgnO">Log out</button></div></div>
-    </section></div>
-<button type="button" class="again" id="again" aria-label="Solve another equation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500"/></svg></button></div>
-<svg class="man" viewBox="-182 -474 290 484" aria-hidden="true"><ellipse cy="0" rx="92" ry="10" fill="#3A1F0E" opacity=".3"/><use href="#legs"/><path d="M62 -312C88 -270 92 -228 84 -186" stroke="#2E3D55" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="84" cy="-176" r="15" fill="#F1C7A5"/><use href="#torso"/><g><animateTransform attributeName="transform" type="rotate" values="0 0 -340;-3 0 -340;0 0 -340;3 0 -340;0 0 -340" dur="4s" repeatCount="indefinite"/><use href="#head"/></g><g><animateTransform attributeName="transform" type="rotate" values="0 -58 -312;-5 -58 -312;0 -58 -312" dur="2.6s" repeatCount="indefinite"/><path d="M-58 -312C-84 -300 -104 -300 -124 -310" stroke="#2E3D55" stroke-width="32" fill="none" stroke-linecap="round"/><circle cx="-132" cy="-315" r="15" fill="#F1C7A5"/><rect x="-164" y="-330" width="34" height="9" rx="4" fill="#A55F34" transform="rotate(12 -146 -326)"/></g></svg>
-<button type="button" class="cal" id="cal" aria-label="But we have calculators! So why learn maths? Watch 5 short videos"><strong>But we have calculators!</strong><span class="pic"><img src="assets/why-1.webp" width="1280" height="720" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.8l-14-8.5A1 1 0 0 0 6 3.5Z" fill="currentColor"/></svg></i></span><span class="go">Why learn maths?<small>5 short videos</small></span><span class="pad" aria-hidden="true"><b>7</b><b>8</b><b>9</b><b>÷</b><b>4</b><b>5</b><b>6</b><b>×</b></span></button>
+<div class="scene" aria-hidden="true" style="--h:64vh"><svg class="stars" viewBox="0 0 1440 380" preserveAspectRatio="xMidYMin slice" fill="#FFF1D8"><circle class="t" cx="483" cy="155" r="1.5" opacity="0.68"/><circle class="t" cx="317" cy="46" r="1.5" opacity="0.68"/><circle class="t" cx="592" cy="30" r="1.7" opacity="0.74"/><circle class="t" cx="566" cy="88" r="2.4" opacity="0.62"/><circle class="t" cx="52" cy="328" r="2.4" opacity="0.86"/><circle class="t" cx="396" cy="84" r="1.8" opacity="0.78"/><circle class="t" cx="762" cy="44" r="2.4" opacity="0.65"/><circle class="t" cx="794" cy="259" r="1.7" opacity="0.61"/><circle class="t" cx="573" cy="45" r="2.5" opacity="0.87"/><circle class="t" cx="1121" cy="153" r="1.4" opacity="0.63"/><circle class="t" cx="638" cy="260" r="1.6" opacity="0.69"/><circle class="t" cx="590" cy="220" r="1.9" opacity="0.60"/><circle class="t" cx="531" cy="22" r="1.5" opacity="0.71"/><circle class="t" cx="574" cy="265" r="2.0" opacity="0.71"/><circle class="t" cx="702" cy="74" r="2.6" opacity="0.59"/><circle class="t" cx="845" cy="103" r="2.2" opacity="0.70"/><circle cx="376" cy="182" r="1.2" opacity="0.76"/><circle cx="1299" cy="285" r="1.0" opacity="0.65"/><circle cx="126" cy="362" r="1.0" opacity="0.84"/><circle cx="1260" cy="121" r="0.9" opacity="0.92"/><circle cx="595" cy="235" r="0.8" opacity="0.66"/><circle cx="169" cy="146" r="1.5" opacity="0.93"/><circle cx="37" cy="165" r="1.1" opacity="0.93"/><circle cx="1335" cy="210" r="1.7" opacity="0.89"/><circle cx="1392" cy="39" r="1.1" opacity="0.59"/><circle cx="909" cy="149" r="0.9" opacity="0.67"/><circle cx="325" cy="169" r="1.4" opacity="0.66"/><circle cx="931" cy="86" r="1.2" opacity="0.86"/><circle cx="594" cy="292" r="0.9" opacity="0.94"/><circle cx="868" cy="106" r="0.9" opacity="0.53"/><circle cx="345" cy="304" r="1.5" opacity="0.57"/><circle cx="83" cy="279" r="1.3" opacity="0.61"/><circle cx="72" cy="62" r="1.6" opacity="0.63"/><circle cx="838" cy="333" r="1.8" opacity="0.71"/><circle cx="495" cy="224" r="1.2" opacity="0.52"/><circle cx="862" cy="227" r="1.0" opacity="0.90"/><circle cx="441" cy="255" r="1.0" opacity="0.52"/><circle cx="518" cy="124" r="1.3" opacity="0.85"/><circle cx="854" cy="133" r="0.9" opacity="0.52"/><circle cx="644" cy="289" r="0.9" opacity="0.76"/><circle cx="1337" cy="334" r="1.7" opacity="0.82"/><circle cx="82" cy="253" r="1.2" opacity="0.69"/><circle cx="1172" cy="84" r="1.1" opacity="0.80"/><circle cx="1315" cy="161" r="1.6" opacity="0.74"/><circle cx="1340" cy="351" r="1.6" opacity="0.65"/><circle cx="803" cy="254" r="0.9" opacity="0.94"/><circle cx="1285" cy="342" r="1.0" opacity="0.68"/><circle cx="1268" cy="65" r="1.6" opacity="0.62"/><circle cx="123" cy="85" r="1.5" opacity="0.71"/><circle cx="967" cy="206" r="1.7" opacity="0.60"/><circle cx="6" cy="108" r="1.7" opacity="0.51"/><circle cx="527" cy="59" r="1.2" opacity="0.85"/><circle cx="780" cy="113" r="1.4" opacity="0.90"/><circle cx="413" cy="82" r="1.5" opacity="0.65"/><circle cx="1151" cy="241" r="1.7" opacity="0.70"/><circle cx="161" cy="17" r="1.5" opacity="0.55"/><circle cx="1148" cy="131" r="1.4" opacity="0.56"/><circle cx="742" cy="40" r="1.6" opacity="0.74"/><circle cx="21" cy="152" r="1.6" opacity="0.87"/><circle cx="174" cy="278" r="1.3" opacity="0.59"/><circle cx="637" cy="198" r="1.0" opacity="0.72"/><circle cx="819" cy="48" r="0.9" opacity="0.91"/><circle cx="749" cy="262" r="1.8" opacity="0.69"/><circle cx="909" cy="34" r="1.4" opacity="0.92"/><circle cx="1304" cy="154" r="1.7" opacity="0.72"/><circle cx="242" cy="285" r="1.0" opacity="0.89"/><circle cx="361" cy="361" r="0.9" opacity="0.72"/><circle cx="693" cy="132" r="1.3" opacity="0.91"/><circle cx="345" cy="2" r="1.4" opacity="0.55"/><circle cx="226" cy="249" r="1.6" opacity="0.77"/><circle cx="1077" cy="38" r="1.3" opacity="0.69"/><circle cx="600" cy="182" r="1.0" opacity="0.58"/><circle cx="1283" cy="0" r="1.5" opacity="0.77"/><circle cx="641" cy="278" r="1.7" opacity="0.71"/><circle cx="1163" cy="156" r="1.7" opacity="0.73"/><circle cx="902" cy="313" r="1.4" opacity="0.68"/><circle cx="515" cy="305" r="1.2" opacity="0.80"/><circle cx="272" cy="221" r="0.9" opacity="0.56"/><circle cx="1274" cy="90" r="1.1" opacity="0.92"/><circle cx="404" cy="294" r="1.6" opacity="0.80"/></svg><div class="sun"></div><div class="dune" style="--i:0;--t:57%;--c:#D9793F;--k:6"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 120L0 93.7 24 94.0 48 93.9 72 93.3 96 92.3 120 90.9 144 89.1 168 86.9 192 84.4 216 81.5 240 78.4 264 75.0 288 71.4 312 67.7 336 63.8 360 60.0 384 56.1 408 52.3 432 48.5 456 45.0 480 41.6 504 38.4 528 35.6 552 33.0 576 30.9 600 29.0 624 27.6 648 26.7 672 26.1 696 26.0 720 26.4 744 27.1 768 28.3 792 30.0 816 32.0 840 34.4 864 37.1 888 40.1 912 43.3 936 46.8 960 50.5 984 54.3 1008 58.1 1032 62.0 1056 65.9 1080 69.7 1104 73.3 1128 76.8 1152 80.1 1176 83.1 1200 85.8 1224 88.1 1248 90.1 1272 91.7 1296 92.9 1320 93.7 1344 94.0 1368 93.9 1392 93.3 1416 92.3 1440 90.9L1440 120Z" fill="currentColor"/></svg></div><svg class="prop palm far" style="left:48.5%;top:47.5%;height:13vh" viewBox="-62 -180 156 182"><path d="M-5 0C-2 -50 4 -90 12 -128L20 -126C14 -90 9 -50 9 0Z" fill="#8A3E1E"/><g class="lv" fill="#8A3E1E"><path d="M16 -128C-10 -160 -44 -150 -58 -118C-38 -134 -12 -136 16 -128Z"/><path d="M16 -128C42 -160 76 -150 90 -118C70 -134 44 -136 16 -128Z"/><path d="M16 -128C-2 -172 -30 -178 -52 -164C-26 -162 -4 -150 16 -128Z"/><path d="M16 -128C34 -172 62 -178 84 -164C58 -162 36 -150 16 -128Z"/><path d="M16 -128C-14 -128 -34 -108 -36 -78C-22 -104 -6 -118 16 -128Z"/><path d="M16 -128C46 -128 66 -108 68 -78C54 -104 38 -118 16 -128Z"/></g></svg><svg class="prop palm b far" style="left:52.5%;top:51%;height:9.5vh" viewBox="-62 -180 156 182"><path d="M-5 0C-2 -50 4 -90 12 -128L20 -126C14 -90 9 -50 9 0Z" fill="#8A3E1E"/><g class="lv" fill="#8A3E1E"><path d="M16 -128C-10 -160 -44 -150 -58 -118C-38 -134 -12 -136 16 -128Z"/><path d="M16 -128C42 -160 76 -150 90 -118C70 -134 44 -136 16 -128Z"/><path d="M16 -128C-2 -172 -30 -178 -52 -164C-26 -162 -4 -150 16 -128Z"/><path d="M16 -128C34 -172 62 -178 84 -164C58 -162 36 -150 16 -128Z"/><path d="M16 -128C-14 -128 -34 -108 -36 -78C-22 -104 -6 -118 16 -128Z"/><path d="M16 -128C46 -128 66 -108 68 -78C54 -104 38 -118 16 -128Z"/></g></svg><div class="dune" style="--i:1;--t:65%;--c:#B85A2B;--k:12"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 120L0 37.1 24 34.0 48 31.1 72 28.5 96 26.2 120 24.2 144 22.6 168 21.4 192 20.5 216 20.1 240 20.0 264 20.4 288 21.1 312 22.3 336 23.8 360 25.6 384 27.9 408 30.4 432 33.2 456 36.3 480 39.7 504 43.2 528 46.9 552 50.8 576 54.7 600 58.7 624 62.7 648 66.6 672 70.5 696 74.3 720 78.0 744 81.5 768 84.7 792 87.8 816 90.5 840 92.9 864 95.0 888 96.8 912 98.2 936 99.2 960 99.8 984 100.0 1008 99.8 1032 99.2 1056 98.3 1080 96.9 1104 95.2 1128 93.1 1152 90.7 1176 88.0 1200 85.0 1224 81.7 1248 78.3 1272 74.6 1296 70.9 1320 67.0 1344 63.0 1368 59.0 1392 55.0 1416 51.1 1440 47.2L1440 120Z" fill="currentColor"/></svg></div><svg class="prop" style="left:20%;top:62%;height:10.5vh" viewBox="-112 -128 224 130"><path d="M0 -96L-110 0H110Z" fill="#FFF1D8"/><path d="M0 -96L-62 0H-22ZM0 -96L22 0H62Z" fill="#B4472A"/><path d="M0 -96L-22 0H22Z" fill="#4A2411"/><path d="M0 -96V-124" stroke="#FFF1D8" stroke-width="5"/><path class="flag" d="M1 -124L34 -112L1 -101Z" fill="#F2B33D"/></svg><svg class="prop palm b" style="left:33%;top:59%;height:19vh" viewBox="-62 -180 156 182"><path d="M-5 0C-2 -50 4 -90 12 -128L20 -126C14 -90 9 -50 9 0Z" fill="#5A2811"/><g class="lv" fill="#5A2811"><path d="M16 -128C-10 -160 -44 -150 -58 -118C-38 -134 -12 -136 16 -128Z"/><path d="M16 -128C42 -160 76 -150 90 -118C70 -134 44 -136 16 -128Z"/><path d="M16 -128C-2 -172 -30 -178 -52 -164C-26 -162 -4 -150 16 -128Z"/><path d="M16 -128C34 -172 62 -178 84 -164C58 -162 36 -150 16 -128Z"/><path d="M16 -128C-14 -128 -34 -108 -36 -78C-22 -104 -6 -118 16 -128Z"/><path d="M16 -128C46 -128 66 -108 68 -78C54 -104 38 -118 16 -128Z"/></g></svg><div class="dune" style="--i:2;--t:75%;--c:#8A3E1E;--k:20"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 120L0 76.6 24 79.7 48 82.6 72 85.3 96 87.9 120 90.2 144 92.4 168 94.3 192 95.9 216 97.3 240 98.4 264 99.2 288 99.7 312 100.0 336 99.9 360 99.6 384 99.0 408 98.0 432 96.8 456 95.4 480 93.6 504 91.7 528 89.4 552 87.0 576 84.4 600 81.6 624 78.6 648 75.5 672 72.3 696 69.0 720 65.6 744 62.2 768 58.8 792 55.4 816 52.0 840 48.7 864 45.4 888 42.3 912 39.3 936 36.4 960 33.8 984 31.3 1008 29.0 1032 26.9 1056 25.1 1080 23.6 1104 22.3 1128 21.3 1152 20.6 1176 20.1 1200 20.0 1224 20.2 1248 20.6 1272 21.3 1296 22.4 1320 23.6 1344 25.2 1368 27.0 1392 29.1 1416 31.4 1440 33.9L1440 120Z" fill="currentColor"/></svg></div><div class="dune" style="--i:3;--t:87%;--c:#5A2811;--k:30"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 120L0 77.4 24 76.0 48 74.5 72 72.9 96 71.3 120 69.5 144 67.7 168 65.9 192 64.0 216 62.1 240 60.2 264 58.3 288 56.4 312 54.5 336 52.6 360 50.8 384 49.1 408 47.4 432 45.8 456 44.3 480 42.9 504 41.6 528 40.5 552 39.4 576 38.5 600 37.7 624 37.1 648 36.6 672 36.2 696 36.0 720 36.0 744 36.1 768 36.4 792 36.8 816 37.4 840 38.1 864 38.9 888 39.9 912 41.1 936 42.3 960 43.6 984 45.1 1008 46.7 1032 48.3 1056 50.0 1080 51.8 1104 53.6 1128 55.5 1152 57.4 1176 59.3 1200 61.2 1224 63.1 1248 65.0 1272 66.9 1296 68.7 1320 70.4 1344 72.1 1368 73.8 1392 75.3 1416 76.7 1440 78.0L1440 120Z" fill="currentColor"/></svg></div></div>
+<main class="front" id="top">
+<header class="bar"><a class="home" href="index.html"><img src="assets/logo.png" alt="" width="54" height="54"><span>Hamdan Bin Zayed School<span lang="ar" dir="rtl">مدرسة حمدان بن زايد</span></span></a><div class="right motto">Aspire, Commit, Achieve.</div></header>
+<div class="mid">
+<h1 class="up">Mr Hares’<br>Math Lab</h1>
+<p class="sub up" style="--n:1">Your journey through Grade 8 maths starts here.</p>
+<section class="login up" style="--n:2" id="login" aria-label="Student log-in">
+<form id="lgnF" autocomplete="off"><label class="sr" for="code">Your student code</label><div class="r"><input id="code" autocapitalize="characters" spellcheck="false" placeholder="Your student code"><button class="btn" id="lgnB">Log in</button></div><p id="msg" role="status">Use the code Mr Hares gave you. No names needed.</p><p id="skipP" hidden><a class="skip" href="start.html">Continue without logging in</a></p></form>
+<div id="lgnIn" hidden><h2>Welcome back, <span id="who"></span>!</h2><div class="acts"><a class="btn" href="start.html">Choose your class</a><a class="btn soft" href="my-stars.html">My stars</a><button type="button" class="lnk" id="lgnO">Log out</button></div></div>
+</section>
+</div>
+<section class="whys up" style="--n:4"><h2>Why learn maths?<small>5 short videos</small></h2><ul><li><button type="button" data-why="0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><span>It trains your brain</span></button></li><li><button type="button" data-why="1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><span>It protects your money</span></button></li><li><button type="button" data-why="2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><span>It solves real problems</span></button></li><li><button type="button" data-why="3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><span>It runs the things you love</span></button></li><li><button type="button" data-why="4"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><span>It keeps your options open</span></button></li></ul></section>
+<svg class="mrh" viewBox="-182 -474 290 484" aria-hidden="true"><ellipse cy="0" rx="92" ry="10" fill="#3A1F0E" opacity=".3"/><use href="#legs"/><path d="M62 -312C88 -270 92 -228 84 -186" stroke="#2E3D55" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="84" cy="-176" r="15" fill="#F1C7A5"/><use href="#torso"/><g><animateTransform attributeName="transform" type="rotate" values="0 0 -340;-3 0 -340;0 0 -340;3 0 -340;0 0 -340" dur="4s" repeatCount="indefinite"/><use href="#head"/></g><g><animateTransform attributeName="transform" type="rotate" values="0 -58 -312;-5 -58 -312;0 -58 -312" dur="2.6s" repeatCount="indefinite"/><path d="M-58 -312C-84 -300 -104 -300 -124 -310" stroke="#2E3D55" stroke-width="32" fill="none" stroke-linecap="round"/><circle cx="-132" cy="-315" r="15" fill="#F1C7A5"/><rect x="-164" y="-330" width="34" height="9" rx="4" fill="#A55F34" transform="rotate(12 -146 -326)"/></g></svg>
 </main>
 <dialog class="why" id="why" aria-labelledby="whyT"><div class="calc"><div class="hd"><h2 id="whyT"></h2><button type="button" class="x" aria-label="Close the video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="scr"><div class="film"><button type="button" aria-label="Play video 1: It trains your brain"><img loading="lazy" src="assets/why-1.webp" width="1280" height="720" alt=""><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.800l-14-8.500A1 1 0 0 0 6 3.500Z" fill="currentColor"/></svg></i></button><button type="button" aria-label="Play video 2: It protects your money"><img loading="lazy" src="assets/why-2.webp" width="1280" height="720" alt=""><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.800l-14-8.500A1 1 0 0 0 6 3.500Z" fill="currentColor"/></svg></i></button><button type="button" aria-label="Play video 3: It solves real problems"><img loading="lazy" src="assets/why-3.webp" width="1280" height="720" alt=""><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.800l-14-8.500A1 1 0 0 0 6 3.500Z" fill="currentColor"/></svg></i></button><button type="button" aria-label="Play video 4: It runs the things you love"><img loading="lazy" src="assets/why-4.webp" width="1280" height="720" alt=""><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.800l-14-8.500A1 1 0 0 0 6 3.500Z" fill="currentColor"/></svg></i></button><button type="button" aria-label="Play video 5: It keeps your options open"><img loading="lazy" src="assets/why-5.webp" width="1280" height="720" alt=""><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.800l-14-8.500A1 1 0 0 0 6 3.500Z" fill="currentColor"/></svg></i></button></div></div><div class="keys"><button type="button" aria-label="It trains your brain"><b>1</b><svg class="tk" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#4F7143"/><path d="M8 14.500l4 4 8-8.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" aria-label="It protects your money"><b>2</b><svg class="tk" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#4F7143"/><path d="M8 14.500l4 4 8-8.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" aria-label="It solves real problems"><b>3</b><svg class="tk" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#4F7143"/><path d="M8 14.500l4 4 8-8.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" aria-label="It runs the things you love"><b>4</b><svg class="tk" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#4F7143"/><path d="M8 14.500l4 4 8-8.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" aria-label="It keeps your options open"><b>5</b><svg class="tk" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#4F7143"/><path d="M8 14.500l4 4 8-8.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></dialog>
-<script src="rewards.js"></script>
+<script src="rewards.js"></script><script src="desert.js"></script>
 <script>
 (function(){
 'use strict';
-var $=function(i){return document.getElementById(i)},reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(reduce)document.querySelectorAll('svg').forEach(function(v){v.pauseAnimations&&v.pauseAnimations()});
-var page=$('top'),board=$('board'),again=$('again'),eq=$('eq'),cap=$('e-say'),prog=reduce?1:0;
-function clamp(v,a,b){return v<a?a:v>b?b:v}
-function seg(p,a,b){return clamp((p-a)/(b-a),0,1)}
-function io(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
-function out(t){return 1-Math.pow(1-t,3)}
-function mix(a,b,t){return a+(b-a)*t}
-function put(id,x,y,o,s){var e=$(id);e.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+(s||1).toFixed(3)+')');e.style.opacity=o}
-
-/* the board: x + a = b solves itself, one step at a time. The round arrow gives the next one. */
-var Q=[[5,12],[3,11],[8,14],[6,10],[4,13],[7,12],[9,11]],qi=0,SAY=[],WIN=[[.02,.31],[.33,.50],[.52,.70],[.80,9]];
-var ring=$('e-ring'),pen=$('e-pen'),RL=ring.getTotalLength();ring.style.strokeDasharray=RL+' '+RL;
-function question(){
-  var a=Q[qi][0],b=Q[qi][1],x=b-a;
-  $('e-5').textContent=a;$('e-12').textContent=b;$('e-7').textContent=x;eq.querySelectorAll('.e-a').forEach(function(t){t.textContent=a});
-  SAY=['Take '+a+' away from both sides.','Plus '+a+' and minus '+a+' make zero.',b+' − '+a+' leaves '+x+'.','You found x!'];
-  $('eq').setAttribute('aria-label','x plus '+a+' equals '+b+'. Take '+a+' away from both sides. x equals '+x+'.');
-}
-function working(p){
-  var a=out(seg(p,.04,.14)),c=io(seg(p,.35,.45)),n=io(seg(p,.54,.65)),f=io(seg(p,.70,.80)),r=seg(p,.80,.93);
-  var up=-60*a*(1-n);
-  put('e-x',mix(-300,-150,f),mix(45+up,45,f),1,1+.45*f);
-  put('e-plus',-185,45+up,1-c,1);put('e-5',mix(-82,-110,c),45+up,1-c,1);
-  put('e-eq',mix(50,0,f),mix(45+up,45,f),1,1+.45*f);
-  put('e-12',mix(215,235,n),45+up,1-seg(n,.35,.7),1-.1*n);
-  put('e-7',mix(235,150,f),45,seg(n,.45,.85),(1+.45*f)*(1+.18*Math.sin(Math.PI*seg(n,.45,1))));
-  put('e-m1',-140,mix(180,125,a)-c*95,a*(1-seg(c,.35,1)),1);
-  put('e-m2',215,mix(180,125,a)-n*85,a*(1-seg(n,.25,.6)),1);
-  ring.style.strokeDashoffset=RL*(1-r);ring.style.opacity=r>0?1:0;
-  var q=ring.getPointAtLength(RL*r),po=seg(p,.77,.80)*(1-seg(p,.94,.98));pen.setAttribute('transform','translate('+q.x+' '+q.y+')');pen.style.opacity=po;
-  var w=-1;WIN.forEach(function(v,i){if(p>=v[0]&&p<v[1])w=i});
-  if(w>=0&&cap.textContent!==SAY[w])cap.textContent=SAY[w];
-  cap.style.opacity=w<0?0:1;cap.classList.toggle('win',w===3);
-}
-var LONG=11000,t0=0,tick=0;
-function step(now){
-  if(!t0)t0=now-prog*LONG;prog=clamp((now-t0)/LONG,0,1);working(prog);
-  if(prog<1)tick=requestAnimationFrame(step);else again.classList.add('on');
-}
-function solve(){cancelAnimationFrame(tick);again.classList.remove('on');t0=0;prog=reduce?1:0;working(prog);if(reduce)again.classList.add('on');else setTimeout(function(){t0=0;cancelAnimationFrame(tick);tick=requestAnimationFrame(step)},900)}
-again.addEventListener('click',function(){qi=(qi+1)%Q.length;question();solve()});
-document.addEventListener('visibilitychange',function(){t0=0});
-question();working(prog);solve();
-
-/* going to the class: the board grows until it fills the screen, and the class page opens from there */
-$('login').addEventListener('click',function(e){
-  var a=e.target.closest('a[href]');if(!a||reduce||e.metaKey||e.ctrlKey||e.shiftKey||e.button||page.classList.contains('dive'))return;
-  if(!/(start|grade-8)\.html/.test(a.getAttribute('href')))return;e.preventDefault();
-  var r=board.getBoundingClientRect(),s=Math.max(innerWidth/(r.width-60),innerHeight/(r.height-60))*1.04;
-  board.style.setProperty('--fill','translate('+(innerWidth/2-r.left-r.width/2)+'px,'+(innerHeight/2-r.top-r.height/2)+'px) scale('+s+')');
-  page.classList.add('dive');setTimeout(function(){location.href=a.href},740);
-});
-addEventListener('pageshow',function(e){if(e.persisted){page.classList.remove('dive');if(prog<1)solve()}});
-
+var $=function(i){return document.getElementById(i)};
 /* student log-in (rewards.js does the work and saves the stars) */
 var R=window.HBZRewards,msg=$('msg'),hint=msg.textContent;
 function say(t,bad){msg.textContent=t;msg.classList.toggle('err',!!bad)}
@@ -213,7 +56,7 @@ $('lgnF').addEventListener('submit',function(e){
   b.disabled=true;b.textContent='Checking…';say(hint);
   R.login(v).then(function(r){
     b.disabled=false;b.textContent='Log in';
-    if(r.ok){var n=next();if(n){location.replace(n);return}state();return}
+    if(r.ok){var n=next();if(n){HBZGo(n,true);return}state();$('lgnIn').querySelector('.btn').focus({preventScroll:true});return}
     say(r.error==='network'?'Could not connect. Check your internet and try again.':'We don\u2019t know that code. Check your slip or ask Mr Hares.',1);
   });
 });

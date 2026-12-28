@@ -1,5 +1,5 @@
 /* "My Path" and "Next Up" (see path.js) */
-.mp-title{font:700 22px/1.2 "Josefin Sans",sans-serif;margin:2px 0 8px}
+.mp-title{font:700 22px/1.2 "Baloo",sans-serif;margin:2px 0 8px}
 .side .small b{color:var(--ink)}
 .mp-bar{height:10px;border-radius:6px;background:var(--lsand);overflow:hidden;margin:4px 0 8px}
 .mp-bar i{display:block;height:100%;background:var(--green);border-radius:6px}
@@ -14,7 +14,7 @@
 .mp-path li:has(.done)+li:before{background:var(--green)}
 .mp-node{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;text-decoration:none;flex:none;
   background:conic-gradient(var(--green) var(--p,0%),var(--sand) 0);transition:transform .15s ease-out}
-.mp-node>span{width:44px;height:44px;border-radius:50%;background:#FFFDF8;color:var(--dbrown);display:grid;place-items:center;font:700 16px/1 "Josefin Sans",sans-serif;padding-top:2px}
+.mp-node>span{width:44px;height:44px;border-radius:50%;background:#FFFDF8;color:var(--dbrown);display:grid;place-items:center;font:700 16px/1 "Baloo",sans-serif;padding-top:2px}
 .mp-node.done{background:var(--green)}.mp-node.done>span{background:var(--green);color:#fff;padding:0}
 .mp-node.on{box-shadow:0 0 0 4px rgba(224,164,88,.45)}.mp-node.on>span{background:var(--brown);color:#fff}
 .mp-node.lock{background:var(--lsand)}.mp-node.lock>span{background:#FBF8F2;color:#A08F76;padding:0}
@@ -29,11 +29,11 @@ a.mp-node:hover{transform:translateY(-2px)}
 .mp-card:hover{border-color:var(--brown)}
 .mp-card img{width:190px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;flex:none}
 .mp-t{flex:1;display:flex;flex-direction:column;gap:4px}.mp-t:first-child{padding-left:10px}
-.mp-t small{font:700 13px "Josefin Sans",sans-serif;letter-spacing:1px;color:var(--brown)}
-.mp-t b{font:700 24px/1.15 "Josefin Sans",sans-serif}.mp-t em{font-style:normal;font-size:15px;color:#6B655E}
-.mp-go{font:700 17px "Josefin Sans",sans-serif;color:var(--brown);border:2px solid var(--brown);padding:11px 20px;border-radius:30px;flex:none;text-align:center}
+.mp-t small{font:700 13px "Baloo",sans-serif;letter-spacing:1px;color:var(--brown)}
+.mp-t b{font:700 24px/1.15 "Baloo",sans-serif}.mp-t em{font-style:normal;font-size:15px;color:#6B655E}
+.mp-go{font:700 17px "Baloo",sans-serif;color:var(--brown);border:2px solid var(--brown);padding:11px 20px;border-radius:30px;flex:none;text-align:center}
 .mp-card.ready{border-color:var(--green);background:#F6F9F3}.mp-card.ready small{color:#456039}.mp-card.ready .mp-go{background:var(--green);border-color:var(--green);color:#fff}
-.mp-prev{font:600 16px "Josefin Sans",sans-serif;color:var(--brown);padding:8px 0}
+.mp-prev{font:600 16px "Baloo",sans-serif;color:var(--brown);padding:8px 0}
 @media(max-width:700px){.mp-card{flex-wrap:wrap;gap:14px}.mp-card img{width:100%}.mp-t{flex:1 1 100%}.mp-t:first-child{padding:4px 4px 0}.mp-go{width:100%}}
 
 /* lesson bar on phones and tablets */
@@ -41,8 +41,8 @@ a.mp-node:hover{transform:translateY(-2px)}
 @media(max-width:900px){
   .mp-tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:#FFFDF8;border-top:1.5px solid var(--sand);
     padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(58,32,15,.1);view-transition-name:lesson-bar}
-  .mp-tabs button{border:0;background:none;color:#6B655E;border-radius:14px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 14px/1 "Josefin Sans",sans-serif;padding:4px}
-  .mp-tabs i{font:700 17px/1 "Josefin Sans",sans-serif}
+  .mp-tabs button{border:0;background:none;color:#6B655E;border-radius:14px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 14px/1 "Baloo",sans-serif;padding:4px}
+  .mp-tabs i{font:700 17px/1 "Baloo",sans-serif}
   .mp-tabs button.ok{color:#456039}.mp-tabs button.ok i{font-size:0}.mp-tabs button.ok i:before{content:"✓";font-size:18px}
   .mp-tabs button[aria-current]{background:var(--brown);color:#fff}
   .mp-lesson{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
@@ -64,8 +64,8 @@ a.mp-node:hover{transform:translateY(-2px)}
 /* ---------- lesson parts, one at a time ---------- */
 .mp-panel[hidden]{display:none}
 .mp-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--lsand);border-radius:20px;padding:6px;margin:22px 0 6px}
-.mp-strip button{border:0;background:none;border-radius:15px;min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px;font:700 18px/1 "Josefin Sans",sans-serif;color:var(--dbrown);cursor:pointer}
-.mp-strip i{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 15px/1 "Josefin Sans",sans-serif;padding-top:2px}
+.mp-strip button{border:0;background:none;border-radius:15px;min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px;font:700 18px/1 "Baloo",sans-serif;color:var(--dbrown);cursor:pointer}
+.mp-strip i{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 15px/1 "Baloo",sans-serif;padding-top:2px}
 .mp-strip button:hover{background:#F9F2E7}
 .mp-strip button[aria-current]{background:var(--brown);color:#fff}.mp-strip button[aria-current] i{color:var(--dbrown)}
 .mp-strip .ok i{background:var(--green);color:#fff!important;font-size:0}.mp-strip .ok i:before{content:"✓";font-size:16px}
@@ -112,7 +112,7 @@ a.mp-node:hover{transform:translateY(-2px)}
 .mp-stage button:focus-visible{outline:3px solid #E0A458;outline-offset:3px}
 .v-prev{left:10px;top:calc(50% - 26px)}.v-next{right:10px;top:calc(50% - 26px)}
 .mp-stage .v-close{right:10px;top:10px;font-size:22px}
-.v-n{position:absolute;left:0;width:72px;bottom:16px;text-align:center;color:#F6EBDD;font:700 15px "Josefin Sans",sans-serif}
+.v-n{position:absolute;left:0;width:72px;bottom:16px;text-align:center;color:#F6EBDD;font:700 15px "Baloo",sans-serif}
 @media(orientation:portrait) and (max-width:900px){.mp-stage{inset:auto;left:50%;top:50%;width:100vh;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}}
 
 /* worked example video */

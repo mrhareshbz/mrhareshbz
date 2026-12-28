@@ -83,8 +83,8 @@ function drawJars(p){
     /* lid lands when a jar is full */
     if(q>0){var e=1-Math.pow(1-q,3),ly=j.y-j.h*.02-(1-e)*60;cx.globalAlpha=clamp(q*3,0,1);cx.fillStyle=j.c;round(j.x+j.w*.07,ly,j.w*.86,nk*.95,7);cx.fill();cx.fillStyle='rgba(58,32,15,.18)';round(j.x+j.w*.07,ly+nk*.62,j.w*.86,nk*.33,[0,0,7,7]);cx.fill();
       var ss=j.w*.2*(.4+.6*e);cx.save();cx.translate(j.x+j.w/2,j.y+j.h*.6);cx.fillStyle='#FFFBF3';cx.beginPath();cx.arc(0,0,ss*1.45,0,7);cx.fill();cx.lineWidth=4;cx.strokeStyle=j.c;cx.stroke();cx.scale(ss,ss);cx.fillStyle=j.c;cx.fill(P2);cx.restore();cx.globalAlpha=1}
-    var ok=full&&here>=j.cap;cx.textAlign='center';cx.textBaseline='top';cx.fillStyle='#7A4322';cx.font='700 '+LB+'px "Josefin Sans",sans-serif';cx.fillText(j.n,j.x+j.w/2,j.b+LB*.35);
-    cx.fillStyle=ok?'#3E5B34':'#6A4A34';cx.font=(ok?'700 ':'600 ')+Math.max(15,LB*.72)+'px "Josefin Sans",sans-serif';cx.fillText(j.extra?'+'+here:ok?'Full!':here+' of '+j.cap,j.x+j.w/2,j.b+LB*1.6);
+    var ok=full&&here>=j.cap;cx.textAlign='center';cx.textBaseline='top';cx.fillStyle='#7A4322';cx.font='700 '+LB+'px "Baloo",sans-serif';cx.fillText(j.n,j.x+j.w/2,j.b+LB*.35);
+    cx.fillStyle=ok?'#3E5B34':'#6A4A34';cx.font=(ok?'700 ':'600 ')+Math.max(15,LB*.72)+'px "Baloo",sans-serif';cx.fillText(j.extra?'+'+here:ok?'Full!':here+' of '+j.cap,j.x+j.w/2,j.b+LB*1.6);
   });
 }
 /* ---------- one loop that follows the scroll ---------- */

@@ -65,5 +65,5 @@
     'Distributive Property': t(48, 48, '<tspan fill="' + O + '">4</tspan>(3x + 8)', 18, B) + p('M16 31C20 16 34 16 37 27M16 31C24 4 62 4 69 27', O, 2.2),
     'Like terms': box(6, 8, 38, 26, '#E4EDF3', B) + t(25, 26, '8x', 15, B) + box(52, 8, 38, 26, '#E4EDF3', B) + t(71, 26, '12x', 15, B) + arr(25, 38, 42, 51, K, 2) + arr(71, 38, 54, 51, K, 2) + t(48, 67, '20x', 16, G)
   };
-  window.HBZWords = { get: function (w) { return P[w] ? '<svg viewBox="0 0 96 72" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="\'Josefin Sans\',sans-serif" font-weight="700" aria-hidden="true">' + P[w].replace(/<text /g, '<text stroke="none" ') + '</svg>' : ''; } };
+  window.HBZWords = { get: function (w) { return P[w] ? '<svg viewBox="0 0 96 72" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="\'Baloo\',sans-serif" font-weight="700" aria-hidden="true">' + P[w].replace(/<text /g, '<text stroke="none" ') + '</svg>' : ''; } };
 })();
