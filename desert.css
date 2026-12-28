@@ -140,3 +140,4 @@ a.stop:active i{transform:scale(.93)}
 .scene.stay .sun{width:26vmin;top:calc(var(--h) - 17vmin)}
 @media(min-width:861px) and (max-width:1120px){.whys{max-width:78vw}.whys ul{gap:10px}.whys button{font-size:16px;gap:7px;flex-direction:column;align-items:flex-start;border-radius:12px}.whys i{width:44px;height:44px}}
 @media(max-width:860px){.map{height:calc(var(--cnt)*172px)}.map:has(.big){height:calc(var(--cnt)*200px)}}
+.bar{padding-top:calc(22px + env(safe-area-inset-top,0px))}@media(max-width:860px){.bar{padding-top:calc(12px + env(safe-area-inset-top,0px))}}
